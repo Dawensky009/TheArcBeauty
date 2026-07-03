@@ -58,18 +58,21 @@ const PRODUCT_IMAGES: Record<string, string> = {
 
 // Treatments — facial / spa imagery per slug
 const TREATMENT_IMAGES: Record<string, string> = {
-  "rg-24-glow-package-1": img("1570172619644-dfd03ed5d881"),
-  "rg-24-glow-package-2": img("1616394584738-fc6e612e71b9"),
-  "signature-facial": img("1544717304-a2db4a7b16ee"),
-  hydrofacial: img("1512290923902-8a9f81dc236c"),
-  "diamond-glow-facial": img("1552693673-1bf958298935"),
-  "chemical-peel": img("1531299244174-d247dd4e5a66"),
-  "body-sculpting": img("1544843776-7c98a52e08a4"),
-  "detox-body-wrap": img("1554424518-336ec861b705"),
-  "teeth-whitening": img("1535485156230-020016c5b156"),
-  "brow-and-lash": img("1627561037197-f41503b0a7d4"),
-  waxing: img("1596178060671-7a80dc8059ea"),
-  "ear-candling": img("1674129962249-541e31d35149"),
+  // Signature Facial Collection
+  "silver-facial": img("1544717304-a2db4a7b16ee"),
+  "gold-facial": img("1512290923902-8a9f81dc236c"),
+  "diamond-facial": img("1552693673-1bf958298935"),
+  "platinum-facial": img("1600334129128-685c5582fd35"),
+  // Advanced Corrective Skincare
+  "luxury-microdermabrasion-facial": img("1531299244174-d247dd4e5a66"),
+  "luxury-dermaplaning-treatment": img("1616394584738-fc6e612e71b9"),
+  "nanoneedling-skin-infusion": img("1646457417455-77a66a9fcf34"),
+  "pdrn-skin-regeneration": img("1613876215075-276fd62c89a4"),
+  "collagen-booster-treatment": img("1693004927824-f2623bbedc8b"),
+  // HydraFacial Collection
+  "signature-hydrafacial": img("1648249969490-44f3052a3721"),
+  "custom-hydrafacial": img("1570172619644-dfd03ed5d881"),
+  "back-hydrafacial": img("1554424518-336ec861b705"),
 };
 
 // Review avatars

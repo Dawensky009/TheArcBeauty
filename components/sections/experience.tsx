@@ -50,7 +50,7 @@ export function Experience({ locale, dict }: { locale: Locale; dict: Dictionary 
               tone="plum"
               variant="portrait"
               kind="scene"
-              src={treatmentImage("diamond-glow-facial")}
+              src={treatmentImage("diamond-facial")}
               alt={e.title}
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="rounded-card shadow-soft"

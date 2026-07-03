@@ -160,7 +160,7 @@ export function Nav({
             <ButtonLink
               href={`/${locale}/book`}
               size="md"
-              variant={onDark ? "soft" : "primary"}
+              variant="primary"
               className="hidden lg:inline-flex"
             >
               {dict.nav.book}

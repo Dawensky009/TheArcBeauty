@@ -5,7 +5,6 @@ import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
 import { Bestsellers } from "@/components/sections/bestsellers";
 import { PopularTreatments } from "@/components/sections/popular-treatments";
-import { ItsBack } from "@/components/sections/its-back";
 import { Gallery } from "@/components/sections/gallery";
 import { Reviews } from "@/components/sections/reviews";
 import { Experience } from "@/components/sections/experience";
@@ -27,7 +26,6 @@ export default async function HomePage({
       <Services locale={l} dict={dict} />
       <Bestsellers locale={l} dict={dict} />
       <PopularTreatments locale={l} dict={dict} treatments={getTreatments()} />
-      <ItsBack locale={l} dict={dict} />
       <Gallery locale={l} dict={dict} />
       <Founder locale={l} dict={dict} />
       <Reviews locale={l} dict={dict} />

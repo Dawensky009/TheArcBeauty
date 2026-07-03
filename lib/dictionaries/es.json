@@ -41,20 +41,20 @@
     "eyebrow": "Seleccionado para ti",
     "title": "Descubre tratamientos populares",
     "all": "Todos",
-    "face": "Rostro",
-    "body": "Cuerpo",
-    "addons": "Extras"
+    "signature": "Signature",
+    "advanced": "Avanzado",
+    "hydrafacial": "HydraFacial"
   },
   "services": {
     "eyebrow": "Servicios del salón",
     "title": "Tratamientos, a mano",
     "subtitle": "Tres pilares de cuidado — cada uno un ritual privado, reservable en segundos.",
-    "skincare": "Skincare",
-    "skincareDesc": "Faciales clínicos, peelings y HydroFacial para un glow visible.",
+    "skincare": "Corrección Avanzada",
+    "skincareDesc": "Microdermabrasión, dermaplaning, PDRN y colágeno — corrección con resultados.",
     "facials": "Faciales Signature",
-    "facialsDesc": "Faciales a medida, orientados a resultados.",
-    "body": "Cuerpo & Glow",
-    "bodyDesc": "Esculpido, envolturas y rituales de acabado.",
+    "facialsDesc": "De Silver a Platinum — faciales a medida de tu piel.",
+    "body": "HydraFacial",
+    "bodyDesc": "Signature, Custom y Back HydraFacial — hidratación profunda y glow.",
     "cta": "Explorar y reservar"
   },
   "gallery": {
@@ -126,6 +126,8 @@
     "from": "Desde",
     "viewAll": "Ver todos los tratamientos",
     "includes": "Qué incluye",
+    "bestFor": "Ideal para",
+    "benefits": "Beneficios",
     "bookTitle": "Reserva tu cita",
     "bookSubtitle": "Elige la hora que prefieras. Un pequeño depósito asegura tu cita y se aplica a tu saldo."
   },
@@ -146,6 +148,7 @@
     "title": "Pago",
     "summary": "Resumen del pedido",
     "pay": "Pagar de forma segura",
+    "success": "Gracias — tu pedido está confirmado.",
     "unavailableTitle": "El pago seguro se está finalizando",
     "unavailableBody": "Los pagos se activan en cuanto se conecte Square. Mientras tanto, reserva por teléfono y nos encargamos de todo.",
     "back": "Volver a la tienda",

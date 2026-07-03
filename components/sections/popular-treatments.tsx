@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import type { Treatment } from "@/lib/data";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
-type Filter = "all" | "face" | "body" | "addons";
+type Filter = "all" | "signature" | "advanced" | "hydrafacial";
 
 export function PopularTreatments({
   locale,
@@ -24,9 +24,9 @@ export function PopularTreatments({
 
   const filters: { key: Filter; label: string }[] = [
     { key: "all", label: p.all },
-    { key: "face", label: p.face },
-    { key: "body", label: p.body },
-    { key: "addons", label: p.addons },
+    { key: "signature", label: p.signature },
+    { key: "advanced", label: p.advanced },
+    { key: "hydrafacial", label: p.hydrafacial },
   ];
 
   const filtered = (

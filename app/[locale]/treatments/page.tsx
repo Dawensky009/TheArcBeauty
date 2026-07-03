@@ -17,9 +17,9 @@ export default async function TreatmentsPage({
   const all = getTreatments();
 
   const groups = [
-    { key: "face" as const, label: dict.popular.face },
-    { key: "body" as const, label: dict.popular.body },
-    { key: "addons" as const, label: dict.popular.addons },
+    { key: "signature" as const, label: dict.popular.signature },
+    { key: "advanced" as const, label: dict.popular.advanced },
+    { key: "hydrafacial" as const, label: dict.popular.hydrafacial },
   ];
 
   return (

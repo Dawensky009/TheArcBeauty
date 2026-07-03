@@ -115,6 +115,38 @@ export default async function TreatmentDetail({
                 </div>
               )}
 
+              {t.bestFor && t.bestFor.length > 0 && (
+                <div className="mt-7">
+                  <p className="eyebrow text-stone">{dict.treatment.bestFor}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {t.bestFor.map((b, i) => (
+                      <span
+                        key={i}
+                        className="rounded-pill bg-silk/60 px-3 py-1.5 text-sm text-obsidian/80 ring-1 ring-inset ring-line"
+                      >
+                        {loc(b, l)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {t.benefits && t.benefits.length > 0 && (
+                <div className="mt-7">
+                  <p className="eyebrow text-stone">{dict.treatment.benefits}</p>
+                  <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                    {t.benefits.map((b, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-obsidian/90">
+                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold/15 text-gold-ink">
+                          <Check size={12} />
+                        </span>
+                        {loc(b, l)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <ButtonLink href="#book" size="lg" className="mt-9">
                 {dict.treatment.book}
               </ButtonLink>

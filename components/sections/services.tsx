@@ -11,9 +11,9 @@ export function Services({ locale, dict }: { locale: Locale; dict: Dictionary })
   const s = dict.services;
 
   const cards: { tone: Tone; label: string; desc: string; href: string; src: string }[] = [
-    { tone: "ocean", label: s.skincare, desc: s.skincareDesc, href: `/${locale}/treatments/hydrofacial`, src: SERVICE_IMAGES.skincare },
-    { tone: "rose", label: s.facials, desc: s.facialsDesc, href: `/${locale}/treatments/signature-facial`, src: SERVICE_IMAGES.facials },
-    { tone: "sage", label: s.body, desc: s.bodyDesc, href: `/${locale}/treatments/body-sculpting`, src: SERVICE_IMAGES.body },
+    { tone: "rose", label: s.facials, desc: s.facialsDesc, href: `/${locale}/treatments/gold-facial`, src: SERVICE_IMAGES.facials },
+    { tone: "amber", label: s.skincare, desc: s.skincareDesc, href: `/${locale}/treatments/pdrn-skin-regeneration`, src: SERVICE_IMAGES.skincare },
+    { tone: "ocean", label: s.body, desc: s.bodyDesc, href: `/${locale}/treatments/signature-hydrafacial`, src: SERVICE_IMAGES.body },
   ];
 
   return (

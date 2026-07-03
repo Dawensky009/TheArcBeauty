@@ -13,6 +13,7 @@ import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { CartDrawer } from "@/components/commerce/cart-drawer";
+import { CheckoutSuccess } from "@/components/commerce/checkout-success";
 
 const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -82,6 +83,7 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col">
         <SmoothScroll />
         <CartProvider>
+          <CheckoutSuccess message={dict.checkout.success} />
           <AnnouncementBar text={dict.announce} />
           <Nav locale={typedLocale} dict={dict} phoneHref={settings.phoneHref} />
           <main className="flex-1">{children}</main>

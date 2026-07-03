@@ -41,20 +41,20 @@
     "eyebrow": "Curated for you",
     "title": "Discover popular treatments",
     "all": "All",
-    "face": "Face",
-    "body": "Body",
-    "addons": "Add-ons"
+    "signature": "Signature",
+    "advanced": "Advanced",
+    "hydrafacial": "HydraFacial"
   },
   "services": {
     "eyebrow": "Salon services",
     "title": "Treatments, by hand",
     "subtitle": "Three pillars of care — each a private ritual, booked in moments.",
-    "skincare": "Skincare",
-    "skincareDesc": "Clinical facials, peels & HydroFacial for visible glow.",
+    "skincare": "Advanced Corrective",
+    "skincareDesc": "Microdermabrasion, dermaplaning, PDRN & collagen — results-driven correction.",
     "facials": "Signature Facials",
-    "facialsDesc": "Bespoke, results-driven facials tailored to your skin.",
-    "body": "Body & Glow",
-    "bodyDesc": "Sculpting, wraps and finishing rituals, head to toe.",
+    "facialsDesc": "From Silver to Platinum — bespoke facials tailored to your skin.",
+    "body": "HydraFacial",
+    "bodyDesc": "Signature, Custom & Back HydraFacial — deep hydration, instant glow.",
     "cta": "Explore & book"
   },
   "gallery": {
@@ -126,6 +126,8 @@
     "from": "From",
     "viewAll": "View all treatments",
     "includes": "What's included",
+    "bestFor": "Best for",
+    "benefits": "Benefits",
     "bookTitle": "Reserve your appointment",
     "bookSubtitle": "Choose a time that suits you. A small deposit secures your slot and is applied to your balance."
   },
@@ -146,6 +148,7 @@
     "title": "Checkout",
     "summary": "Order summary",
     "pay": "Pay securely",
+    "success": "Thank you — your order is confirmed.",
     "unavailableTitle": "Secure checkout is being finalised",
     "unavailableBody": "Payments go live once Square is connected. Until then, reserve by phone and we'll take care of the rest.",
     "back": "Back to shop",
