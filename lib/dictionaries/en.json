@@ -83,11 +83,16 @@
   },
   "founder": {
     "eyebrow": "Meet the founder",
-    "name": "Patricia",
-    "role": "Founder & Lead Esthetician",
-    "p1": "Patricia founded The Arc Beauty Services on a single belief: that caring for your skin is a form of self-respect — and everyone deserves to feel it.",
-    "p2": "A licensed esthetician with years of hands-on experience, she built The Arc to be the place she always wished existed — unhurried, deeply personal, and devoted to real results. Every ritual on the menu carries her signature touch.",
-    "quote": "Your glow is my craft.",
+    "name": "Patricia Dumeus",
+    "role": "Licensed Esthetician · Corrective Skincare & Body Care",
+    "p1": "I'm a Licensed Esthetician specializing in corrective skincare and advanced body care — dedicated to helping you achieve healthy, radiant skin and feel confident in your own body. My passion is personalized, results-driven treatments that address the root causes of skin concerns while promoting long-term skin health.",
+    "p2": "My background reaches beyond aesthetics. As a Licensed Dental Assistant, Licensed Phlebotomist and Certified Nursing Assistant, my healthcare training sharpens my clinical knowledge, attention to detail, and commitment to safe, professional and compassionate care for every client I serve.",
+    "p3": "At The Arc Beauty Services, my mission is a welcoming, relaxing space where science, wellness and personalized care come together — so you can look your best, feel your best, and become the healthiest version of yourself.",
+    "specialtiesLabel": "I specialize in",
+    "specialties": ["Acne", "Hyperpigmentation", "Melasma", "Uneven skin tone", "Sun damage", "Premature aging"],
+    "credentialsLabel": "Credentials",
+    "credentials": ["Licensed Esthetician", "Licensed Dental Assistant", "Licensed Phlebotomist", "Certified Nursing Assistant"],
+    "quote": "Helping others achieve their skin and body goals is more than my profession — it's my purpose.",
     "cta": "Book with Patricia"
   },
   "footer": {

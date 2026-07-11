@@ -83,12 +83,17 @@
   },
   "founder": {
     "eyebrow": "Conoce a la fundadora",
-    "name": "Patricia",
-    "role": "Fundadora y Esteticista Principal",
-    "p1": "Patricia fundó The Arc Beauty Services sobre una idea: cuidar tu piel es una forma de respeto propio, y todas merecen sentirlo.",
-    "p2": "Esteticista titulada con años de experiencia, creó The Arc como el lugar que siempre quiso que existiera — sin prisas, profundamente personal y dedicado a resultados reales. Cada ritual lleva su sello.",
-    "quote": "Tu glow es mi oficio.",
-    "cta": "Reserva con Patricia"
+    "name": "Patricia Dumeus",
+    "role": "Esteticista Licenciada · Skincare Correctivo y Cuidado Corporal",
+    "p1": "Soy Esteticista Licenciada especializada en skincare correctivo y cuidado corporal avanzado — dedicada a ayudarte a lograr una piel sana y radiante y a sentirte segura en tu propio cuerpo. Mi pasión son los tratamientos personalizados y orientados a resultados que abordan la raíz de los problemas de la piel y promueven su salud a largo plazo.",
+    "p2": "Mi formación va más allá de la estética. Como Asistente Dental Licenciada, Flebotomista Licenciada y Auxiliar de Enfermería Certificada (CNA), mi base sanitaria refuerza mi conocimiento clínico, mi atención al detalle y mi compromiso con un cuidado seguro, profesional y compasivo para cada clienta.",
+    "p3": "En The Arc Beauty Services, mi misión es un espacio acogedor y relajante donde la ciencia, el bienestar y el cuidado personalizado se unen — para que luzcas mejor, te sientas mejor y te conviertas en la versión más saludable de ti misma.",
+    "specialtiesLabel": "Me especializo en",
+    "specialties": ["Acné", "Hiperpigmentación", "Melasma", "Tono desigual", "Daño solar", "Envejecimiento prematuro"],
+    "credentialsLabel": "Credenciales",
+    "credentials": ["Esteticista Licenciada", "Asistente Dental Licenciada", "Flebotomista Licenciada", "Auxiliar de Enfermería (CNA)"],
+    "quote": "Ayudar a otras a alcanzar sus metas de piel y cuerpo es más que mi profesión — es mi propósito.",
+    "cta": "Reservar con Patricia"
   },
   "footer": {
     "tagline": "Realza tu glow. Descubre tu belleza.",

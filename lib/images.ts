@@ -31,7 +31,8 @@ export const SERVICE_IMAGES: Record<string, string> = {
 export const MAISON_IMAGE = img("1600334129128-685c5582fd35");
 
 // Founder — Patricia, owner. Warm professional portrait (Unsplash, verified 200).
-export const FOUNDER_IMAGE = img("1611432579402-7037e3e2c1e4", 1100);
+// Founder portrait — Patricia Dumeus (local asset in /public)
+export const FOUNDER_IMAGE = "/patricia.png";
 
 // Editorial gallery
 export const GALLERY_IMAGES: string[] = [
