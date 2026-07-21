@@ -61,6 +61,21 @@
     "eyebrow": "The gallery",
     "title": "A study in glow"
   },
+  "happy": {
+    "eyebrow": "Happy clients",
+    "title": "Glowing — and telling everyone",
+    "subtitle": "Real faces, real results, straight from the treatment room.",
+    "videoCaption": "Inside a session",
+    "photoAlt": "Happy client at The Arc Beauty"
+  },
+  "beforeAfter": {
+    "eyebrow": "Real results",
+    "title": "Before & after",
+    "subtitle": "The same client, the same light — only the skin has changed.",
+    "before": "Before",
+    "after": "After",
+    "disclaimer": "Real clients, shared with permission. Individual results vary."
+  },
   "reviews": {
     "eyebrow": "Real reviews",
     "title": "Loved in Boca Raton",

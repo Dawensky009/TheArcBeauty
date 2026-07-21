@@ -61,6 +61,21 @@
     "eyebrow": "La galería",
     "title": "Un estudio del glow"
   },
+  "happy": {
+    "eyebrow": "Clientas felices",
+    "title": "Radiantes — y se nota",
+    "subtitle": "Caras reales, resultados reales, directo desde la cabina.",
+    "videoCaption": "Dentro de una sesión",
+    "photoAlt": "Clienta feliz en The Arc Beauty"
+  },
+  "beforeAfter": {
+    "eyebrow": "Resultados reales",
+    "title": "Antes y después",
+    "subtitle": "La misma clienta, la misma luz — solo cambió la piel.",
+    "before": "Antes",
+    "after": "Después",
+    "disclaimer": "Clientas reales, compartido con su permiso. Los resultados varían según cada persona."
+  },
   "reviews": {
     "eyebrow": "Reseñas reales",
     "title": "Adorado en Boca Ratón",

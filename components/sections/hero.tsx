@@ -1,12 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import {
-  HERO_FULL,
-  productImage,
-  treatmentImage,
-  MAISON_IMAGE,
-} from "@/lib/images";
+import { productImage, treatmentImage, MAISON_IMAGE } from "@/lib/images";
+import { HeroMedia } from "./hero-media";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -20,15 +16,8 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <section className="relative -mt-16 min-h-[100svh] w-full overflow-hidden">
-      {/* full-bleed Full-HD image — centered subject */}
-      <Image
-        src={HERO_FULL}
-        alt="The Arc Beauty — radiant, glowing skin"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center"
-      />
+      {/* full-bleed studio footage (poster frame under reduced motion) */}
+      <HeroMedia alt="The Arc Beauty — inside the studio" />
 
       {/* legibility scrims — warm, tuned for AA contrast under the headline */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#28190d]/88 via-[#28190d]/45 to-[#28190d]/10" />

@@ -34,15 +34,39 @@ export const MAISON_IMAGE = img("1600334129128-685c5582fd35");
 // Founder portrait — Patricia Dumeus (local asset in /public)
 export const FOUNDER_IMAGE = "/patricia.png";
 
-// Editorial gallery
+/* ------------------------------------------------------------------ *
+ * Real salon media (client-supplied, served from /public/media).
+ * ------------------------------------------------------------------ */
+
+// Hero — client's own footage (compressed for web) + poster frame.
+export const HERO_VIDEO = "/media/hero.mp4";
+export const HERO_POSTER = "/media/hero-poster.jpg";
+
+// Happy clients — real photos + a testimonial clip.
+export const HAPPY_IMAGES: string[] = [
+  "/media/happy/1.jpg",
+  "/media/happy/2.jpg",
+  "/media/ba/after-1.jpg",
+  "/media/happy/4.jpg",
+];
+export const HAPPY_VIDEO = "/media/happy/testimonial.mp4";
+
+// Before / after — same client, matched angles.
+export const BEFORE_AFTER: { before: string; after: string }[] = [
+  { before: "/media/ba/before-1.jpg", after: "/media/ba/after-2.jpg" },
+  { before: "/media/ba/before-2.jpg", after: "/media/ba/after-4.jpg" },
+  { before: "/media/ba/before-3.jpg", after: "/media/ba/after-3.jpg" },
+];
+
+// Editorial gallery — real work from the studio.
 export const GALLERY_IMAGES: string[] = [
-  img("1637851496668-9310c745c3dc", 1100),
-  img("1624819318229-f006595a4993", 700),
-  img("1611594547712-9e5d7da58684", 700),
-  img("1643685276743-1b52832c58d5", 700),
-  img("1488345979593-09db0f85545f", 700),
-  img("1583417267826-aebc4d1542e1", 1100),
-  img("1600334089648-b0d9d3028eb2", 1100),
+  "/media/treatments/facial-1.png",
+  "/media/treatments/ear-wax-1.jpg",
+  "/media/happy/1.jpg",
+  "/media/treatments/back-facial-2.jpg",
+  "/media/treatments/ear-wax-2.jpg",
+  "/media/treatments/back-facial-3.png",
+  "/media/treatments/back-facial-1.jpg",
 ];
 
 // Products — one image per slug
@@ -61,7 +85,7 @@ const PRODUCT_IMAGES: Record<string, string> = {
 const TREATMENT_IMAGES: Record<string, string> = {
   // Signature Facial Collection
   "silver-facial": img("1544717304-a2db4a7b16ee"),
-  "gold-facial": img("1512290923902-8a9f81dc236c"),
+  "gold-facial": "/media/happy/4.jpg", // real result from the studio
   "diamond-facial": img("1552693673-1bf958298935"),
   "platinum-facial": img("1600334129128-685c5582fd35"),
   // Advanced Corrective Skincare
@@ -71,9 +95,9 @@ const TREATMENT_IMAGES: Record<string, string> = {
   "pdrn-skin-regeneration": img("1613876215075-276fd62c89a4"),
   "collagen-booster-treatment": img("1693004927824-f2623bbedc8b"),
   // HydraFacial Collection
-  "signature-hydrafacial": img("1648249969490-44f3052a3721"),
+  "signature-hydrafacial": "/media/treatments/facial-1.png", // real studio photo
   "custom-hydrafacial": img("1570172619644-dfd03ed5d881"),
-  "back-hydrafacial": img("1554424518-336ec861b705"),
+  "back-hydrafacial": "/media/treatments/back-facial-2.jpg", // real studio photo
 };
 
 // Review avatars
