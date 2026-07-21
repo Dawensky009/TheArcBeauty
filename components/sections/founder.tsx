@@ -3,6 +3,7 @@ import { BadgeCheck } from "lucide-react";
 import { FOUNDER_IMAGE } from "@/lib/images";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/utils";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 /**
@@ -10,11 +11,21 @@ import type { Dictionary, Locale } from "@/lib/i18n";
  * The Arc Beauty Services. Portrait + bio, specialties, credentials,
  * mission quote. Copy lives in lib/dictionaries.
  */
-export function Founder({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function Founder({
+  locale,
+  dict,
+  variant = "full",
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  /** `compact` trims the bio for the home page; `full` shows everything. */
+  variant?: "full" | "compact";
+}) {
   const f = dict.founder;
+  const full = variant === "full";
 
   return (
-    <section className="relative overflow-hidden bg-ivory py-16 lg:py-28">
+    <section className="relative overflow-hidden bg-ivory py-14 lg:py-24">
       <div className="halo-gold pointer-events-none absolute -right-32 top-8 h-[36rem] w-[36rem]" />
 
       <div className="mx-auto grid max-w-[88rem] items-start gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-8">
@@ -48,12 +59,12 @@ export function Founder({ locale, dict }: { locale: Locale; dict: Dictionary }) 
 
           <Reveal delay={0.12} className="mt-7 space-y-4 leading-relaxed text-obsidian/85">
             <p>{f.p1}</p>
-            <p>{f.p2}</p>
-            <p>{f.p3}</p>
+            {full && <p>{f.p2}</p>}
+            {full && <p>{f.p3}</p>}
           </Reveal>
 
           {/* specialties */}
-          <Reveal delay={0.16} className="mt-8">
+          <Reveal delay={0.16} className={cn("mt-8", !full && "hidden")}>
             <p className="eyebrow text-stone">{f.specialtiesLabel}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {f.specialties.map((s) => (

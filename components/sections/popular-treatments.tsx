@@ -31,7 +31,7 @@ export function PopularTreatments({
 
   const filtered = (
     active === "all" ? treatments : treatments.filter((t) => t.category === active)
-  ).slice(0, 8);
+  ).slice(0, 6);
 
   return (
     <section className="mx-auto max-w-[88rem] px-5 py-14 lg:px-8 lg:py-28">
