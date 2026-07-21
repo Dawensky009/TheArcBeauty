@@ -87,7 +87,7 @@ export function Nav({
           <div className="flex items-center">
             <button
               className={cn(
-                "grid h-10 w-10 place-items-center transition-colors lg:hidden",
+                "grid h-11 w-11 place-items-center transition-colors lg:hidden",
                 onDark ? "text-cream hover:text-cream/70" : "text-obsidian hover:text-gold-ink",
               )}
               onClick={() => setMenuOpen((v) => !v)}
@@ -136,7 +136,7 @@ export function Nav({
               aria-label={`${dict.nav.book} · ${settings.phone}`}
               title={settings.phone}
               className={cn(
-                "grid h-10 w-10 place-items-center transition-colors",
+                "grid h-11 w-11 place-items-center transition-colors",
                 onDark ? "text-cream/85 hover:text-cream" : "text-stone hover:text-gold-ink",
               )}
             >
@@ -146,7 +146,7 @@ export function Nav({
               onClick={() => setCartOpen(true)}
               aria-label={`${dict.nav.cart} (${count})`}
               className={cn(
-                "relative grid h-10 w-10 place-items-center transition-colors",
+                "relative grid h-11 w-11 place-items-center transition-colors",
                 onDark ? "text-cream hover:text-cream/70" : "text-obsidian hover:text-gold-ink",
               )}
             >
@@ -260,7 +260,7 @@ export function Nav({
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Instagram"
-                      className="grid h-9 w-9 place-items-center rounded-full ring-1 ring-line text-obsidian transition-colors hover:text-gold-ink"
+                      className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-line text-obsidian transition-colors hover:text-gold-ink"
                     >
                       <InstagramIcon size={16} />
                     </a>
@@ -269,7 +269,7 @@ export function Nav({
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Facebook"
-                      className="grid h-9 w-9 place-items-center rounded-full ring-1 ring-line text-obsidian transition-colors hover:text-gold-ink"
+                      className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-line text-obsidian transition-colors hover:text-gold-ink"
                     >
                       <FacebookIcon size={16} />
                     </a>

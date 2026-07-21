@@ -38,7 +38,7 @@ export function Services({ locale, dict }: { locale: Locale; dict: Dictionary })
                 src={c.src}
                 alt={c.label}
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.05]"
+                className="transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.05]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-cream/95 via-cream/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6">

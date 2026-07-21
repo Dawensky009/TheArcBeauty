@@ -36,7 +36,7 @@ export function CartDrawer({
             <button
               onClick={() => setOpen(false)}
               aria-label={dict.nav.close}
-              className="grid h-9 w-9 place-items-center text-stone transition-colors hover:text-gold-ink"
+              className="grid h-11 w-11 place-items-center text-stone transition-colors hover:text-gold-ink"
             >
               <X size={20} />
             </button>

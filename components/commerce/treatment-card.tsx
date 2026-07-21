@@ -37,7 +37,7 @@ export function TreatmentCard({
           alt={name}
           sizes="(max-width: 768px) 50vw, 25vw"
           className={cn(
-            "transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]",
+            "transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]",
             shape === "arch" ? "rounded-t-pill rounded-b-card" : "rounded-card",
           )}
         />

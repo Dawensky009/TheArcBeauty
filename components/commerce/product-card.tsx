@@ -26,7 +26,7 @@ export function ProductCard({
     <article className={cn("group flex flex-col", className)}>
       <Link
         href={href}
-        className="relative block overflow-hidden rounded-card bg-ivory shadow-soft ring-1 ring-inset ring-line"
+        className="relative block overflow-hidden rounded-card bg-ivory shadow-soft ring-1 ring-inset ring-line transition-shadow duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:shadow-lift"
       >
         {onSale && (
           <span className="absolute left-4 top-4 z-20 rounded-pill bg-gold px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-obsidian">
@@ -41,7 +41,7 @@ export function ProductCard({
           src={productImage(product.slug)}
           alt={name}
           sizes="(max-width: 768px) 50vw, 25vw"
-          className="transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.06]"
+          className="transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.06]"
         />
 
         {/* glassmorphism "Key Ingredients" — reveals on hover */}

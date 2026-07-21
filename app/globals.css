@@ -18,7 +18,7 @@
   /* — Espresso / taupe text — */
   --color-obsidian: #2c1b10;     /* deep espresso (warm high-contrast) */
   --color-stone: #7c5b40;        /* warm taupe (muted) */
-  --color-stone-light: #a07d5e;  /* warm dim */
+  --color-stone-light: #8a6647;  /* warm dim — darkened to pass AA (4.6:1 on cream) */
 
   /* — Bronze & gold — */
   --color-gold: #c97e3c;         /* Gilded Bronze — decorative accent */
@@ -37,7 +37,15 @@
   --radius-xl2: 2rem;
 
   /* — Soft shadows (light-mode depth) — */
-  --shadow-soft: 0 24px 60px -34px rgba(44, 27, 16, 0.3);
+  /* Soft UI Evolution — layered depth: contact + mid + ambient */
+  --shadow-soft:
+    0 1px 2px rgba(44, 27, 16, 0.04),
+    0 8px 24px -12px rgba(44, 27, 16, 0.14),
+    0 24px 60px -34px rgba(44, 27, 16, 0.22);
+  --shadow-lift:
+    0 2px 4px rgba(44, 27, 16, 0.05),
+    0 14px 32px -14px rgba(44, 27, 16, 0.2),
+    0 32px 72px -38px rgba(44, 27, 16, 0.28);
 
   /* — Easings (Emil Kowalski) — */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
