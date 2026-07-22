@@ -8,7 +8,6 @@ import { PopularTreatments } from "@/components/sections/popular-treatments";
 import { BeforeAfter } from "@/components/sections/before-after";
 import { HappyCustomers } from "@/components/sections/happy-customers";
 import { Reviews } from "@/components/sections/reviews";
-import { Experience } from "@/components/sections/experience";
 import { Founder } from "@/components/sections/founder";
 
 export default async function HomePage({
@@ -31,7 +30,6 @@ export default async function HomePage({
       <HappyCustomers locale={l} dict={dict} />
       <Founder locale={l} dict={dict} variant="compact" />
       <Reviews locale={l} dict={dict} />
-      <Experience locale={l} dict={dict} />
     </>
   );
 }
