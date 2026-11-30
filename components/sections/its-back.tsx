@@ -5,7 +5,8 @@ import { Placeholder } from "@/components/visual/placeholder";
 import { Reveal } from "@/components/ui/reveal";
 import { getPackages } from "@/lib/data";
 import { treatmentImage } from "@/lib/images";
-import { formatPrice, loc } from "@/lib/utils";
+import { loc } from "@/lib/utils";
+import { treatmentPrice } from "@/lib/treatment-display";
 import type { Dictionary, Locale, } from "@/lib/i18n";
 import type { Treatment } from "@/lib/data";
 
@@ -45,7 +46,7 @@ function PackageTile({
               {loc(treatment.name, locale)}
             </h3>
             <span className="shrink-0 rounded-pill bg-cream/15 px-3 py-1 text-sm text-cream backdrop-blur-sm">
-              {dict.treatment.from} {formatPrice(treatment.price)}
+              {treatmentPrice(treatment, locale)}
             </span>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import type { Localized } from "./utils";
+import { patriciaTreatments } from "./patricia-treatments";
 
 /* ------------------------------------------------------------------ *
  * Data layer — seeded from the existing site (the BRIEF).
@@ -35,9 +36,12 @@ export interface Treatment {
   name: Localized;
   tagline: Localized;
   description: Localized;
-  price: number;
-  durationMin: number;
-  category: "signature" | "advanced" | "hydrafacial";
+  price: number | null;
+  durationMin: number | null;
+  priceFrom?: boolean;
+  sessions?: number;
+  bookingOnly?: boolean;
+  category: "signature" | "advanced" | "hydrafacial" | "body-sculpting" | "waxing" | "brightening" | "consultation" | "foot-detox" | "teeth-whitening" | "body-wrapping" | "packages";
   includes?: Localized[];
   bestFor?: Localized[];
   benefits?: Localized[];
@@ -275,7 +279,22 @@ export const products: Product[] = [
  *  until translated — loc() only falls back on null/undefined, so we duplicate). */
 const bi = (t: string): Localized => ({ en: t, es: t });
 
+export const treatmentCategoryLabels: Record<Treatment['category'], { en: string; es: string }> = {
+  signature: { en: "Signature Facials", es: "Faciales exclusivos" },
+  advanced: { en: "Advanced Skincare", es: "Cuidado facial avanzado" },
+  hydrafacial: { en: "HydraFacial", es: "Tratamientos HydraFacial" },
+  "body-sculpting": { en: "Body Sculpting", es: "Modelado corporal" },
+  waxing: { en: "Waxing & Brows", es: "Depilación y cejas" },
+  brightening: { en: "Brightening", es: "Tratamientos iluminadores" },
+  consultation: { en: "Consultation", es: "Consulta" },
+  "foot-detox": { en: "Foot Detox", es: "Baño iónico de pies" },
+  "teeth-whitening": { en: "Teeth Whitening", es: "Blanqueamiento dental" },
+  "body-wrapping": { en: "Body Wrapping", es: "Envoltura corporal" },
+  packages: { en: "Packages & Programs", es: "Paquetes y programas" },
+};
+
 export const treatments: Treatment[] = [
+  ...patriciaTreatments,
   /* ---------------- Signature Facial Collection ---------------- */
   {
     slug: "silver-facial",

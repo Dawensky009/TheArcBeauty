@@ -3,6 +3,7 @@ import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { getPopularTreatments } from "@/lib/data";
 import { PageHero } from "@/components/ui/page-hero";
 import { BookingEmbed } from "@/components/commerce/booking-embed";
+import { BookingPolicy } from "@/components/commerce/booking-policy";
 import { TreatmentCard } from "@/components/commerce/treatment-card";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -26,7 +27,10 @@ export default async function BookPage({
       />
 
       <section className="mx-auto max-w-3xl px-5 py-12 lg:px-8 lg:py-16">
+        <BookingPolicy locale={locale} />
+        <div className="mt-10">
         <BookingEmbed dict={dict} />
+        </div>
       </section>
 
       <section className="mx-auto max-w-[88rem] border-t border-line px-5 py-14 lg:px-8 lg:py-20">

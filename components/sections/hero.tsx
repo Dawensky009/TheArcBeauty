@@ -40,10 +40,10 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             {h.subtitle}
           </p>
 
-          {/* CTAs — primary (shop) + secondary (book) */}
+          {/* CTAs — treatments + booking, from PATRICIA-2.docx */}
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link
-              href={`/${locale}/shop`}
+              href={`/${locale}/treatments`}
               className="group inline-flex items-center justify-center gap-2.5 rounded-pill bg-gold px-9 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-obsidian shadow-[0_18px_46px_-18px_rgba(20,12,6,0.7)] transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:bg-gold-bright hover:shadow-[0_28px_64px_-22px_rgba(20,12,6,0.85)] active:translate-y-0 active:scale-[0.98]"
             >
               {h.cta}
@@ -56,7 +56,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               href={`/${locale}/book`}
               className="inline-flex items-center justify-center rounded-pill px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-cream ring-1 ring-inset ring-cream/40 backdrop-blur-sm transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-cream/10 hover:ring-cream/75"
             >
-              {dict.nav.book}
+              {h.bookCta}
             </Link>
           </div>
         </div>

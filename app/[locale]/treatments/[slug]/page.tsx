@@ -2,12 +2,14 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Clock, Check, ArrowLeft } from "lucide-react";
 import { locales, getDictionary, isLocale, type Locale } from "@/lib/i18n";
-import { getTreatments, getTreatment } from "@/lib/data";
-import { formatPrice, loc } from "@/lib/utils";
+import { getTreatments, getTreatment, treatmentCategoryLabels } from "@/lib/data";
+import { loc } from "@/lib/utils";
+import { treatmentPrice, treatmentDuration } from "@/lib/treatment-display";
 import { Placeholder } from "@/components/visual/placeholder";
 import { treatmentImage } from "@/lib/images";
 import { ButtonLink } from "@/components/ui/button";
 import { BookingEmbed } from "@/components/commerce/booking-embed";
+import { BookingPolicy } from "@/components/commerce/booking-policy";
 import { TreatmentCard } from "@/components/commerce/treatment-card";
 import { Reveal } from "@/components/ui/reveal";
 import Link from "next/link";
@@ -76,7 +78,7 @@ export default async function TreatmentDetail({
 
             <div>
               <p className="eyebrow text-gold-ink">
-                {t.isPackage ? dict.itsBack.eyebrow : dict.popular.eyebrow}
+                {t.isPackage ? loc(treatmentCategoryLabels.packages, l) : dict.popular.eyebrow}
               </p>
               <h1 className="font-display mt-4 text-5xl leading-[1.0] md:text-6xl">
                 {loc(t.name, l)}
@@ -85,14 +87,14 @@ export default async function TreatmentDetail({
 
               <div className="mt-7 flex items-center gap-6 border-y border-line py-5">
                 <div>
-                  <p className="eyebrow text-stone-light">{dict.treatment.from}</p>
-                  <p className="font-display mt-1 text-3xl text-gold-ink">{formatPrice(t.price)}</p>
+                  <p className="eyebrow text-stone-light">{l === "es" ? "Precio" : "Price"}</p>
+                  <p className="font-display mt-1 text-3xl text-gold-ink">{treatmentPrice(t, l)}</p>
                 </div>
                 <div className="h-10 w-px bg-line" />
                 <div>
                   <p className="eyebrow text-stone-light">{dict.treatment.duration}</p>
                   <p className="mt-1 inline-flex items-center gap-2 text-lg text-obsidian">
-                    <Clock size={16} className="text-gold-ink" /> {t.durationMin} min
+                    <Clock size={16} className="text-gold-ink" /> {treatmentDuration(t, l)}
                   </p>
                 </div>
               </div>
@@ -164,6 +166,7 @@ export default async function TreatmentDetail({
               {dict.treatment.bookSubtitle}
             </p>
           </div>
+          <div className="mb-10"><BookingPolicy locale={l} /></div>
           <BookingEmbed dict={dict} treatmentSlug={t.slug} />
         </div>
       </section>

@@ -1,0 +1,109 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const ts = require('typescript');
+function load(file) {
+  const filename = path.resolve(__dirname, '..', file);
+  const module = { exports: {} };
+  const output = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText;
+  vm.runInThisContext(`(function(require,module,exports){${output}\n})`, { filename })(
+    (id) => id.startsWith('.') ? load(path.relative(path.resolve(__dirname, '..'), path.resolve(path.dirname(filename), id + '.ts'))) : require(id), module, module.exports);
+  return module.exports;
+}
+const data = load('lib/data.ts');
+const expected = [
+  ['body-sculpting-one-area',160,60,'body-sculpting',1],
+  ['body-sculpting-one-area-4',620,null,'body-sculpting',4],
+  ['body-sculpting-one-area-8',1200,null,'body-sculpting',8],
+  ['body-sculpting-multiple-areas',250,90,'body-sculpting',1],
+  ['body-sculpting-multiple-areas-4',850,90,'body-sculpting',4],
+  ['body-sculpting-multiple-areas-8',1500,90,'body-sculpting',8],
+  ['butt-hip-lifting-cupping',160,60,'body-sculpting',1],
+  ['waxing-arms',40,30,'waxing'], ['waxing-full-back',65,30,'waxing'],
+  ['waxing-chest',35,20,'waxing'], ['waxing-underarms',30,20,'waxing'],
+  ['waxing-chin',15,15,'waxing'], ['waxing-full-face',60,30,'waxing'],
+  ['waxing-eyebrows',20,30,'waxing'], ['waxing-full-legs',75,30,'waxing'],
+  ['waxing-upper-lip',15,15,'waxing'], ['waxing-brazilian',65,null,'waxing'],
+  ['waxing-bikini',60,null,'waxing'], ['brow-lamination-shape-tint',140,60,'waxing'],
+  ['brow-lamination-shape',100,45,'waxing'], ['brow-tint',35,30,'waxing'],
+  ['brightening-underarms',150,45,'brightening'], ['brightening-knees',160,45,'brightening'],
+  ['brightening-neck',150,45,'brightening'], ['brightening-inner-thighs',200,45,'brightening'],
+  ['brightening-bikini',185,45,'brightening'], ['brightening-back',350,60,'brightening'],
+  ['brightening-buttocks',320,45,'brightening'], ['virtual-consultation',null,30,'consultation'],
+  ['ionic-foot-detox',60,45,'foot-detox',1], ['ionic-foot-detox-2',110,45,'foot-detox',2],
+  ['teeth-whitening',150,45,'teeth-whitening'], ['body-wrapping',250,null,'body-wrapping'],
+  ['celebration-glow-experience',300,null,'packages'],
+  ['clear-confidence-acne-bootcamp',2500,null,'packages',10],
+  ['radiance-renewal-pigment-program',2500,null,'packages',10],
+  ['collagen-renewal-elite-4',1200,null,'packages',4],
+  ['collagen-renewal-elite-6',1700,null,'packages',6],
+  ['luxury-back-facial',185,45,'signature'],
+];
+test('all unambiguous document entries have exact prices, times, categories and sessions', () => {
+  for (const [slug, price, durationMin, category, sessions] of expected) {
+    const item = data.getTreatment(slug);
+    assert.ok(item, `missing ${slug}`);
+    assert.deepEqual([item.price,item.durationMin,item.category,item.sessions], [price,durationMin,category,sessions], slug);
+    assert.equal(item.bookingOnly, true, slug);
+    for (const field of ['name','tagline','description']) {
+      assert.ok(item[field].en && item[field].es, `${slug} ${field}`);
+      assert.notEqual(item[field].en, item[field].es, `${slug} ${field} must be translated`);
+    }
+    assert.ok(data.treatmentCategoryLabels[category]);
+    if (sessions > 1 || category === 'packages') assert.equal(item.isPackage,true,slug);
+  }
+  assert.equal(data.treatments.length, 12 + expected.length);
+  assert.equal(new Set(data.treatments.map(t => t.slug)).size, data.treatments.length);
+  assert.equal(data.getTreatment('brightening-back').priceFrom, true);
+  assert.equal(data.treatments.filter(t => /lamination/i.test(t.name.en) && /tint/i.test(t.name.en)).length,1);
+  assert.ok(!data.treatments.some(t => /vaginal|ear.candling/i.test(t.name.en)));
+});
+test('existing treatments remain byte-for-byte equivalent as data', () => {
+  const { execFileSync } = require('node:child_process');
+  const original = execFileSync('git',['show','076750f:lib/data.ts'], { cwd: path.resolve(__dirname,'..'), encoding:'utf8' });
+  const compiled = ts.transpileModule(original,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
+  const module = {exports:{}};
+  vm.runInThisContext(`(function(exports){${compiled}\n})`)(module.exports);
+  for (const old of module.exports.treatments) assert.deepEqual(data.getTreatment(old.slug),old);
+});
+test('program inclusions are explicitly conditional in both languages', () => {
+  for (const slug of ['clear-confidence-acne-bootcamp','radiance-renewal-pigment-program','collagen-renewal-elite-4','collagen-renewal-elite-6']) {
+    const item = data.getTreatment(slug);
+    assert.ok(item,slug);
+    assert.ok(item.includes.length > 0);
+    for (const include of item.includes) {
+      assert.match(include.en,/^May include:/);
+      assert.match(include.es,/^Puede incluir:/);
+    }
+  }
+});
+test('program audiences and benefits from PATRICIA-2 are available in both languages', () => {
+  for (const [slug, audienceCount, benefitCount] of [
+    ['clear-confidence-acne-bootcamp', 6, 6],
+    ['radiance-renewal-pigment-program', 5, 6],
+    ['collagen-renewal-elite-4', 6, 6],
+    ['collagen-renewal-elite-6', 6, 6],
+    ['celebration-glow-experience', 1, 4],
+    ['luxury-back-facial', 1, 0],
+  ]) {
+    const item = data.getTreatment(slug);
+    assert.equal(item.bestFor?.length, audienceCount, `${slug} audiences`);
+    assert.equal(item.benefits?.length ?? 0, benefitCount, `${slug} benefits`);
+    for (const text of [...item.bestFor, ...(item.benefits ?? [])]) {
+      assert.ok(text.en && text.es);
+      assert.notEqual(text.en, text.es);
+    }
+  }
+});
+test('consultation preserves unknown price and exposes translated category', () => {
+  const consultation = data.getTreatment('virtual-consultation');
+  assert.ok(consultation, 'document consultation must be present');
+  assert.equal(consultation.price, null);
+  assert.equal(consultation.durationMin, 30);
+  assert.equal(consultation.bookingOnly, true);
+  assert.deepEqual(data.treatmentCategoryLabels.consultation, { en: 'Consultation', es: 'Consulta' });
+});

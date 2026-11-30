@@ -24,7 +24,7 @@ export default async function MaisonPage({
 
   return (
     <>
-      <PageHero eyebrow={m.eyebrow} title={m.title} subtitle={m.subtitle} />
+      <PageHero eyebrow={dict.hero.eyebrow} title={dict.hero.title} subtitle={dict.hero.subtitle} />
 
       {/* about */}
       <section className="mx-auto max-w-3xl px-5 pb-12 pt-16 text-center lg:pb-16 lg:pt-24">

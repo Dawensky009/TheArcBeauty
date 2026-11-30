@@ -30,7 +30,8 @@ function resolve(item: ClientItem, lc: string): { name: string; amount: number }
   }
   if (item.kind === "treatment") {
     const t = getTreatment(item.id);
-    return t ? { name: loc(t.name, lc), amount: t.price } : null;
+    return t && t.price !== null && !t.bookingOnly && !t.priceFrom
+      ? { name: loc(t.name, lc), amount: t.price } : null;
   }
   if (item.kind === "gift") {
     // Gift card value is encoded in the id ("gift-<amount>"); min $10.
@@ -57,6 +58,14 @@ export async function POST(req: NextRequest) {
       locale?: string;
     };
     const lc = locale ?? "en";
+    if (!Array.isArray(items) || items.some((item) => {
+      if (!item || typeof item !== "object") return true;
+      if (item.kind !== "treatment") return false;
+      const treatment = getTreatment(item.id);
+      return !treatment || treatment.bookingOnly || treatment.priceFrom || treatment.price === null;
+    })) {
+      return NextResponse.json({ error: "These services require confirmation with the salon before payment." }, { status: 400 });
+    }
 
     // Recompute every line item from the server-side catalog.
     const lineItems = (items ?? [])

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Clock, ArrowUpRight } from "lucide-react";
 import { Placeholder } from "@/components/visual/placeholder";
 import { treatmentImage } from "@/lib/images";
-import { formatPrice, loc, cn } from "@/lib/utils";
+import { loc, cn } from "@/lib/utils";
+import { treatmentPrice, treatmentDuration } from "@/lib/treatment-display";
 import type { Treatment } from "@/lib/data";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
@@ -55,16 +56,16 @@ export function TreatmentCard({
         </h3>
         <div
           className={cn(
-            "mt-2 flex items-center gap-3 text-sm text-stone",
+            "mt-2 flex flex-wrap items-center gap-3 text-sm text-stone",
             shape === "arch" && "justify-center",
           )}
         >
           <span className="text-obsidian">
-            {dict.treatment.from} {formatPrice(treatment.price)}
+            {treatmentPrice(treatment, locale)}
           </span>
           <span className="text-stone-light">·</span>
           <span className="inline-flex items-center gap-1">
-            <Clock size={13} /> {treatment.durationMin} min
+            <Clock size={13} /> {treatmentDuration(treatment, locale)}
           </span>
         </div>
       </div>
