@@ -160,8 +160,8 @@ export const products: Product[] = [
     name: { en: "Milk Facial Cleanser 8oz", es: "Limpiador Facial de Leche 8oz" },
     tagline: { en: "The gentle daily ritual", es: "El ritual diario suave" },
     description: {
-      en: "A creamy milk cleanser that melts away makeup and impurities without stripping — leaving skin soft, supple and never tight.",
-      es: "Un limpiador cremoso de leche que disuelve maquillaje e impurezas sin resecar — piel suave, flexible y nunca tirante.",
+      en: "A creamy milk cleanser that melts away makeup and impurities without stripping, leaving skin soft, supple and never tight.",
+      es: "Un limpiador cremoso de leche que disuelve maquillaje e impurezas sin resecar: piel suave, flexible y nunca tirante.",
     },
     price: 40,
     compareAt: 100,
@@ -635,7 +635,7 @@ export const treatments: Treatment[] = [
     name: bi("Custom HydraFacial"),
     tagline: bi("Tailored to your skin"),
     description: bi(
-      "Our Custom HydraFacial is an elevated corrective treatment designed specifically for your skin's unique concerns. Following an in-depth analysis, your esthetician personalizes every step using targeted boosters and advanced technologies to address acne, hyperpigmentation, dehydration, sensitivity, fine lines, or loss of firmness — combining HydraFacial technology with professional corrective skincare for visible, long-lasting results.",
+      "Our Custom HydraFacial is an elevated corrective treatment designed specifically for your skin's unique concerns. Following an in-depth analysis, your esthetician personalizes every step using targeted boosters and advanced technologies to address acne, hyperpigmentation, dehydration, sensitivity, fine lines, or loss of firmness, combining HydraFacial technology with professional corrective skincare for visible, long-lasting results.",
     ),
     price: 275,
     durationMin: 75,
@@ -722,8 +722,8 @@ export const reviews: Review[] = [
     date: "2026-05-14",
     source: "google",
     text: {
-      en: "Highly recommend — it was so relaxing. I got a facial and my skin has never looked better. The whole experience felt like a private retreat.",
-      es: "Muy recomendable — fue tan relajante. Me hice un facial y mi piel nunca se vio mejor. Toda la experiencia fue como un retiro privado.",
+      en: "Highly recommend: it was so relaxing. I got a facial and my skin has never looked better. The whole experience felt like a private retreat.",
+      es: "Muy recomendable: fue tan relajante. Me hice un facial y mi piel nunca se vio mejor. Toda la experiencia fue como un retiro privado.",
     },
   },
   {
@@ -752,8 +752,8 @@ export const reviews: Review[] = [
     date: "2026-02-10",
     source: "google",
     text: {
-      en: "Obsessed. The HydroFacial is worth every penny — my skin looks lit from within for weeks afterwards.",
-      es: "Obsesionada. El HydroFacial vale cada centavo — mi piel luce iluminada desde dentro durante semanas.",
+      en: "Obsessed. The HydroFacial is worth every penny; my skin looks lit from within for weeks afterwards.",
+      es: "Obsesionada. El HydroFacial vale cada centavo; mi piel luce iluminada desde dentro durante semanas.",
     },
   },
 ];

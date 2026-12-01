@@ -73,7 +73,7 @@ export function BeforeAfterCarousel({
                   <div key={kind} className="relative aspect-[3/4] overflow-hidden rounded-xl">
                     <Image
                       src={src}
-                      alt={`${label} — ${i + 1}`}
+                      alt={`${label} ${i + 1}`}
                       fill
                       priority={i === 0}
                       sizes="(max-width: 768px) 45vw, 340px"

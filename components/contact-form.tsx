@@ -21,8 +21,8 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
       className="space-y-4"
       onSubmit={(e) => {
         e.preventDefault();
-        const subject = encodeURIComponent(`Enquiry — ${name || "The Arc Beauty"}`);
-        const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
+        const subject = encodeURIComponent(`Enquiry: ${name || "The Arc Beauty"}`);
+        const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
         window.location.href = `mailto:${settings.email}?subject=${subject}&body=${body}`;
         toast.success(m.sending);
       }}

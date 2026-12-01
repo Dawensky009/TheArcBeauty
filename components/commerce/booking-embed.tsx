@@ -29,7 +29,7 @@ export function BookingEmbed({
           src={bookingUrl}
           title={
             treatmentSlug
-              ? `${dict.treatment.bookTitle} — ${treatmentSlug}`
+              ? `${dict.treatment.bookTitle}: ${treatmentSlug}`
               : dict.treatment.bookTitle
           }
           className="h-[44rem] w-full"

@@ -49,13 +49,13 @@
   "services": {
     "eyebrow": "Servicios del salón",
     "title": "Tratamientos, a mano",
-    "subtitle": "Tres pilares de cuidado — cada uno un ritual privado, reservable en segundos.",
+    "subtitle": "Tres pilares de cuidado: cada uno un ritual privado, reservable en segundos.",
     "skincare": "Corrección Avanzada",
-    "skincareDesc": "Microdermabrasión, dermaplaning, PDRN y colágeno — corrección con resultados.",
+    "skincareDesc": "Microdermabrasión, dermaplaning, PDRN y colágeno: corrección con resultados.",
     "facials": "Faciales Signature",
-    "facialsDesc": "De Silver a Platinum — faciales a medida de tu piel.",
+    "facialsDesc": "De Silver a Platinum: faciales a medida de tu piel.",
     "body": "HydraFacial",
-    "bodyDesc": "Signature, Custom y Back HydraFacial — hidratación profunda y glow.",
+    "bodyDesc": "Signature, Custom y Back HydraFacial: hidratación profunda y glow.",
     "cta": "Explorar y reservar"
   },
   "gallery": {
@@ -64,7 +64,7 @@
   },
   "happy": {
     "eyebrow": "Clientas felices",
-    "title": "Radiantes — y se nota",
+    "title": "Radiantes, y se nota",
     "subtitle": "Caras reales, resultados reales, directo desde la cabina.",
     "videoCaption": "Dentro de una sesión",
     "photoAlt": "Clienta feliz en The Arc Beauty"
@@ -72,7 +72,7 @@
   "beforeAfter": {
     "eyebrow": "Resultados reales",
     "title": "Antes y después",
-    "subtitle": "La misma clienta, la misma luz — solo cambió la piel.",
+    "subtitle": "La misma clienta, la misma luz, solo cambió la piel.",
     "before": "Antes",
     "after": "Después",
     "prev": "Anterior",
@@ -90,7 +90,7 @@
   "experience": {
     "eyebrow": "La experiencia Arc",
     "title": "Para ti, y solo para ti",
-    "subtitle": "Cada cita es un ritual privado — sin prisas, siempre adaptado a tu piel.",
+    "subtitle": "Cada cita es un ritual privado: sin prisas, siempre adaptado a tu piel.",
     "stats": {
       "rating": "Valoración",
       "reviews": "Reseñas Google",
@@ -103,14 +103,14 @@
     "eyebrow": "Conoce a la fundadora",
     "name": "Patricia Dumeus",
     "role": "Esteticista Licenciada · Skincare Correctivo y Cuidado Corporal",
-    "p1": "Soy Esteticista Licenciada especializada en skincare correctivo y cuidado corporal avanzado — dedicada a ayudarte a lograr una piel sana y radiante y a sentirte segura en tu propio cuerpo. Mi pasión son los tratamientos personalizados y orientados a resultados que abordan la raíz de los problemas de la piel y promueven su salud a largo plazo.",
+    "p1": "Soy Esteticista Licenciada especializada en skincare correctivo y cuidado corporal avanzado, dedicada a ayudarte a lograr una piel sana y radiante y a sentirte segura en tu propio cuerpo. Mi pasión son los tratamientos personalizados y orientados a resultados que abordan la raíz de los problemas de la piel y promueven su salud a largo plazo.",
     "p2": "Mi formación va más allá de la estética. Como Asistente Dental Licenciada, Flebotomista Licenciada y Auxiliar de Enfermería Certificada (CNA), mi base sanitaria refuerza mi conocimiento clínico, mi atención al detalle y mi compromiso con un cuidado seguro, profesional y compasivo para cada clienta.",
-    "p3": "En The Arc Beauty Services, mi misión es un espacio acogedor y relajante donde la ciencia, el bienestar y el cuidado personalizado se unen — para que luzcas mejor, te sientas mejor y te conviertas en la versión más saludable de ti misma.",
+    "p3": "En The Arc Beauty Services, mi misión es un espacio acogedor y relajante donde la ciencia, el bienestar y el cuidado personalizado se unen para que luzcas mejor, te sientas mejor y te conviertas en la versión más saludable de ti misma.",
     "specialtiesLabel": "Me especializo en",
     "specialties": ["Acné", "Hiperpigmentación", "Melasma", "Tono desigual", "Daño solar", "Envejecimiento prematuro"],
     "credentialsLabel": "Credenciales",
     "credentials": ["Esteticista Licenciada", "Asistente Dental Licenciada", "Flebotomista Licenciada", "Auxiliar de Enfermería (CNA)"],
-    "quote": "Ayudar a otras a alcanzar sus metas de piel y cuerpo es más que mi profesión — es mi propósito.",
+    "quote": "Ayudar a otras a alcanzar sus metas de piel y cuerpo es más que mi profesión; es mi propósito.",
     "cta": "Reservar con Patricia"
   },
   "footer": {
@@ -171,7 +171,7 @@
     "title": "Pago",
     "summary": "Resumen del pedido",
     "pay": "Pagar de forma segura",
-    "success": "Gracias — tu pedido está confirmado.",
+    "success": "Gracias, tu pedido está confirmado.",
     "unavailableTitle": "El pago seguro se está finalizando",
     "unavailableBody": "Los pagos se activan en cuanto se conecte Square. Mientras tanto, reserva por teléfono y nos encargamos de todo.",
     "back": "Volver a la tienda",
@@ -184,7 +184,7 @@
     "subtitle": "Un santuario silencioso para la piel en el corazón de Boca Ratón.",
     "about": "The Arc Beauty Services nació de una idea sencilla: todas merecemos sentirnos seguras y radiantes. Cada ritual se realiza a mano, sin prisas y totalmente adaptado a ti. Entra y deja que devolvamos tu glow.",
     "visitTitle": "Visítanos",
-    "visitBody": "Adoramos a nuestras clientas — reserva con antelación y prepararemos tu ritual privado.",
+    "visitBody": "Adoramos a nuestras clientas. Reserva con antelación y prepararemos tu ritual privado.",
     "formTitle": "Envíanos un mensaje",
     "name": "Nombre",
     "email": "Email",

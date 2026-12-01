@@ -26,7 +26,7 @@ export function Gallery({ dict }: { locale: Locale; dict: Dictionary }) {
                 kind="scene"
                 fill
                 src={src}
-                alt="The Arc Beauty — treatments and glow"
+                alt="The Arc Beauty treatments and glow"
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className={cn("rounded-card", LAYOUT[i])}
               />

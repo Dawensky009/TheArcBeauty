@@ -63,7 +63,7 @@ export function GiftCardPicker({
             type="number"
             min={10}
             inputMode="numeric"
-            placeholder="—"
+            placeholder="0"
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
             className="w-full bg-transparent py-3 pl-2 text-obsidian outline-none placeholder:text-stone-light"

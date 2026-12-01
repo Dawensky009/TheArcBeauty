@@ -49,13 +49,13 @@
   "services": {
     "eyebrow": "Salon services",
     "title": "Treatments, by hand",
-    "subtitle": "Three pillars of care — each a private ritual, booked in moments.",
+    "subtitle": "Three pillars of care, each a private ritual, booked in moments.",
     "skincare": "Advanced Corrective",
-    "skincareDesc": "Microdermabrasion, dermaplaning, PDRN & collagen — results-driven correction.",
+    "skincareDesc": "Microdermabrasion, dermaplaning, PDRN & collagen for results-driven correction.",
     "facials": "Signature Facials",
-    "facialsDesc": "From Silver to Platinum — bespoke facials tailored to your skin.",
+    "facialsDesc": "From Silver to Platinum: bespoke facials tailored to your skin.",
     "body": "HydraFacial",
-    "bodyDesc": "Signature, Custom & Back HydraFacial — deep hydration, instant glow.",
+    "bodyDesc": "Signature, Custom & Back HydraFacial: deep hydration, instant glow.",
     "cta": "Explore & book"
   },
   "gallery": {
@@ -64,7 +64,7 @@
   },
   "happy": {
     "eyebrow": "Happy clients",
-    "title": "Glowing — and telling everyone",
+    "title": "Glowing and telling everyone",
     "subtitle": "Real faces, real results, straight from the treatment room.",
     "videoCaption": "Inside a session",
     "photoAlt": "Happy client at The Arc Beauty"
@@ -72,7 +72,7 @@
   "beforeAfter": {
     "eyebrow": "Real results",
     "title": "Before & after",
-    "subtitle": "The same client, the same light — only the skin has changed.",
+    "subtitle": "The same client, the same light, only the skin has changed.",
     "before": "Before",
     "after": "After",
     "prev": "Previous",
@@ -90,7 +90,7 @@
   "experience": {
     "eyebrow": "The Arc experience",
     "title": "For you, and you only",
-    "subtitle": "Every appointment is a private ritual — never rushed, always tailored to your skin.",
+    "subtitle": "Every appointment is a private ritual: never rushed, always tailored to your skin.",
     "stats": {
       "rating": "Star rating",
       "reviews": "Google reviews",
@@ -103,14 +103,14 @@
     "eyebrow": "Meet the founder",
     "name": "Patricia Dumeus",
     "role": "Licensed Esthetician · Corrective Skincare & Body Care",
-    "p1": "I'm a Licensed Esthetician specializing in corrective skincare and advanced body care — dedicated to helping you achieve healthy, radiant skin and feel confident in your own body. My passion is personalized, results-driven treatments that address the root causes of skin concerns while promoting long-term skin health.",
+    "p1": "I'm a Licensed Esthetician specializing in corrective skincare and advanced body care, dedicated to helping you achieve healthy, radiant skin and feel confident in your own body. My passion is personalized, results-driven treatments that address the root causes of skin concerns while promoting long-term skin health.",
     "p2": "My background reaches beyond aesthetics. As a Licensed Dental Assistant, Licensed Phlebotomist and Certified Nursing Assistant, my healthcare training sharpens my clinical knowledge, attention to detail, and commitment to safe, professional and compassionate care for every client I serve.",
-    "p3": "At The Arc Beauty Services, my mission is a welcoming, relaxing space where science, wellness and personalized care come together — so you can look your best, feel your best, and become the healthiest version of yourself.",
+    "p3": "At The Arc Beauty Services, my mission is a welcoming, relaxing space where science, wellness and personalized care come together, so you can look your best, feel your best, and become the healthiest version of yourself.",
     "specialtiesLabel": "I specialize in",
     "specialties": ["Acne", "Hyperpigmentation", "Melasma", "Uneven skin tone", "Sun damage", "Premature aging"],
     "credentialsLabel": "Credentials",
     "credentials": ["Licensed Esthetician", "Licensed Dental Assistant", "Licensed Phlebotomist", "Certified Nursing Assistant"],
-    "quote": "Helping others achieve their skin and body goals is more than my profession — it's my purpose.",
+    "quote": "Helping others achieve their skin and body goals is more than my profession; it's my purpose.",
     "cta": "Book with Patricia"
   },
   "footer": {
@@ -171,7 +171,7 @@
     "title": "Checkout",
     "summary": "Order summary",
     "pay": "Pay securely",
-    "success": "Thank you — your order is confirmed.",
+    "success": "Thank you, your order is confirmed.",
     "unavailableTitle": "Secure checkout is being finalised",
     "unavailableBody": "Payments go live once Square is connected. Until then, reserve by phone and we'll take care of the rest.",
     "back": "Back to shop",
@@ -182,9 +182,9 @@
     "eyebrow": "Boca Raton",
     "title": "The Maison",
     "subtitle": "A quiet sanctuary for skin in the heart of Boca Raton.",
-    "about": "The Arc Beauty Services was founded on a simple belief — that everyone deserves to feel confident and radiant. Every ritual is performed by hand, never rushed, and tailored entirely to you. Step inside and let us restore your glow.",
+    "about": "The Arc Beauty Services was founded on a simple belief: everyone deserves to feel confident and radiant. Every ritual is performed by hand, never rushed, and tailored entirely to you. Step inside and let us restore your glow.",
     "visitTitle": "Visit us",
-    "visitBody": "We love our clients — book ahead and let us prepare your private ritual.",
+    "visitBody": "We love our clients. Book ahead and let us prepare your private ritual.",
     "formTitle": "Send a note",
     "name": "Name",
     "email": "Email",

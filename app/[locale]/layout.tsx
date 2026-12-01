@@ -53,8 +53,8 @@ export async function generateMetadata({
       type: "website",
       title: "The Arc Beauty Services",
       description: isEs
-        ? "Realza tu glow, descubre tu belleza — Boca Ratón."
-        : "Enhance your glow, discover your beauty — Boca Raton.",
+        ? "Realza tu glow, descubre tu belleza · Boca Ratón."
+        : "Enhance your glow, discover your beauty · Boca Raton.",
       locale: isEs ? "es_US" : "en_US",
     },
   };

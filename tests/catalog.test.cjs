@@ -68,7 +68,17 @@ test('existing treatments remain byte-for-byte equivalent as data', () => {
   const compiled = ts.transpileModule(original,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
   const module = {exports:{}};
   vm.runInThisContext(`(function(exports){${compiled}\n})`)(module.exports);
-  for (const old of module.exports.treatments) assert.deepEqual(data.getTreatment(old.slug),old);
+  // Em dashes were intentionally replaced site-wide with commas/colons, so the
+  // baseline is compared with its dashes normalised. Every other character must
+  // still match exactly.
+  const stripDash = (value) => {
+    if (typeof value === 'string') return value.replace(/\s*\u2014\s*/g, ', ');
+    if (Array.isArray(value)) return value.map(stripDash);
+    if (value && typeof value === 'object')
+      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, stripDash(item)]));
+    return value;
+  };
+  for (const old of module.exports.treatments) assert.deepEqual(data.getTreatment(old.slug),stripDash(old));
 });
 test('program inclusions are explicitly conditional in both languages', () => {
   for (const slug of ['clear-confidence-acne-bootcamp','radiance-renewal-pigment-program','collagen-renewal-elite-4','collagen-renewal-elite-6']) {

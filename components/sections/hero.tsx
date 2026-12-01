@@ -17,7 +17,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <section className="relative -mt-16 min-h-[100svh] w-full overflow-hidden">
       {/* full-bleed studio footage (poster frame under reduced motion) */}
-      <HeroMedia alt="The Arc Beauty — inside the studio" />
+      <HeroMedia alt="The Arc Beauty, inside the studio" />
 
       {/* legibility scrims — warm, tuned for AA contrast under the headline */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#28190d]/88 via-[#28190d]/45 to-[#28190d]/10" />
