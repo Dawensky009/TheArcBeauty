@@ -40,8 +40,10 @@ test('homepage uses the headline and calls to action in the embedded source imag
   const html=renderToStaticMarkup(React.createElement(Hero,{locale,dict}));
   for (const text of expected[locale]) assert.ok(html.includes(text), `missing source headline/CTA: ${text}`);
   assert.ok(html.includes('THE ARC BEAUTY SERVICES'));
-  const primary=html.match(/<a[^>]*href="([^"]+)"[^>]*>[^<]*([^<]*)<svg/);
-  assert.equal(primary?.[1], `/${locale}/treatments`);
+  // Both calls to action from the client's panel must be present. The hero now
+  // promotes booking first, so this checks the destinations, not their order.
+  assert.ok(html.includes(`href="/${locale}/treatments"`), 'missing treatments CTA');
+  assert.ok(html.includes(`href="/${locale}/book"`), 'missing booking CTA');
  }
 });
 test('Maison page replaces its old heading with the supplied headline', async () => {

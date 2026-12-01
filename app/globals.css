@@ -55,6 +55,7 @@
 @theme inline {
   --font-display: var(--font-schibsted);
   --font-body: var(--font-schibsted);
+  --font-serif: var(--font-bodoni);
 }
 
 /* ---------- Base ---------- */
@@ -165,6 +166,39 @@ body::before {
   border: 2px solid var(--color-cream);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+/* ---------- Consulting room: arched doorway holding the studio video ---------- */
+.arch-window {
+  border-radius: 50% 50% 12px 12px / 22% 22% 0 0;
+}
+
+/* Warm brass: the name plaque and the doorway frame. Never brown grounds. */
+.brass {
+  background-image: linear-gradient(
+    160deg,
+    #f7e9bd 0%,
+    #e6cf8b 16%,
+    #d3b453 46%,
+    #c3a033 72%,
+    #a8842a 100%
+  );
+}
+
+@keyframes door-open {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* One opening, like a door, instead of a looping decorative wipe. */
+.door-open {
+  animation: door-open 1.05s var(--ease-out-strong) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-open {
+    animation: none;
+  }
+}
 
 /* ---------- Hero slideshow: subtle Ken-Burns drift ---------- */
 @keyframes kenburns {

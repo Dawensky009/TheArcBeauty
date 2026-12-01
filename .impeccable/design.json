@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T20:35:00Z",
+  "title": "Design System: The Arc Beauty Services",
+  "extensions": {
+    "colorMeta": {
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Warm Ivory",
+        "canonical": "#fffdf8",
+        "tonalRamp": ["#241b12", "#3e2f20", "#5c4733", "#7f674e", "#a68d71", "#c8b39a", "#e8dccb", "#fffdf8"]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Room Cream",
+        "canonical": "#fffaf2",
+        "tonalRamp": ["#241a10", "#3f2d1c", "#5f472e", "#82654a", "#a98b6e", "#cbb59c", "#e9dbc8", "#fffaf2"]
+      },
+      "cream-deep": {
+        "role": "neutral",
+        "displayName": "Cream Deep",
+        "canonical": "#f8f2e5",
+        "tonalRamp": ["#221910", "#3c2b1b", "#5a422d", "#7d6146", "#a3876a", "#c5ae95", "#e2d4c1", "#f8f2e5"]
+      },
+      "silk": {
+        "role": "neutral",
+        "displayName": "Silk",
+        "canonical": "#f3ead6",
+        "tonalRamp": ["#1f1710", "#382818", "#553f29", "#775d41", "#9b8264", "#bfa98e", "#dccdb7", "#f3ead6"]
+      },
+      "silk-deep": {
+        "role": "neutral",
+        "displayName": "Silk Deep",
+        "canonical": "#e9dcc2",
+        "tonalRamp": ["#1e160c", "#352617", "#513d25", "#735a3c", "#967e5f", "#baa488", "#d5c6ab", "#e9dcc2"]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Muted Gold Sand",
+        "canonical": "#cdb37e",
+        "tonalRamp": ["#241b0d", "#3d2e17", "#5b4523", "#7b6033", "#9d7f4d", "#bfa06b", "#cdb37e", "#e9dcc2"]
+      },
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Espresso Obsidian",
+        "canonical": "#2c1b10",
+        "tonalRamp": ["#0c0704", "#150e08", "#20130b", "#2c1b10", "#43291a", "#5f3d27", "#8a6647", "#c9b3a1"]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Studio Taupe",
+        "canonical": "#7c5b40",
+        "tonalRamp": ["#1d140e", "#2e2017", "#433022", "#5c422f", "#7c5b40", "#9b7a5c", "#c0a48a", "#e6d8c9"]
+      },
+      "stone-light": {
+        "role": "neutral",
+        "displayName": "Light Studio Taupe",
+        "canonical": "#8a6647",
+        "tonalRamp": ["#1d140e", "#2f2116", "#463224", "#5f4531", "#7c5b40", "#8a6647", "#a98a6c", "#d3bda8"]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Mustard Brass",
+        "canonical": "#c3a033",
+        "tonalRamp": ["#2e2406", "#4c3a0b", "#6d5313", "#8f6e1e", "#b08c2c", "#c3a033", "#d8ba55", "#f1e7c6"]
+      },
+      "gold-bright": {
+        "role": "primary",
+        "displayName": "Brass Sheen",
+        "canonical": "#d8ba55",
+        "tonalRamp": ["#2e2406", "#4c3a0b", "#6d5313", "#8f6e1e", "#b08c2c", "#c3a033", "#d8ba55", "#fdf6e0"]
+      },
+      "gold-soft": {
+        "role": "primary",
+        "displayName": "Soft Mustard",
+        "canonical": "#f1e7c6",
+        "tonalRamp": ["#241c0a", "#3f3213", "#5e4c1d", "#7f682b", "#a3873c", "#c5aa63", "#e0d099", "#f1e7c6"]
+      },
+      "gold-ink": {
+        "role": "primary",
+        "displayName": "Deep Brass Ink",
+        "canonical": "#765b12",
+        "tonalRamp": ["#1f1805", "#332708", "#4a380c", "#5e4610", "#765b12", "#93731f", "#b59448", "#d9c58f"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(44, 27, 16, 0.12)",
+        "tonalRamp": ["rgba(44, 27, 16, 0.9)", "rgba(44, 27, 16, 0.75)", "rgba(44, 27, 16, 0.6)", "rgba(44, 27, 16, 0.45)", "rgba(44, 27, 16, 0.3)", "rgba(44, 27, 16, 0.2)", "rgba(44, 27, 16, 0.12)", "rgba(44, 27, 16, 0.06)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The exact client headline and page h1s. Never uppercased, never paired with an eyebrow chip."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Supporting copy, capped near 42ch in the wall column."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Plaque lines, meta, values, buttons. Tracked caps, never below 11px."
+      },
+      "plaque": {
+        "displayName": "Plaque Serif",
+        "purpose": "Patricia's name on the brass plaque only. Never used for UI."
+      }
+    },
+    "shadows": [
+      {
+        "name": "frame stand-off",
+        "value": "0 30px 60px -45px rgba(44, 27, 16, 0.6)",
+        "purpose": "The arched brass frame standing off the ivory wall."
+      },
+      {
+        "name": "floating control",
+        "value": "0 1px 2px rgba(44, 27, 16, 0.04), 0 8px 24px -12px rgba(44, 27, 16, 0.14), 0 24px 60px -34px rgba(44, 27, 16, 0.22)",
+        "purpose": "Caption chip and pause control floating over the video."
+      },
+      {
+        "name": "legacy soft",
+        "value": "0 1px 2px rgba(44, 27, 16, 0.04), 0 8px 24px -12px rgba(44, 27, 16, 0.14), 0 24px 60px -34px rgba(44, 27, 16, 0.22)",
+        "purpose": "Existing sections below the hero, pending migration. Not for new work."
+      },
+      {
+        "name": "legacy lift",
+        "value": "0 2px 4px rgba(44, 27, 16, 0.05), 0 14px 32px -14px rgba(44, 27, 16, 0.2), 0 32px 72px -38px rgba(44, 27, 16, 0.28)",
+        "purpose": "Existing raised surfaces below the hero, pending migration."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-strong",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Default easing for state transitions and the door reveal."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Drawers and sheets elsewhere in the site."
+      },
+      {
+        "name": "door-open",
+        "value": "clip-path inset(0 0 0 100%) to inset(0 0 0 0), 1.05s cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "The arch opens once on load. Removed under prefers-reduced-motion."
+      },
+      {
+        "name": "state-transition",
+        "value": "200ms ease",
+        "purpose": "Hover and colour changes on controls."
+      }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "360px", "note": "Smallest tested viewport; Book must be above the fold." },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px", "note": "Hero switches from stacked to the 41/59 room." },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The booking action. Mustard ground, espresso label, squared 2px edge, full width inside the appointment slip.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">BOOK YOUR EXPERIENCE<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;padding:14px 24px;background:var(--color-gold,#c3a033);color:var(--color-obsidian,#2c1b10);border:1px solid #a8842a;border-radius:2px;font:600 0.72rem/1.2 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color 200ms ease}.ds-btn-primary:hover{background:var(--color-gold-bright,#d8ba55)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}.ds-btn-primary svg{flex:none}"
+    },
+    {
+      "name": "Secondary Link",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The quieter path to the treatment catalog, sitting under the primary action.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">EXPLORE TREATMENTS<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px;color:var(--color-obsidian,#2c1b10);font:600 0.72rem/1.2 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:color 200ms ease}.ds-btn-secondary:hover{color:var(--color-gold-ink,#765b12)}.ds-btn-secondary:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}.ds-btn-secondary svg{flex:none}"
+    },
+    {
+      "name": "Appointment Slip",
+      "kind": "card",
+      "refersTo": "card-appointment",
+      "description": "The letterpress appointment card. Flat ivory stock, hairline border, a 3px gold bar, a slip number and a squared primary action.",
+      "html": "<div class=\"ds-slip\"><div class=\"ds-slip__bar\"></div><div class=\"ds-slip__body\"><div class=\"ds-slip__row\"><p class=\"ds-slip__label\">YOUR FIRST VISIT</p><span class=\"ds-slip__no\">NO. 01</span></div><h2 class=\"ds-slip__title\">Skin consultation</h2><p class=\"ds-slip__meta\">Analysis and a plan for your skin</p><div class=\"ds-slip__rule\"></div><a class=\"ds-slip__cta\" href=\"#\">BOOK YOUR EXPERIENCE</a><a class=\"ds-slip__secondary\" href=\"#\">EXPLORE TREATMENTS</a></div></div>",
+      "css": ".ds-slip{max-width:448px;background:var(--color-ivory,#fffdf8);border:1px solid rgba(44,27,16,0.12);border-radius:3px;overflow:hidden;font-family:\"Schibsted Grotesk\",Helvetica,Arial,sans-serif;color:var(--color-obsidian,#2c1b10)}.ds-slip__bar{height:3px;background:var(--color-gold,#c3a033)}.ds-slip__body{padding:16px}.ds-slip__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ds-slip__label{margin:0;color:var(--color-gold-ink,#765b12);font-size:0.7rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase}.ds-slip__no{color:var(--color-gold-ink,#765b12);font-size:0.7rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase}.ds-slip__title{margin:8px 0 0;font-size:1.125rem;font-weight:600;line-height:1.35;letter-spacing:-0.01em}.ds-slip__meta{margin:4px 0 0;color:var(--color-stone,#7c5b40);font-size:0.875rem;line-height:1.35}.ds-slip__rule{height:1px;margin:16px 0;background:rgba(44,27,16,0.12)}.ds-slip__cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;padding:14px 24px;background:var(--color-gold,#c3a033);color:var(--color-obsidian,#2c1b10);border:1px solid #a8842a;border-radius:2px;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:background-color 200ms ease}.ds-slip__cta:hover{background:var(--color-gold-bright,#d8ba55)}.ds-slip__cta:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}.ds-slip__secondary{display:block;padding:10px 0 2px;color:var(--color-obsidian,#2c1b10);font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;text-align:center;text-decoration:none}.ds-slip__secondary:hover{color:var(--color-gold-ink,#765b12)}@media (min-width:640px){.ds-slip__body{padding:24px}}"
+    },
+    {
+      "name": "Brass Plaque",
+      "kind": "custom",
+      "description": "The practice name, Patricia and her credential on a beveled brass plate. It replaces the hero eyebrow chip.",
+      "html": "<div class=\"ds-plaque\"><span class=\"ds-plaque__eyebrow\">THE ARC BEAUTY SERVICES</span><span class=\"ds-plaque__name\">Patricia Dumeus</span><span class=\"ds-plaque__role\">LICENSED ESTHETICIAN</span></div>",
+      "css": ".ds-plaque{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px;border-radius:3px;background-image:linear-gradient(160deg,#f7e9bd 0%,#e6cf8b 16%,#d3b453 46%,#c3a033 72%,#a8842a 100%);box-shadow:inset 0 0 0 1px rgba(125,97,28,0.5),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(74,53,12,0.22),0 2px 6px -2px rgba(44,27,16,0.3);font-family:\"Schibsted Grotesk\",Helvetica,Arial,sans-serif}.ds-plaque__eyebrow,.ds-plaque__role{color:#1f1403;font-size:0.7rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,0.35)}.ds-plaque__name{font-family:\"Bodoni Moda\",Georgia,serif;font-size:1.05rem;line-height:1;color:var(--color-obsidian,#2c1b10);text-shadow:0 1px 0 rgba(255,255,255,0.4)}.ds-plaque__role{margin-top:4px}"
+    },
+    {
+      "name": "Arched Window",
+      "kind": "custom",
+      "description": "The studio video seen through a brass arched frame, with a caption chip and a squared pause control.",
+      "html": "<div class=\"ds-arch\"><div class=\"ds-arch__video\"><span class=\"ds-arch__caption\"><span class=\"ds-arch__dot\"></span>THE STUDIO · BOCA RATON</span><button class=\"ds-arch__control\" type=\"button\" aria-label=\"Pause the studio video\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M9 5v14\"/><path d=\"M15 5v14\"/></svg></button></div></div>",
+      "css": ".ds-arch{box-sizing:border-box;width:100%;padding:10px;border-radius:50% 50% 12px 12px / 22% 22% 0 0;background-image:linear-gradient(160deg,#f7e9bd 0%,#e6cf8b 16%,#d3b453 46%,#c3a033 72%,#a8842a 100%);box-shadow:0 0 0 1px rgba(125,97,28,0.4),0 30px 60px -45px rgba(44,27,16,0.6)}.ds-arch__video{position:relative;height:320px;border-radius:50% 50% 12px 12px / 22% 22% 0 0;background:var(--color-cream-deep,#f8f2e5);box-shadow:inset 0 0 0 1px rgba(44,27,16,0.25);overflow:hidden}.ds-arch__caption{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:2px;background:rgba(255,250,242,0.95);color:var(--color-obsidian,#2c1b10);font:600 0.7rem/1.2 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.14em;text-transform:uppercase;box-shadow:0 1px 2px rgba(44,27,16,0.04),0 8px 24px -12px rgba(44,27,16,0.14)}.ds-arch__dot{width:6px;height:6px;border-radius:999px;background:var(--color-gold,#c3a033)}.ds-arch__control{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:2px;background:rgba(255,250,242,0.95);color:var(--color-obsidian,#2c1b10);cursor:pointer}.ds-arch__control:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Consulting Room",
+    "overview": "The Arc is presented as a private practice you step into, not a spa landing page. Warm ivory walls, a brass name plaque, a letterpress appointment slip and one tall arched window holding the studio's own footage. The room is quiet and exact: specificity earns trust, and luxury is the setting rather than the claim.\n\nMaterials carry the depth. Brass is a metal gradient, paper is flat stock with a hairline edge, and the only ornament is a 3px mustard rule or a live caption. Nothing floats on a soft shadow, and nothing loops decoratively. The doorway opens once and then holds still.\n\nThe hero is the first expression of this world. The sections below it still use the older rounded, soft-shadow vocabulary; they are pending migration, and the two vocabularies must not be mixed inside one surface.",
+    "keyCharacteristics": [
+      "Warm ivory ground, espresso text, mustard hairlines.",
+      "Brass and letterpress, not glassmorphism and soft UI.",
+      "One accent (mustard); no red, no brown grounds.",
+      "Real footage through a framed arch, with a pause control.",
+      "Wide grotesk everywhere; one serif reserved for the plaque name.",
+      "Squared 2–3px paper edges; the arch is the only curve."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Mustard is the only accent color in the system. Brass is a material, not a second accent. No red, no cool blue, no green, no second warm hue competing with the gold.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ivory Ground Rule",
+        "body": "Backgrounds are ivory, cream or cream-deep. A brown or espresso field is never a section background; espresso is text and linework only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brass-Is-Metal Rule",
+        "body": "The brass gradient appears only on the name plaque and the arched frame. It is never used as a page or card background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plaque Serif Rule",
+        "body": "Bodoni is reserved for Patricia's name on the brass plaque. It is never used for headings, buttons, slip numbers or body copy.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Eyebrow-Chip Rule",
+        "body": "Do not float a tracked-caps label immediately above an oversized h1. The practice name, the practitioner and the credential live on the plaque instead; that object is the kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Exact Headline Rule",
+        "body": "The client headline \"Where Advanced Skincare Meets Timeless Beauty\" is set exactly, in one h1, with no added words or line breaks that change its reading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two-Halves Rule",
+        "body": "At large sizes the composition is always wall and room side by side. Do not center a single column over the video; the split is the world.",
+        "section": "layout"
+      },
+      {
+        "name": "The Book-Above-The-Fold Rule",
+        "body": "On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, the values line moves below the arch, never the booking.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "New surfaces are flat at rest. A shadow is allowed only when an object floats over media or physically stands off the wall.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Soft-Card Rule",
+        "body": "Do not put a large blurred shadow and a 24px radius on a content card. Paper is square, thin-edged and matte.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Arch Rule",
+        "body": "There is at most one arch per surface. It is a frame for real footage, with a brass band 8 to 10px wide, an inner rebate and a caption. The arch is never a decorative shape behind text.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep the logo exactly as supplied; never redraw, recolor or resize it.",
+      "Do keep the client's studio video in the hero, never a still, except the reduced-motion poster fallback.",
+      "Do keep Book as the primary action, fully visible in the first viewport from 360x640 up.",
+      "Do set the exact client headline in one h1 with the display grotesk.",
+      "Do put the practice name, Patricia and her credential on the brass plaque.",
+      "Do use the brass gradient only for the plaque and the arch frame.",
+      "Do use Bodoni only for Patricia's name on the plaque.",
+      "Do keep paper flat, squared and hairline-edged.",
+      "Do state only real prices, durations and claims; omit what the client has not confirmed.",
+      "Do respect prefers-reduced-motion: pause the video, show the poster, remove the door animation.",
+      "Do keep a visible pause control on any autoplaying footage."
+    ],
+    "donts": [
+      "Don't use red anywhere, including error and sale accents.",
+      "Don't use brown or espresso as a section background.",
+      "Don't float a tracked-caps eyebrow immediately above the h1.",
+      "Don't put soft shadows or 24px radii on new cards.",
+      "Don't use pills inside the consulting-room surfaces; pills are legacy below the hero.",
+      "Don't use em dashes in site copy; en dashes only in numeric ranges.",
+      "Don't invent prices, durations, review portraits or credentials.",
+      "Don't loop decorative motion or auto-open the arch more than once."
+    ]
+  }
+}
