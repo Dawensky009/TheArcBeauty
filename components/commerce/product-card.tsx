@@ -44,7 +44,7 @@ export function ProductCard({
           className="transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.06]"
         />
 
-        {/* glassmorphism "Key Ingredients" — reveals on hover */}
+        {/* glassmorphism "Key Ingredients": reveals on hover */}
         <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 translate-y-3 opacity-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
           <div className="glass rounded-2xl p-3.5">
             <p className="eyebrow text-gold-ink">{dict.product.ingredients}</p>

@@ -57,6 +57,7 @@ const programDetails: Partial<Record<string, Pick<Treatment, "bestFor" | "benefi
       text("Helps relieve back congestion and dryness", "Ayuda a aliviar la congestión y sequedad de la espalda"),
       text("Promotes relaxation and stress relief", "Favorece la relajación y el alivio del estrés"),
       text("Leaves skin feeling smooth, radiant and refreshed", "Deja la piel suave, luminosa y fresca"),
+      text("Perfect before birthdays, weddings, vacations or special events", "Perfecto antes de cumpleaños, bodas, vacaciones o eventos especiales"),
     ],
   },
   "luxury-back-facial": {
@@ -153,7 +154,7 @@ export const patriciaTreatments: Treatment[] = [
     ["Personalized home-care plan", "Plan personalizado de cuidado en casa"],
     ["One home-care kit", "Un kit de cuidado en casa"],
   ]) }),
-  service("radiance-renewal-pigment-program", "Radiance Renewal Pigment Correction Program™", "Programa Radiance Renewal™ para tono desigual", 2500, null, "packages", "A personalized 10-session program focused on the appearance of uneven skin tone, including concerns about melasma and hyperpigmentation. Sessions adapt to your skin's response. Consistent care and daily sun protection are recommended; results vary.", "Un programa personalizado de 10 sesiones enfocado en el aspecto del tono desigual, incluidas inquietudes sobre melasma e hiperpigmentación. Las sesiones se adaptan a la respuesta de tu piel. Se recomienda constancia y protección solar diaria; los resultados varían.", { sessions: 10, isPackage: true, includes: possible([
+  service("radiance-renewal-pigment-program", "Radiance Renewal Pigment Correction Program™", "Programa Radiance Renewal™ para tono desigual", 2500, null, "packages", "A personalized 10-session program focused on the appearance of uneven skin tone, including concerns about melasma and hyperpigmentation. Sessions adapt to your skin's response. Consistent care, daily sun protection and professional home care products are recommended; results vary.", "Un programa personalizado de 10 sesiones enfocado en el aspecto del tono desigual, incluidas inquietudes sobre melasma e hiperpigmentación. Las sesiones se adaptan a la respuesta de tu piel. Se recomienda constancia, protección solar diaria y productos profesionales de cuidado en casa; los resultados varían.", { sessions: 10, isPackage: true, includes: possible([
     ["Professional skin analysis", "Análisis profesional de la piel"],
     ["Customized corrective facial", "Facial de cuidado específico personalizado"],
     ["Professional chemical peels", "Exfoliaciones químicas profesionales"],

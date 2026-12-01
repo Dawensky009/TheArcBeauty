@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { MapPin, Phone, ArrowUpRight, Clock } from "lucide-react";
 import { MAISON_IMAGE } from "@/lib/images";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
@@ -9,6 +10,20 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { ContactForm } from "@/components/contact-form";
 import { InstagramIcon, FacebookIcon } from "@/components/ui/social-icons";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return {
+    title: dict.hero.title,
+    description: dict.hero.subtitle,
+  };
+}
 
 export default async function MaisonPage({
   params,

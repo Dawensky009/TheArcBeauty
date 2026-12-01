@@ -1,4 +1,4 @@
-# Intégration PATRICIA-2 — contenu et vérification
+# Intégration PATRICIA-2: contenu et vérification
 
 ## Source et périmètre
 

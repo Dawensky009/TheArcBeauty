@@ -3,7 +3,7 @@ import { getSettings } from "@/lib/data";
 import type { Dictionary } from "@/lib/i18n";
 
 /**
- * Booking — Square Appointments. When NEXT_PUBLIC_SQUARE_BOOKING_URL is set,
+ * Booking: Square Appointments. When NEXT_PUBLIC_SQUARE_BOOKING_URL is set,
  * embeds the salon's published Square booking site. Until then, shows a
  * refined concierge fallback so the page is always functional.
  *

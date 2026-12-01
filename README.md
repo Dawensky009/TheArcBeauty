@@ -1,16 +1,16 @@
 # The Arc Beauty Services
 
-A bespoke, light editorial e-commerce & salon-booking website for **The Arc Beauty Services** — a skincare & facial studio in Boca Raton, FL. Rebuilt from scratch as a luxury, "fancy" experience: cream & nude-silk palette, soft-gold accents, deep-obsidian type, vivid full-colour photography and a captivating hero slideshow.
+A bespoke, light editorial e-commerce & salon-booking website for **The Arc Beauty Services**: a skincare & facial studio in Boca Raton, FL. Rebuilt from scratch as a luxury, "fancy" experience: cream & nude-silk palette, soft-gold accents, deep-obsidian type, vivid full-colour photography and a captivating hero slideshow.
 
 ## Highlights
 
-- **Cinematic hero slideshow** — vivid, full-colour beauty imagery, crossfade + Ken-Burns, autoplay, arrows & dots.
-- **E-commerce** — product grid with hover-to-zoom and glassmorphism "Key Ingredients" panels, cart drawer, checkout (Square-ready).
-- **Salon services & booking** — services showcase, treatment pages with an inline booking flow (Square Appointments-ready, graceful concierge fallback).
-- **Bespoke Google Reviews** — elegant 5★ social proof (no generic widget).
-- **Bilingual** — English / Spanish (`/en`, `/es`) with locale routing.
-- **Fully responsive** — phone, tablet & desktop; swipe carousels and adaptive layouts on mobile.
-- **Design-engineering polish** — custom easing curves, scroll reveals, `prefers-reduced-motion` support, AA contrast.
+- **Cinematic hero slideshow**: vivid, full-colour beauty imagery, crossfade + Ken-Burns, autoplay, arrows & dots.
+- **E-commerce**: product grid with hover-to-zoom and glassmorphism "Key Ingredients" panels, cart drawer, checkout (Square-ready).
+- **Salon services & booking**: services showcase, treatment pages with an inline booking flow (Square Appointments-ready, graceful concierge fallback).
+- **Bespoke Google Reviews**: elegant 5★ social proof (no generic widget).
+- **Bilingual**: English / Spanish (`/en`, `/es`) with locale routing.
+- **Fully responsive**: phone, tablet & desktop; swipe carousels and adaptive layouts on mobile.
+- **Design-engineering polish**: custom easing curves, scroll reveals, `prefers-reduced-motion` support, AA contrast.
 
 ## Stack
 
@@ -40,7 +40,7 @@ Copy `.env.example` to `.env.local` and fill in as services are connected:
 | `SQUARE_ACCESS_TOKEN` / `SQUARE_LOCATION_ID` / `SQUARE_ENVIRONMENT` | Payments & checkout (Square Online Checkout) |
 | `GOOGLE_PLACES_API_KEY` | Live Google rating / reviews |
 
-The app runs fully without any keys — booking, checkout and reviews show graceful, on-brand fallbacks.
+The app runs fully without any keys: booking, checkout and reviews show graceful, on-brand fallbacks.
 
 ## Project structure
 
@@ -54,7 +54,7 @@ proxy.ts             locale redirect (Next 16 proxy)
 
 ## Notes
 
-Photography is sourced from Unsplash as premium placeholders — swap the URLs in `lib/images.ts` for the client's own HD assets. Catalog content lives in `lib/data.ts` and mirrors the intended CMS schema (Sanity-ready).
+Photography is sourced from Unsplash as premium placeholders: swap the URLs in `lib/images.ts` for the client's own HD assets. Catalog content lives in `lib/data.ts` and mirrors the intended CMS schema (Sanity-ready).
 
 ---
 

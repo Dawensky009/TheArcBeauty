@@ -70,7 +70,7 @@ export function ItsBack({ locale, dict }: { locale: Locale; dict: Dictionary }) 
 
         <Reveal className="mt-14">
           <div className="grid auto-rows-[14rem] grid-cols-1 gap-4 sm:grid-cols-2 sm:auto-rows-[15rem] lg:grid-cols-4 lg:auto-rows-[17rem]">
-            {/* Package I — large */}
+            {/* Package I: large */}
             {p1 && (
               <PackageTile
                 treatment={p1}
@@ -109,7 +109,7 @@ export function ItsBack({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               <span className="eyebrow absolute bottom-5 left-5 text-cream">Signature Facial</span>
             </div>
 
-            {/* Package II — wide */}
+            {/* Package II: wide */}
             {p2 && (
               <PackageTile
                 treatment={p2}

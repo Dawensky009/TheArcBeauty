@@ -2,7 +2,7 @@ import type { Localized } from "./utils";
 import { patriciaTreatments } from "./patricia-treatments";
 
 /* ------------------------------------------------------------------ *
- * Data layer — seeded from the existing site (the BRIEF).
+ * Data layer: seeded from the existing site (the BRIEF).
  * Shapes mirror the intended Sanity schema so this can be swapped for
  * a live CMS client later without touching components.
  * ------------------------------------------------------------------ */
@@ -276,21 +276,41 @@ export const products: Product[] = [
 /* ---------------------------- Treatments --------------------------- */
 
 /** EN-only helper: Patricia's service copy is English for now (ES mirrors EN
- *  until translated — loc() only falls back on null/undefined, so we duplicate). */
+ *  until translated: loc() only falls back on null/undefined, so we duplicate). */
 const bi = (t: string): Localized => ({ en: t, es: t });
 
 export const treatmentCategoryLabels: Record<Treatment['category'], { en: string; es: string }> = {
-  signature: { en: "Signature Facials", es: "Faciales exclusivos" },
-  advanced: { en: "Advanced Skincare", es: "Cuidado facial avanzado" },
+  signature: { en: "Signature Facials", es: "Faciales Signature" },
+  advanced: { en: "Advanced Facials", es: "Faciales avanzados" },
   hydrafacial: { en: "HydraFacial", es: "Tratamientos HydraFacial" },
-  "body-sculpting": { en: "Body Sculpting", es: "Modelado corporal" },
-  waxing: { en: "Waxing & Brows", es: "Depilación y cejas" },
-  brightening: { en: "Brightening", es: "Tratamientos iluminadores" },
-  consultation: { en: "Consultation", es: "Consulta" },
-  "foot-detox": { en: "Foot Detox", es: "Baño iónico de pies" },
+  waxing: { en: "Professional Waxing Services", es: "Servicios profesionales de depilación" },
+  brightening: { en: "Intimate Brightening Treatment", es: "Tratamiento iluminador íntimo" },
+  "foot-detox": { en: "Foot Detox", es: "Detox de pies" },
   "teeth-whitening": { en: "Teeth Whitening", es: "Blanqueamiento dental" },
+  "body-sculpting": { en: "Body Sculpting", es: "Modelado corporal" },
   "body-wrapping": { en: "Body Wrapping", es: "Envoltura corporal" },
   packages: { en: "Packages & Programs", es: "Paquetes y programas" },
+  consultation: { en: "Consultation", es: "Consulta" },
+};
+
+/* Category introductions from PATRICIA-2.docx, translated. */
+export const treatmentCategoryIntros: Partial<Record<Treatment['category'], Localized>> = {
+  "body-sculpting": {
+    en: "Enhance your natural curves with our non-invasive body sculpting treatment. This service combines ultrasonic cavitation, radio frequency (RF) and wood therapy to help improve skin firmness, reduce the appearance of cellulite, and contour target areas. A consultation is recommended to determine eligibility; a customized series may be recommended for optimal results.",
+    es: "Realza tus curvas naturales con nuestro tratamiento no invasivo de modelado corporal. Combina cavitación ultrasónica, radiofrecuencia (RF) y maderoterapia para ayudar a mejorar la firmeza de la piel, reducir la apariencia de la celulitis y contornear las zonas deseadas. Se recomienda una consulta para determinar la idoneidad; puede recomendarse una serie personalizada para obtener los mejores resultados.",
+  },
+  waxing: {
+    en: "Enjoy smooth, soft skin with our professional waxing services. We gently remove unwanted hair using quality products and techniques designed to minimize discomfort and irritation, leaving your skin feeling refreshed and beautifully smooth.",
+    es: "Disfruta de una piel suave y cuidada con nuestros servicios profesionales de depilación. Retiramos el vello con delicadeza utilizando productos y técnicas de calidad pensados para minimizar las molestias y la irritación, dejando tu piel fresca y suavemente cuidada.",
+  },
+  brightening: {
+    en: "Reveal smoother, more even-looking skin with our specialized Intimate Brightening Treatment. This gentle service helps improve the appearance of dark spots and discoloration caused by shaving, waxing, friction and irritation in delicate external areas. Each treatment is customized to your skin's needs, and multiple sessions may be recommended for optimal results.",
+    es: "Revela una piel más suave y de tono más uniforme con nuestro Tratamiento iluminador íntimo. Este servicio suave ayuda a mejorar la apariencia de manchas y discromías causadas por el afeitado, la depilación, la fricción y la irritación en zonas externas delicadas. Cada tratamiento se personaliza según las necesidades de tu piel y pueden recomendarse varias sesiones para obtener los mejores resultados.",
+  },
+  packages: {
+    en: "At The Arc Beauty Services, we believe healthy skin is achieved through consistency, not one-time treatments. Our corrective programs are designed to deliver progressive, long-term improvements using professional treatments, customized home care recommendations, and ongoing skin evaluations.",
+    es: "En The Arc Beauty Services creemos que una piel sana se consigue con constancia, no con tratamientos aislados. Nuestros programas correctivos están diseñados para lograr mejoras progresivas y duraderas mediante tratamientos profesionales, recomendaciones personalizadas de cuidado en casa y evaluaciones continuas de la piel.",
+  },
 };
 
 export const treatments: Treatment[] = [

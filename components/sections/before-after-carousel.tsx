@@ -12,7 +12,7 @@ interface Pair {
 }
 
 /**
- * Before / after carousel — one matched pair at a time, swipeable.
+ * Before / after carousel: one matched pair at a time, swipeable.
  * Keeps the section compact instead of stacking every pair.
  */
 export function BeforeAfterCarousel({

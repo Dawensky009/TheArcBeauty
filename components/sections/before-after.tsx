@@ -5,7 +5,7 @@ import { BeforeAfterCarousel } from "./before-after-carousel";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 /**
- * Before / after — real client results in a compact, swipeable carousel.
+ * Before / after: real client results in a compact, swipeable carousel.
  * (Side-by-side pairs rather than a drag-slider: the shots are handheld at
  * slightly different angles, so a slider would read as misaligned.)
  */

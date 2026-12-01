@@ -19,10 +19,10 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       {/* full-bleed studio footage (poster frame under reduced motion) */}
       <HeroMedia alt="The Arc Beauty, inside the studio" />
 
-      {/* legibility scrims — warm, tuned for AA contrast under the headline */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#28190d]/88 via-[#28190d]/45 to-[#28190d]/10" />
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#1b1108]/60 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#1b1108]/82 via-[#1b1108]/25 to-transparent" />
+      {/* legibility scrims: deep studio green from the client's headline panel, tuned for AA contrast */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#21302d]/88 via-[#21302d]/45 to-[#21302d]/10" />
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#16211f]/60 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#16211f]/82 via-[#16211f]/25 to-transparent" />
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[100rem] flex-col px-6 pb-8 pt-28 sm:px-8 lg:px-14 lg:pb-12 lg:pt-32">
         {/* headline */}
@@ -40,7 +40,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             {h.subtitle}
           </p>
 
-          {/* CTAs — treatments + booking, from PATRICIA-2.docx */}
+          {/* CTAs: treatments + booking, from PATRICIA-2.docx */}
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link
               href={`/${locale}/treatments`}
@@ -59,6 +59,10 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               {h.bookCta}
             </Link>
           </div>
+
+          <p className="mt-8 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-cream/60">
+            {h.values}
+          </p>
         </div>
 
         {/* spacer with a guaranteed minimum gap so the CTAs never crowd the cards */}

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
-import { getTreatments, treatmentCategoryLabels } from "@/lib/data";
+import { getTreatments, treatmentCategoryLabels, treatmentCategoryIntros } from "@/lib/data";
 import { loc } from "@/lib/utils";
 import { Memberships } from "@/components/sections/memberships";
 import { PageHero } from "@/components/ui/page-hero";
@@ -18,7 +18,13 @@ export default async function TreatmentsPage({
   const l = locale as Locale;
   const all = getTreatments();
 
-  const groups = Object.entries(treatmentCategoryLabels).map(([key, label]) => ({ key, label: loc(label, l) }));
+  const groups = Object.entries(treatmentCategoryLabels).map(([key, label]) => ({
+    key,
+    label: loc(label, l),
+    intro: treatmentCategoryIntros[key as keyof typeof treatmentCategoryIntros]
+      ? loc(treatmentCategoryIntros[key as keyof typeof treatmentCategoryIntros]!, l)
+      : null,
+  }));
 
   return (
     <>
@@ -34,11 +40,16 @@ export default async function TreatmentsPage({
           if (items.length === 0) return null;
           return (
             <section key={g.key} id={g.key} className="scroll-mt-28">
-              <div className="mb-10 flex items-end justify-between border-b border-line pb-5">
-                <h2 className="font-display text-3xl md:text-4xl">{g.label}</h2>
-                <span className="eyebrow text-stone">
-                  {String(items.length).padStart(2, "0")}
-                </span>
+              <div className="mb-10 border-b border-line pb-5">
+                <div className="flex items-end justify-between">
+                  <h2 className="font-display text-3xl md:text-4xl">{g.label}</h2>
+                  <span className="eyebrow text-stone">
+                    {String(items.length).padStart(2, "0")}
+                  </span>
+                </div>
+                {g.intro && (
+                  <p className="mt-4 max-w-3xl text-sm leading-relaxed text-stone">{g.intro}</p>
+                )}
               </div>
               <div className="grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4">
                 {items.map((t, i) => (

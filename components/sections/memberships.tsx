@@ -12,6 +12,7 @@ export function Memberships({ locale }: { locale: Locale }) {
         {memberships[locale].map((membership) => (
           <article key={membership.name} className="border border-line p-6 lg:p-8">
             <h3 className="font-display text-2xl text-obsidian">{membership.name}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-stone">{membership.tagline}</p>
             <p className="mt-3 text-xl text-obsidian">${membership.monthlyPrice}<span className="text-sm text-stone">{es ? "/mes" : "/month"}</span></p>
             <ul className="mt-6 list-disc space-y-3 pl-5 text-sm leading-relaxed text-stone">
               {membership.benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}

@@ -97,7 +97,7 @@ test('program audiences and benefits from PATRICIA-2 are available in both langu
     ['radiance-renewal-pigment-program', 5, 6],
     ['collagen-renewal-elite-4', 6, 6],
     ['collagen-renewal-elite-6', 6, 6],
-    ['celebration-glow-experience', 1, 4],
+    ['celebration-glow-experience', 1, 5],
     ['luxury-back-facial', 1, 0],
   ]) {
     const item = data.getTreatment(slug);

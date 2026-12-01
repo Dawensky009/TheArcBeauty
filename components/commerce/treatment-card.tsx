@@ -49,7 +49,7 @@ export function TreatmentCard({
 
       <div className={cn("mt-4", shape === "arch" && "text-center")}>
         {treatment.isPackage && (
-          <span className="eyebrow text-gold-ink">{dict.popular.eyebrow}</span>
+          <span className="eyebrow text-gold-ink">{dict.treatment.package}</span>
         )}
         <h3 className="font-display mt-1 text-xl leading-tight transition-colors duration-200 group-hover:text-gold-ink">
           {name}

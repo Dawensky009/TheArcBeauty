@@ -3,7 +3,7 @@
     "treatments": "Tratamientos",
     "shop": "Tienda",
     "giftCards": "Tarjetas regalo",
-    "maison": "La Maison",
+    "maison": "Nuestra Historia",
     "book": "Reservar",
     "menu": "Menú",
     "close": "Cerrar",
@@ -18,13 +18,14 @@
     "subtitle": "Descubre faciales correctivos personalizados, cuidados avanzados de la piel y lujosos tratamientos corporales diseñados para realzar tu belleza natural y recuperar la confianza.",
     "cta": "Explorar tratamientos",
     "bookCta": "Reserva tu experiencia",
+    "values": "CUIDADO PERSONALIZADO · EXPERIENCIA PROFESIONAL · BIENESTAR ELEVADO",
     "cardShop": "Tienda",
     "cardShopDesc": "Esenciales selectos",
     "cardTreatments": "Tratamientos",
     "cardTreatmentsDesc": "Faciales y rituales",
     "cardGift": "Tarjetas regalo",
     "cardGiftDesc": "El regalo del glow",
-    "cardMaison": "La Maison",
+    "cardMaison": "Nuestra Historia",
     "cardMaisonDesc": "Visítanos"
   },
   "bestsellers": {
@@ -152,6 +153,7 @@
     "bestFor": "Ideal para",
     "benefits": "Beneficios",
     "bookTitle": "Reserva tu cita",
+    "package": "Paquete",
     "bookSubtitle": "Elige la hora que prefieras. Un pequeño depósito asegura tu cita y se aplica a tu saldo."
   },
   "giftCards": {
@@ -180,7 +182,7 @@
   },
   "maison": {
     "eyebrow": "Boca Ratón",
-    "title": "La Maison",
+    "title": "Donde el cuidado avanzado de la piel se une a la belleza atemporal",
     "subtitle": "Un santuario silencioso para la piel en el corazón de Boca Ratón.",
     "about": "The Arc Beauty Services nació de una idea sencilla: todas merecemos sentirnos seguras y radiantes. Cada ritual se realiza a mano, sin prisas y totalmente adaptado a ti. Entra y deja que devolvamos tu glow.",
     "visitTitle": "Visítanos",

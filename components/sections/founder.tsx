@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 /**
- * Founder section — Patricia Dumeus, Licensed Esthetician & owner of
+ * Founder section: Patricia Dumeus, Licensed Esthetician & owner of
  * The Arc Beauty Services. Portrait + bio, specialties, credentials,
  * mission quote. Copy lives in lib/dictionaries.
  */

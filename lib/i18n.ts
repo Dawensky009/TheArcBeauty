@@ -14,7 +14,7 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
-/** Synchronous getter — dictionaries are bundled JSON, no async needed. */
+/** Synchronous getter: dictionaries are bundled JSON, no async needed. */
 export function getDictionary(locale: string): Dictionary {
   return dictionaries[isLocale(locale) ? locale : defaultLocale];
 }

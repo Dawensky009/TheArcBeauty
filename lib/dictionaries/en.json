@@ -3,7 +3,7 @@
     "treatments": "Treatments",
     "shop": "Shop",
     "giftCards": "Gift Cards",
-    "maison": "The Maison",
+    "maison": "Our Story",
     "book": "Book Now",
     "menu": "Menu",
     "close": "Close",
@@ -18,13 +18,14 @@
     "subtitle": "Discover personalized corrective facials, advanced skincare, and luxurious body treatments designed to enhance your natural beauty and restore confidence.",
     "cta": "Explore Treatments",
     "bookCta": "Book Your Experience",
+    "values": "PERSONALIZED CARE · PROFESSIONAL EXPERTISE · ELEVATED WELLNESS",
     "cardShop": "Shop",
     "cardShopDesc": "Curated essentials",
     "cardTreatments": "Treatments",
     "cardTreatmentsDesc": "Facials & rituals",
     "cardGift": "Gift Cards",
     "cardGiftDesc": "The gift of glow",
-    "cardMaison": "The Maison",
+    "cardMaison": "Our Story",
     "cardMaisonDesc": "Visit us"
   },
   "bestsellers": {
@@ -152,6 +153,7 @@
     "bestFor": "Best for",
     "benefits": "Benefits",
     "bookTitle": "Reserve your appointment",
+    "package": "Package",
     "bookSubtitle": "Choose a time that suits you. A small deposit secures your slot and is applied to your balance."
   },
   "giftCards": {
@@ -180,7 +182,7 @@
   },
   "maison": {
     "eyebrow": "Boca Raton",
-    "title": "The Maison",
+    "title": "Where Advanced Skincare Meets Timeless Beauty",
     "subtitle": "A quiet sanctuary for skin in the heart of Boca Raton.",
     "about": "The Arc Beauty Services was founded on a simple belief: everyone deserves to feel confident and radiant. Every ritual is performed by hand, never rushed, and tailored entirely to you. Step inside and let us restore your glow.",
     "visitTitle": "Visit us",

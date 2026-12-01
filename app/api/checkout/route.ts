@@ -3,10 +3,10 @@ import { getProduct, getTreatment } from "@/lib/data";
 import { loc } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ *
- * Checkout — Square Online Checkout (hosted Payment Link).
+ * Checkout: Square Online Checkout (hosted Payment Link).
  * Degrades gracefully: without Square keys, returns { configured:false }
  * and the client falls back to "reserve by phone".
- * Prices are ALWAYS recomputed server-side from lib/data.ts — the client
+ * Prices are ALWAYS recomputed server-side from lib/data.ts: the client
  * price is never trusted (anti price-tampering).
  * ------------------------------------------------------------------ */
 

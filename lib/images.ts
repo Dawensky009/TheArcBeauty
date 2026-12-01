@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ *
- * Curated free imagery (Unsplash CDN) — placeholders for the client's
+ * Curated free imagery (Unsplash CDN): placeholders for the client's
  * own HD photography. All IDs verified to return 200. Swap freely.
  * ------------------------------------------------------------------ */
 
@@ -7,11 +7,11 @@ function img(id: string, w = 1200): string {
   return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 }
 
-// Hero — full-bleed editorial image (Full HD). Black-woman beauty / self-care
+// Hero: full-bleed editorial image (Full HD). Black-woman beauty / self-care
 // portrait in warm bronze tones (matches the palette). Unsplash, verified 200.
 export const HERO_FULL = img("1618509682637-e4790939cf96", 1920);
 
-// Hero — vivid, full-colour beauty slideshow (saturation-picked)
+// Hero: vivid, full-colour beauty slideshow (saturation-picked)
 export const HERO_SLIDES: string[] = [
   img("1624819318229-f006595a4993", 1400), // bronzed glow close-up
   img("1699206791200-414d95e68450", 1400), // luminous skin, hand on chin
@@ -30,19 +30,19 @@ export const SERVICE_IMAGES: Record<string, string> = {
 // Maison / about
 export const MAISON_IMAGE = img("1600334129128-685c5582fd35");
 
-// Founder — Patricia, owner. Warm professional portrait (Unsplash, verified 200).
-// Founder portrait — Patricia Dumeus (local asset in /public)
+// Founder: Patricia, owner. Warm professional portrait (Unsplash, verified 200).
+// Founder portrait: Patricia Dumeus (local asset in /public)
 export const FOUNDER_IMAGE = "/patricia.png";
 
 /* ------------------------------------------------------------------ *
  * Real salon media (client-supplied, served from /public/media).
  * ------------------------------------------------------------------ */
 
-// Hero — client's own footage (compressed for web) + poster frame.
+// Hero: client's own footage (compressed for web) + poster frame.
 export const HERO_VIDEO = "/media/hero.mp4";
 export const HERO_POSTER = "/media/hero-poster.jpg";
 
-// Happy clients — real photos + a testimonial clip.
+// Happy clients: real photos + a testimonial clip.
 export const HAPPY_IMAGES: string[] = [
   "/media/happy/1.jpg",
   "/media/happy/2.jpg",
@@ -51,14 +51,14 @@ export const HAPPY_IMAGES: string[] = [
 ];
 export const HAPPY_VIDEO = "/media/happy/testimonial.mp4";
 
-// Before / after — same client, matched angles.
+// Before / after: same client, matched angles.
 export const BEFORE_AFTER: { before: string; after: string }[] = [
   { before: "/media/ba/before-1.jpg", after: "/media/ba/after-2.jpg" },
   { before: "/media/ba/before-2.jpg", after: "/media/ba/after-4.jpg" },
   { before: "/media/ba/before-3.jpg", after: "/media/ba/after-3.jpg" },
 ];
 
-// Editorial gallery — real work from the studio.
+// Editorial gallery: real work from the studio.
 export const GALLERY_IMAGES: string[] = [
   "/media/treatments/facial-1.png",
   "/media/treatments/ear-wax-1.jpg",
@@ -69,7 +69,7 @@ export const GALLERY_IMAGES: string[] = [
   "/media/treatments/back-facial-1.jpg",
 ];
 
-// Products — one image per slug
+// Products: one image per slug
 const PRODUCT_IMAGES: Record<string, string> = {
   "skin-stem-cell-plus-serum": img("1620916297397-a4a5402a3c6c", 800),
   "peppermint-toner-organic": img("1632452479455-e3d5e3159b63", 800),
@@ -81,7 +81,7 @@ const PRODUCT_IMAGES: Record<string, string> = {
   "petalisse-body-oil": img("1625457191941-9023e1fb14d4", 800),
 };
 
-// Treatments — facial / spa imagery per slug
+// Treatments: facial / spa imagery per slug
 const TREATMENT_IMAGES: Record<string, string> = {
   // Signature Facial Collection
   "silver-facial": img("1544717304-a2db4a7b16ee"),

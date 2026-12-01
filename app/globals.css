@@ -1,43 +1,42 @@
 @import "tailwindcss";
 
 /* ============================================================
-   THE ARC BEAUTY — Design System (Light Editorial · Cream & Gold)
+   THE ARC BEAUTY: Design System (Light Editorial · Cream & Gold)
    Cream / Nude Silk backgrounds · Soft Gold accents ·
    Deep Obsidian for text & high contrast. No dark backgrounds.
    ============================================================ */
 
 @theme {
-  /* — Warm beige / almond backgrounds — */
-  --color-cream: #fcf3e7;
-  --color-cream-deep: #fae2c8;   /* Beige Radiance */
-  --color-ivory: #fffaf2;
-  --color-silk: #f4ddc1;
-  --color-silk-deep: #ecd1b2;
-  --color-sand: #d6a276;         /* Rich Almond */
+  /* Warm ivory backgrounds (client correction: warm ivory, not brown) */
+  --color-cream: #fffaf2;
+  --color-cream-deep: #f8f2e5;   /* Warm surface */
+  --color-ivory: #fffdf8;
+  --color-silk: #f3ead6;
+  --color-silk-deep: #e9dcc2;
+  --color-sand: #cdb37e;         /* Muted gold sand */
 
-  /* — Espresso / taupe text — */
+  /* Espresso / taupe text */
   --color-obsidian: #2c1b10;     /* deep espresso (warm high-contrast) */
   --color-stone: #7c5b40;        /* warm taupe (muted) */
-  --color-stone-light: #8a6647;  /* warm dim — darkened to pass AA (4.6:1 on cream) */
+  --color-stone-light: #8a6647;  /* warm dim: darkened to pass AA (4.6:1 on cream) */
 
-  /* — Bronze & gold — */
-  --color-gold: #c97e3c;         /* Gilded Bronze — decorative accent */
-  --color-gold-ink: #9a5a28;     /* deep bronze — legible gold text */
-  --color-gold-bright: #f3c17d;  /* Lustrous Gold — hover / sheen */
-  --color-gold-soft: #fae2c8;    /* Beige Radiance — tints / fills */
-  --color-cocoa: #ba4e36;        /* Deep Cocoa — rich deep accent */
+  /* Mustard gold (client correction: gold / yellow mustard) */
+  --color-gold: #c3a033;         /* Yellow mustard: accent */
+  --color-gold-ink: #765b12;     /* Deep gold ink: legible accent text */
+  --color-gold-bright: #d8ba55;  /* Lighter mustard: hover / sheen */
+  --color-gold-soft: #f1e7c6;    /* Soft mustard tint: fills */
 
-  /* — Lines / surfaces — */
+  /* Lines / surfaces */
   --color-line: rgba(44, 27, 16, 0.12);
   --color-line-strong: rgba(44, 27, 16, 0.18);
 
-  /* — Radii (template = very rounded) — */
+  /* Radii (template = very rounded) */
   --radius-pill: 999px;
   --radius-card: 1.5rem;
   --radius-xl2: 2rem;
 
-  /* — Soft shadows (light-mode depth) — */
-  /* Soft UI Evolution — layered depth: contact + mid + ambient */
+  /* Soft shadows (light-mode depth) */
+  /* Soft UI Evolution, layered depth: contact + mid + ambient */
   --shadow-soft:
     0 1px 2px rgba(44, 27, 16, 0.04),
     0 8px 24px -12px rgba(44, 27, 16, 0.14),
@@ -47,7 +46,7 @@
     0 14px 32px -14px rgba(44, 27, 16, 0.2),
     0 32px 72px -38px rgba(44, 27, 16, 0.28);
 
-  /* — Easings (Emil Kowalski) — */
+  /* Easings (Emil Kowalski) */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -133,8 +132,8 @@ body::before {
 .halo-gold {
   background: radial-gradient(
     60% 60% at 50% 40%,
-    rgba(201, 126, 60, 0.22) 0%,
-    rgba(201, 126, 60, 0.07) 40%,
+    rgba(195, 160, 51, 0.22) 0%,
+    rgba(195, 160, 51, 0.07) 40%,
     transparent 72%
   );
 }

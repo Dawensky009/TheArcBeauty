@@ -1,4 +1,4 @@
-// Shared Motion (framer) primitives — easing + variants.
+// Shared Motion (framer) primitives: easing + variants.
 // Emil Kowalski: strong custom curves, enter = ease-out, short stagger.
 import type { Variants, Transition } from "motion/react";
 
@@ -11,7 +11,7 @@ export const baseTransition: Transition = {
   ease: easeOutStrong,
 };
 
-/** Fade + rise. Nothing appears from nothing — small offset, never scale(0). */
+/** Fade + rise. Nothing appears from nothing: small offset, never scale(0). */
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0, transition: baseTransition },

@@ -6,7 +6,7 @@ import { HAPPY_IMAGES, HAPPY_VIDEO } from "@/lib/images";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 /**
- * Happy clients — real photos and a testimonial clip from the studio.
+ * Happy clients: real photos and a testimonial clip from the studio.
  * The video is click-to-play (poster + controls) so nothing autoplays.
  */
 export function HappyCustomers({ dict }: { locale: Locale; dict: Dictionary }) {
