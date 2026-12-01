@@ -18,6 +18,7 @@ export function Memberships({ locale }: { locale: Locale }) {
               {membership.benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
             </ul>
             {membership.included && <p className="mt-6 text-sm leading-relaxed text-stone">{membership.included}</p>}
+            <p className="mt-4 text-sm font-medium text-gold-ink">{membership.closing}</p>
             <Link href={`/${locale}/maison`} className="mt-8 inline-block border-b border-obsidian pb-1 text-sm text-obsidian">
               {es ? `Consultar sobre ${membership.name}` : `Enquire about ${membership.name}`}
             </Link>

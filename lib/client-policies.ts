@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 
-type Membership = { name: string; monthlyPrice: number; tagline: string; benefits: string[]; included?: string };
+type Membership = { name: string; monthlyPrice: number; tagline: string; benefits: string[]; closing: string; included?: string };
 export const memberships: Record<Locale, Membership[]> = {
   en: [
     { name: "Essential Glow", monthlyPrice: 99, tagline: "Enjoy consistent skincare with exclusive membership privileges designed to keep your skin healthy and radiant.", benefits: [
@@ -12,7 +12,7 @@ export const memberships: Record<Locale, Membership[]> = {
       "$25 birthday treatment credit",
       "Priority booking and exclusive member promotions",
       "Invitations to special events and appreciation celebrations",
-    ], included: "Includes professional cleansing, exfoliation, extraction, and finishing products based on your skin needs." },
+    ], closing: "Your glow deserves consistent care. Join The Arc Society today!", included: "Includes professional cleansing, exfoliation, extraction, and finishing products based on your skin needs." },
     { name: "Prestige VIP", monthlyPrice: 199, tagline: "Experience elevated skincare and luxury wellness with premium treatments and exclusive VIP rewards.", benefits: [
       "One 60-minute Hydrofacial or qualifying Advanced Corrective Facial monthly",
       "One complimentary 30-minute Express Facial",
@@ -24,7 +24,7 @@ export const memberships: Record<Locale, Membership[]> = {
       "VIP priority booking and exclusive event invitations",
       "Early access to new treatments and promotions",
       "$20 guest discount every 3 months",
-    ] },
+    ], closing: "Experience more. Save more. Glow with VIP privileges." },
   ],
   es: [
     { name: "Essential Glow", monthlyPrice: 99, tagline: "Disfruta de un cuidado constante con privilegios exclusivos para miembros, diseñados para mantener tu piel sana y radiante.", benefits: [
@@ -36,7 +36,7 @@ export const memberships: Record<Locale, Membership[]> = {
       "Crédito de $25 para un tratamiento de cumpleaños",
       "Prioridad de reserva y promociones exclusivas para miembros",
       "Invitaciones a eventos especiales y celebraciones de agradecimiento",
-    ], included: "Incluye limpieza profesional, exfoliación, extracción y productos de acabado según las necesidades de tu piel." },
+    ], closing: "Tu glow merece un cuidado constante. Únete hoy a The Arc Society.", included: "Incluye limpieza profesional, exfoliación, extracción y productos de acabado según las necesidades de tu piel." },
     { name: "Prestige VIP", monthlyPrice: 199, tagline: "Vive un cuidado de la piel elevado y bienestar de lujo con tratamientos premium y recompensas VIP exclusivas.", benefits: [
       "Un Hydrofacial o facial correctivo avanzado elegible de 60 minutos al mes",
       "Un facial exprés de cortesía de 30 minutos",
@@ -48,7 +48,7 @@ export const memberships: Record<Locale, Membership[]> = {
       "Prioridad de reserva VIP e invitaciones a eventos exclusivos",
       "Acceso anticipado a nuevos tratamientos y promociones",
       "$20 de descuento para un invitado cada 3 meses",
-    ] },
+    ], closing: "Vive más. Ahorra más. Brilla con los privilegios VIP." },
   ],
 };
 
