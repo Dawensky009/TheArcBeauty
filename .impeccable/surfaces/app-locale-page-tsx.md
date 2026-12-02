@@ -1,15 +1,15 @@
 ---
-version: 1
+version: 2
 slug: "app-locale-page-tsx"
 primary_target: "app/[locale]/page.tsx"
-related_targets: ["components/sections/hero.tsx", "components/sections/hero-media.tsx"]
+related_targets: ["components/sections/hero.tsx", "components/sections/hero-media.tsx", "components/layout/nav.tsx"]
 ---
 
 # Surface brief: Home hero
 
 ## Scope
 
-The first viewport of `/[locale]` only. The header markup is unchanged; the nav already uses its ink palette because the hero ground is light. The announcement bar, the sections below the hero, and every other route stay untouched.
+The first viewport of `/[locale]` only. The nav keeps its markup and gains the light-over-film state at the top of the home page. The announcement bar, the sections below the hero, and every other route stay untouched.
 
 ## Visitor mode
 
@@ -21,32 +21,32 @@ Women 28 to 55 in and around Boca Raton with acne, pigmentation, texture, dehydr
 
 ## Proof and content
 
-Patricia Dumeus, licensed esthetician and owner. The exact client headline. The studio's own video. A consultation and skin analysis. The values line. No invented prices, claims, durations or reviews.
+Patricia Dumeus, licensed esthetician and owner. The exact client headline. The studio's own video. A consultation and skin analysis. The three brand values. No invented prices, claims, durations or reviews.
 
 ## Constraints
 
-Logo frozen. Ivory and mustard palette, no red, no brown ground. Video required, never replaced by a still except the reduced-motion poster fallback. No em dashes. One h1. The primary action must be reachable in the first viewport on mobile.
+Logo frozen. Ivory and mustard palette, no red, no brown section ground. The video must fill the hero and is never replaced by a still except the reduced-motion poster. No em dashes. One h1. Book is the primary action and must be fully visible in the first viewport on mobile.
 
 ## Chosen direction
 
-The Protocol Wall. The hero is a clinical poster on unprinted stock: the exact headline set across the module at poster scale, one flat mustard action block, a measured lower band divided by a hairline, and the studio video as a captioned plate on the grid. Signature: the poster is set once on load, type uncovered from the baseline and the bands settling into place.
+The Studio Screen. The first hero, restored: the client's studio film fills the frame, warm scrims carry the contrast, cream type sits directly on the film, and a short glass index of the site rests along the bottom edge. Signature: the film runs full frame and the interface stays quiet enough to see the room.
 
 ## Unresolved
 
-None blocking. A later pass can carry the same modular world into the sections below.
+None blocking. The sections below the hero keep their existing soft vocabulary and can migrate later.
 
 ## Direction contract
 
-THESIS: The hero is a diagnosed, typeset clinical record, not a spa room dressed in antique props. It refuses plaque, arch, letterpress slip and every soft card.
+THESIS: The studio is shown, not described. The client's own film is the hero; the copy is a film credit laid over it, not a panel placed beside it.
 
-OWN-WORLD: Unprinted warm ivory ground, espresso ink, one mustard signal used as a flat field; a twelve-column module with hairline seams; wide grotesk at poster scale, flush left and ragged right, tabular caps for labels; the studio footage as a photographic plate with a printed caption. No serif, no radius, no shadow.
+OWN-WORLD: Full-bleed warm footage, espresso scrims, cream grotesk at poster scale, one mustard pill for booking, a clear ringed pill for the catalog, and three glass index cards pinned to the bottom edge. No serif, no frame, no arch, no poster grid.
 
-STORY: Patricia works from a real diagnosis, and this practice has the discipline to prove it. The next step is a consultation.
+STORY: This is the room where the work happens, and the practitioner is confident enough to show it plainly. The next step is a consultation.
 
-FIRST VIEWPORT: The exact headline occupies the top nine columns at 3.4 to 5.5rem, breaking over three lines; the values sit as a right-marginal column baseline-aligned to its last line. A hairline closes the top band. Below it, six columns carry the subtitle, the flat mustard Book Your Experience block with Explore Treatments beside it, and the consultation line; the other six hold the captioned studio video as a 16:10 plate. The practice credit and Patricia close the left column, bottom-aligned to the plate. Book is fully visible at 1440x900.
+FIRST VIEWPORT: The practice name as a tracked credit with a gold rule, the exact headline at 2.35 to 4.6rem in cream, the subtitle, the mustard Book pill and the ringed Explore pill, then the three index cards at the bottom edge. The film bleeds to every viewport edge. Book is fully visible at 1440x900 and from 360x640 up.
 
-MOBILE: One column in reading order: headline, subtitle, Book, Explore, consultation line, the video plate, then the values and the practice credit. Book is inside the first viewport down to 360x640; the video begins in the first viewport on 390x844.
+MOBILE: One reading order: eyebrow, headline, subtitle, Book, Explore, then the index cards two across. The first card rows stay in view on 390x844; on short phones the cards may fall below the fold, never the booking.
 
-FORM: The Protocol Wall. The roll assigned grounded direction 4 (the orchid herbarium mount); the Swiss grid poster wall challenger was fused with the product and won both axes on audience identification and product clarity, so it supplies the form. The assignment's bookishness survives only as the printed-stock discipline it donated: the page is set matter, not painted matter. Seed reference: seed:90db7af703017b31.
+FORM: The Studio Screen. The original full-bleed video hero, with the current client copy, Book-first action and a keyboard-accessible pause control. The film supplies the image; the scrims supply the contrast.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

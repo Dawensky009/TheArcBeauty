@@ -7,11 +7,11 @@ import { HERO_VIDEO, HERO_POSTER } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 /**
- * The studio's own footage, set as the hero's photographic plate.
+ * The studio's own footage, full frame.
  *
  * Motion rules:
  * - No autoplay attribute. The video starts only when it is at least a quarter
- *   in view, so mobile does not download 4.5MB below the fold.
+ *   in view, so a below-fold hero does not download 4.5MB for nothing.
  * - Under prefers-reduced-motion the video is paused and never started; the
  *   poster image is shown instead.
  * - A keyboard-accessible pause/play control satisfies WCAG 2.2.2.
@@ -22,10 +22,12 @@ export function HeroMedia({
   alt,
   pauseLabel,
   playLabel,
+  controlClassName,
 }: {
   alt: string;
   pauseLabel: string;
   playLabel: string;
+  controlClassName?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const manual = useRef(false);
@@ -100,7 +102,7 @@ export function HeroMedia({
         src={HERO_POSTER}
         alt={alt}
         fill
-        sizes="(max-width: 1024px) 100vw, 50vw"
+        sizes="100vw"
         className={cn(
           "hidden object-cover object-center motion-reduce:block",
           failed && "block",
@@ -112,7 +114,10 @@ export function HeroMedia({
           type="button"
           onClick={toggle}
           aria-label={playing ? pauseLabel : playLabel}
-          className="absolute bottom-2 right-2 z-10 grid h-11 w-11 place-items-center bg-gold text-obsidian transition-colors duration-200 hover:bg-gold-bright focus-visible:outline-cream motion-reduce:hidden"
+          className={cn(
+            "absolute z-10 grid h-11 w-11 place-items-center bg-gold text-obsidian transition-colors duration-200 hover:bg-gold-bright focus-visible:outline-cream motion-reduce:hidden",
+            controlClassName ?? "bottom-2 right-2",
+          )}
         >
           {playing ? (
             <Pause size={15} strokeWidth={2} aria-hidden="true" />

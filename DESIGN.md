@@ -1,6 +1,6 @@
 ---
 name: The Arc Beauty Services
-description: A corrective skincare studio in Boca Raton, set as a clinical poster on unprinted ivory stock with one flat mustard signal.
+description: A corrective skincare studio in Boca Raton, shown through its own film, full frame, with cream type over warm scrims and a mustard booking action.
 colors:
   ivory: "#fffdf8"
   cream: "#fffaf2"
@@ -19,46 +19,58 @@ colors:
 typography:
   display:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.35rem, 10.5vw, 3.6rem)"
+    fontSize: "clamp(2.35rem, 5vw, 4.6rem)"
     fontWeight: 600
     lineHeight: 0.94
-    letterSpacing: "-0.035em"
-  display-large:
+    letterSpacing: "-0.02em"
+  display-es:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(3.4rem, 5.6vw, 5.5rem)"
+    fontSize: "clamp(2.2rem, 4vw, 3.6rem)"
     fontWeight: 600
     lineHeight: 0.94
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.02em"
   body:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
-  lede:
+  body-large:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.95rem"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.625
   small:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.375
+    lineHeight: 1.35
+  card-label:
+    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.06em"
   label:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
-    letterSpacing: "0.16em"
+    letterSpacing: "0.18em"
+  eyebrow:
+    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.72rem"
+    fontWeight: 600
+    letterSpacing: "0.34em"
   micro:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.7rem"
     fontWeight: 600
     letterSpacing: "0.18em"
 rounded:
-  none: "0"
-  focus: "2px"
-  card: "1.5rem"
   pill: "999px"
+  card: "1.5rem"
+  thumb: "0.75rem"
+  control: "0"
+  focus: "2px"
 spacing:
   2xs: "4px"
   xs: "8px"
@@ -72,204 +84,200 @@ components:
     backgroundColor: "{colors.gold}"
     textColor: "{colors.obsidian}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0 20px"
-    height: "56px"
+    rounded: "{rounded.pill}"
+    padding: "16px 36px"
   button-primary-hover:
     backgroundColor: "{colors.gold-bright}"
   button-secondary:
-    textColor: "{colors.obsidian}"
+    textColor: "{colors.cream}"
     typography: "{typography.label}"
-    padding: "0"
-  studio-plate:
-    backgroundColor: "{colors.cream-deep}"
-    border: "1px inset rgba(44, 27, 16, 0.1)"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.pill}"
+    padding: "16px 32px"
+  index-card:
+    backgroundColor: "rgba(255, 250, 242, 0.8)"
+    textColor: "{colors.obsidian}"
+    rounded: "{rounded.card}"
+    padding: "10px"
   media-control:
     backgroundColor: "{colors.gold}"
     textColor: "{colors.obsidian}"
     size: "44px"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.control}"
 ---
 
 # Design System: The Arc Beauty Services
 
 ## Overview
 
-**Creative North Star: "The Protocol Wall"**
+**Creative North Star: "The Studio Screen"**
 
-The Arc is presented as a diagnosed, typeset clinical record, not a spa room dressed in antique props. The exact client headline is set at poster scale across a twelve-column module on unprinted warm ivory. A hairline closes the top band, a measured band carries the copy and one flat mustard action block, and the studio's own footage sits in the right half as a captioned photographic plate.
+The Arc opens on its own film. The studio footage fills the frame, warm scrims carry the contrast, and the exact client headline sits in it in cream at poster scale. A mustard pill books the visit, a second pill opens the treatment catalog, and a short glass index of the site rests along the bottom edge.
 
-The page is set matter, not painted matter. There is one grotesk voice, no serif, no radius, no shadow and no decorative frame. Depth comes from scale, alignment and the single mustard field; the only ornament is a hairline, a square caption mark or a live caption. The poster is typeset once on load and then holds still.
-
-The hero is the first expression of this world. The sections below it still use the older rounded, soft-shadow vocabulary; they are pending migration, and the two vocabularies must not be mixed inside one surface.
+This is the first hero, restored. It is a film credit rather than a brochure cover: the practice name is a tracked-caps kicker with a gold rule, the headline is the only large object, and the video is never replaced by a still except the reduced-motion poster. The interface stays quiet so the room can be seen.
 
 **Key Characteristics:**
 
-- Unprinted ivory ground, espresso ink, hairline seams.
-- One accent, mustard, used as a flat field for the primary action and the media control.
-- One grotesk voice at every size; no serif anywhere.
-- A twelve-column poster module with a measured lower band.
-- The studio video as a captioned plate, never a framed ornament.
-- Square edges throughout the hero; motion is a single typesetting reveal.
-- No red, no brown ground, no em dashes.
+- The client's own studio film, full-bleed and looping.
+- Cream type over warm espresso scrims, never flat white on raw video.
+- One accent, mustard, carried by the Book pill and the media control.
+- A single grotesk voice; no serif.
+- Pill actions, glass index cards and soft shadows, matching the sections below.
+- The exact client headline, Book first, Explore second.
+- No red, no brown section grounds, no em dashes.
 
 ## Colors
 
-A warm neutral stock lit by one mustard signal, with no metallic gradient and no second accent.
+A warm room filmed in low light, with one mustard signal and cream type.
 
 ### Primary
 
-- **Mustard Signal** (#c3a033): the single accent. The Book block, the pause/play control, the square caption mark and the hairline focus ring. It may be a flat field on a control; it never becomes a page wash.
-- **Mustard Sheen** (#d8ba55): hover only, one step lighter than the signal.
-- **Deep Mustard Ink** (#765b12): small accent text, the consultation label and the practice imprint. Legible on ivory at 6:1 or better.
+- **Mustard Signal** (#c3a033): the single accent. The Book pill, the pause/play control and the focus ring. It may fill a control; it never becomes a page wash.
+- **Mustard Sheen** (#d8ba55): hover only, one step lighter.
+- **Deep Mustard Ink** (#765b12): small accent text on light surfaces, card arrows, focus outline.
 - **Soft Mustard** (#f1e7c6): selection and quiet tint fills only.
 
 ### Neutral
 
-- **Warm Ivory** (#fffdf8): paper surfaces and card stock.
-- **Poster Cream** (#fffaf2): the wall ground, the page background and the nav ground.
-- **Cream Deep** (#f8f2e5): the plate ground before the video paints.
-- **Silk** (#f3ead6) / **Silk Deep** (#e9dcc2): secondary surfaces and tonal layering below the hero.
-- **Espresso Obsidian** (#2c1b10): primary text and the Book label. Never pure black.
-- **Studio Taupe** (#7c5b40): supporting copy and marginal values. Warm, never grey.
-- **Hairline** (rgba(44, 27, 16, 0.12)): the band rules, the vertical seam and inset plate ring.
+- **Warm Ivory** (#fffdf8): light surfaces and card stock.
+- **Poster Cream** (#fffaf2): the page ground once the film ends, and the nav ground on scroll.
+- **Cream Deep** (#f8f2e5): quiet section fills and inset media ground.
+- **Silk** (#f3ead6) / **Silk Deep** (#e9dcc2): secondary surfaces and tonal layering.
+- **Espresso Obsidian** (#2c1b10): primary text on light surfaces and the Book label. Never pure black.
+- **Studio Taupe** (#7c5b40): supporting copy, card descriptions and meta.
+- **Cream Type** (#fffaf2 at 85 to 100%): headline and body over the film.
+- **Hairline** (rgba(44, 27, 16, 0.12)): card rings, rules and nav border.
+
+### Scrims
+
+- **Left wash** (#28190d at 88% to 10%): carries headline contrast on desktop.
+- **Top and bottom falloff** (#1b1108 at 60% and 82%): protects the nav and the index cards.
+
+Scrims are lighting, not a background color. They are never used as a flat section field.
 
 ### Named Rules
 
 **The One Accent Rule.** Mustard is the only accent color in the system. No red, no cool blue, no green, no second warm hue competing with the gold.
 
-**The Ivory Ground Rule.** Backgrounds are ivory, cream or cream-deep. A brown or espresso field is never a section background; espresso is text and linework only.
-
-**The Mustard-Field Rule.** Mustard may fill a control, a mark or the Book block. It is never a page, section or card background.
+**The Film-Not-Field Rule.** The hero ground is the client's footage. Do not replace it with a brown, cream or gradient panel; a still is allowed only as the reduced-motion poster.
 
 ## Typography
 
 **Display Font:** Schibsted Grotesk (with Helvetica Neue, Arial)
 **Body Font:** Schibsted Grotesk (with Helvetica Neue, Arial)
 
-**Character:** One precise, slightly wide grotesk does all the talking. The headline carries the poster; labels are tracked caps; supporting copy stays quiet. There is no serif, no italic voice and no second family. Clinical confidence comes from scale and alignment, never from ornament.
+**Character:** One precise, slightly wide grotesk does all the talking. The headline carries the film; the eyebrow is a small tracked credit; the index cards use compact caps and a quiet line of taupe. There is no serif and no second family.
 
 ### Hierarchy
 
-- **Display** (600, clamp 2.35rem to 3.6rem, line-height 0.94, -0.035em): the exact client headline on phones. The Spanish headline uses its own smaller clamp because it runs longer. Uppercase is never applied.
-- **Display Large** (600, clamp 3.4rem to 5.5rem, line-height 0.94, -0.035em): the exact client headline from 1024px up. It occupies nine of twelve columns and breaks over three lines.
-- **Body** (400, 1rem, line-height 1.6): the subtitle and running copy, capped near 46ch.
-- **Lede** (400, 0.95rem, line-height 1.625): the subtitle on phones, and quiet long-form copy elsewhere.
-- **Small** (400, 0.875rem, line-height 1.375): the consultation detail and the practice credit name.
-- **Label** (600, 0.75rem, uppercase, 0.16em): the Book label, Explore link, studio caption, marginal values and consultation label.
+- **Display** (600, clamp 2.35rem to 4.6rem, line-height 0.94, -0.02em): the exact client headline in English. It is capped at 16ch and never uppercased.
+- **Display ES** (600, clamp 2.2rem to 3.6rem, line-height 0.94): the longer Spanish headline, set one step smaller so it holds the same block.
+- **Body** (400, 1rem, line-height 1.6): the subtitle on phones.
+- **Body Large** (400, 1.125rem, line-height 1.625): the subtitle from 640px up.
+- **Small** (400, 0.875rem, line-height 1.35): card descriptions from 1024px up.
+- **Card Label** (600, 0.8rem, uppercase, 0.06em): the three index card names.
+- **Label** (600, 0.75rem, uppercase, 0.18em): Book and Explore labels, card descriptions on phones.
+- **Eyebrow** (600, 0.72rem, uppercase, 0.34em): the practice credit above the headline, with a 36px gold rule.
 - **Micro** (600, 0.7rem, uppercase, 0.18em to 0.22em): the sitewide eyebrow utility and nav meta. Never below 11px.
 
 ### Named Rules
 
-**The One Voice Rule.** Schibsted Grotesk is the only family in the hero. No serif, no display face, no mono. If a surface needs a second voice, it needs a better hierarchy instead.
+**The One Voice Rule.** Schibsted Grotesk is the only family in the hero. No serif, no display face, no mono.
 
 **The Exact Headline Rule.** The client headline "Where Advanced Skincare Meets Timeless Beauty" is set exactly, in one h1, with no added words or line breaks that change its reading.
 
-**The No-Eyebrow-Chip Rule.** Do not float a tracked-caps label immediately above the h1. The practice name and Patricia sit in the bottom-left imprint, and the studio caption belongs to the plate.
-
-**The Marginal-Values Rule.** The three values are a right-marginal column baseline-aligned to the last line of the headline on desktop. On phones they drop below the plate as one wrapped line. They are never a centered row of chips.
+**The Film-Credit Rule.** The practice name sits above the headline as a tracked credit with a gold rule. It is not a pill, not a badge and not a second headline.
 
 ## Layout
 
-The hero is a twelve-column poster inside a 100rem frame, with 56px gutters on desktop and 20px on mobile. The top module gives nine columns to the headline and three to the marginal values. A hairline closes it. The measured band below splits six and six at a 1px vertical seam: copy, Book, Explore and the consultation line on the left; the captioned studio plate on the right. The practice imprint closes the left column, bottom-aligned to the plate.
+The hero is one full-bleed film behind a 100rem content frame, with 20px gutters on phones, 32px at 640px and 56px from 1024px. The copy block is capped at 48rem and starts 7vh below the 64px fixed header. The headline is followed by the subtitle at 28px, then the two pills at 40px.
 
-The plate is 16:9 and bleeds off the right edge of the frame (`lg:mr-[-3.5rem]`), so it reads as printed stock running past the trim rather than a framed object. On phones it bleeds edge to edge with `-mx-5` and begins inside the first viewport at 390x844.
+A flexible spacer with a 7vh minimum (6vh on desktop) separates the copy from a three-card index pinned to the bottom edge. The cards are two across on phones and three across from 1024px. The hero is at least one viewport tall (`100svh`), with 80 to 128px of top padding to clear the header.
 
-On mobile the stack is reading order: headline, subtitle, Book, Explore, consultation line, studio plate, values, practice imprint. Book is fully visible from 360x640 up. The hero is at least one viewport tall (`100svh`), with 80px of top padding to clear the 64px fixed header.
+On mobile the order is: eyebrow, headline, subtitle, Book, Explore, then the index cards. Book is fully visible from 360x640 up. The cards may fall below the first viewport on short phones; the booking may not.
 
-Rhythm: 4, 8, 12, 16, 24, 32 and 56px steps. The headline sits 24px above the closing hairline; the band opens with 20 to 24px of padding; Book follows the subtitle by 24px; the consultation row sits 20px below the actions. Sections elsewhere keep 56 to 96px vertical padding.
+Rhythm: 4, 8, 12, 16, 24, 32 and 56px steps. The film bleeds to every edge; the content never does.
 
-**The Poster-Module Rule.** At large sizes the hero is always a headline module over a measured two-column band. Do not center a single column over the video; the module is the world.
+**The Full-Frame Rule.** The studio film always fills the viewport. Do not inset it, frame it, arch it or turn it into a card.
 
-**The Book-Above-The-Fold Rule.** On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, the values and imprint move below the plate, never the booking.
+**The Book-Above-The-Fold Rule.** On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, the index cards move below the fold, never the booking.
 
 ## Elevation & Depth
 
-Flat by default, and flat at rest everywhere in the hero. Nothing floats, nothing casts a shadow, nothing is framed. Depth comes from the plate's inset 1px ring, the hairline seams and the contrast between unprinted stock and photographic footage.
+Depth comes from the film and its scrims, not from stacked panels. The copy sits directly on the footage. The index cards are the one raised surface: a translucent cream glass with a 1px white ring, a backdrop blur and a soft shadow on hover. The pills carry a soft cast shadow to separate them from the film.
 
-Legacy `shadow-soft` and `shadow-lift` tokens remain in use below the hero until those sections migrate. Do not add them to new work.
+Legacy `shadow-soft` and `shadow-lift` tokens remain in use below the hero. The hero uses its own two shadows only.
 
 ### Shadow Vocabulary
 
-- **Legacy soft** (`--shadow-soft`): existing sections below the hero, pending migration.
-- **Legacy lift** (`--shadow-lift`): existing raised surfaces below the hero, pending migration.
+- **Primary pill** (`0 18px 46px -18px rgba(20, 12, 6, 0.7)`): the Book pill at rest; deeper on hover.
+- **Glass card** (`0 20px 44px -26px rgba(20, 12, 6, 0.6)`): index cards on hover only.
+- **Legacy soft** / **Legacy lift**: existing sections below the hero, pending migration.
 
 ### Named Rules
 
-**The Flat-By-Default Rule.** New surfaces are flat at rest. The hero uses no shadow at all; a plate is separated by a ring and a caption, not by elevation.
-
-**The No-Soft-Card Rule.** Do not put a large blurred shadow and a 24px radius on a content card. Paper is square, thin-edged and matte.
+**The No-Panel Rule.** Do not put the hero copy in a card, a panel, a glass box or a gradient slab. The scrim is the only separation from the film.
 
 ## Shapes
 
-The hero is square: no border radius on the Book block, the plate, the media control or any band. Hairlines are 1px; the caption mark is an 8px square; the pause control is a 44px square. The only rounding is the 2px focus outline used sitewide for keyboard focus.
+The hero is soft: pills for both actions, 1.5rem index cards, 0.75rem thumbnails. The pause control is the one square, a 44px mustard block, because it is a media control rather than a brand surface. Focus rings are 2px with a 3px offset.
 
-Legacy pills (999px) and the 1.5rem card radius remain below the hero. They do not appear in the Protocol Wall surfaces.
+This soft vocabulary matches the sections below the hero. The earlier square poster experiment is retired.
 
-**The No-Radius Rule.** There is no decorative radius in the hero. If an element looks like a chip, a pill or a card, it is the wrong element.
+**The Pill-Action Rule.** Book and Explore are pills. Do not square them, outline them as boxes or turn them into text links with rules.
 
 ## Components
 
 ### Buttons
 
-- **Shape:** square, 56px tall, 19rem wide on desktop and full width on phones.
-- **Primary:** flat mustard (#c3a033) field, espresso label, uppercase 0.75rem at 0.16em, 20px side padding, arrow pinned to the right edge. Hover lightens to #d8ba55 over 200ms and the arrow slides 4px.
-- **Focus:** a 2px deep-mustard outline at 3px offset, never a glow.
-- **Secondary:** no box. Espresso uppercase label with a 15px arrow, hover shifts to deep mustard ink. On phones it sits under the primary, not beside it.
+- **Primary:** mustard pill, espresso 0.75rem tracked caps, 36px side padding, 16px vertical padding, arrow 10px from the label. Hover lifts 2px, lightens to #d8ba55 and deepens the cast shadow.
+- **Secondary:** transparent pill with a 1px cream ring at 40%, cream label, 32px side padding, backdrop blur. Hover fills cream at 10% and strengthens the ring.
+- **Focus:** 2px deep-mustard outline at 3px offset, never a glow.
+- **Order:** Book first, Explore second. On phones they stack full width; from 640px they sit side by side.
 
-### Studio Plate
+### Studio Film
 
-- **Shape:** square 16:9, edge-bleeding on the right, 1px inset espresso ring at 10% opacity.
-- **Caption:** above the plate, not over it: an 8px mustard square and the tracked-caps line "The Studio · Boca Raton".
 - **Media:** the client's own video, muted, looping, started only when a quarter in view.
-- **Control:** a 44px square mustard button at the bottom-right of the plate, with Pause and Play labels that swap with state.
-- **Reduced motion:** the video is hidden, the poster is shown, playback is paused and the control is removed.
+- **Scrims:** a left wash for the headline, a top falloff for the nav and a bottom falloff for the index.
+- **Control:** a 44px square mustard pause/play button at the top right, clear of the copy and the cards. Labels swap with state.
+- **Reduced motion:** the video is hidden, the poster is shown, playback is paused and the control is hidden.
 
-### Consultation Row
+### Index Cards
 
-A two-column definition list under the actions: a tracked-caps mustard-ink label ("Your First Visit") and the visit name with its one-line description in taupe. A hairline closes the row above. No price and no duration appear until the client confirms them.
-
-### Practice Imprint
-
-The bottom-left close: "The Arc Beauty Services" in tracked caps deep mustard ink, then "Patricia Dumeus, Licensed Esthetician" in espresso and taupe. It replaces both the old eyebrow chip and the brass plaque, and it is never placed above the headline.
+Three glass cards pinned to the bottom edge: Shop, Treatments and Our Story. Each carries a 72px thumbnail, a tracked-caps name and one line of taupe description. Two across on phones, three across from 1024px. The card lifts 2px and clears to solid cream on hover.
 
 ### Navigation
 
-Espresso links on poster cream, 0.7rem uppercase with 0.14em tracking, the frozen logo centered, language, phone, cart and a mustard Book Now pill on the right. The home hero is cream, so the nav never switches to the on-dark palette. Below 1024px the links collapse into a menu; the primary Book action stays visible.
+At the top of the home page the nav is transparent with cream links and the cream logo, because it sits over the film. After 8px of scroll it becomes cream at 85% with a blur, the ink logo returns and the links turn taupe. Other pages always use the ink palette. The mustard Book Now pill is constant.
 
 ## Motion
 
-The poster is typeset once, then holds still. The headline is uncovered from the baseline with a clip-path reveal (`hero-unset`, 0.95s); the subtitle, actions, consultation row, plate and imprint settle upward in a short stagger (`hero-settle`, 0.7s, 100 to 240ms delays). Hover transitions run at 200ms; the arrow moves at 300ms on `cubic-bezier(0.23, 1, 0.32, 1)`.
+The copy enters as a short stagger (`stagger`, 0.6s, 60ms steps) and the index cards reveal at 0.45s with `reveal-up`. Hover transitions run at 200 to 300ms on `cubic-bezier(0.23, 1, 0.32, 1)`.
 
-Under `prefers-reduced-motion: reduce` both keyframes are removed, the video is paused and the poster is shown. Nothing loops decoratively.
+The film plays when a quarter of it is in view and pauses when it leaves. Under `prefers-reduced-motion: reduce` the poster is shown, the video never starts and the reveal is removed. A visible pause control is always available while the film plays.
 
-**The Set-Once Rule.** The hero animates on load only. Do not add scroll-linked motion, parallax or a second reveal inside the first viewport.
+**The Film-Once Rule.** The hero reveals once on load. Do not add parallax, scroll-linked zoom or a second entrance inside the first viewport.
 
 ## Do's and Don'ts
 
 ### Do:
 
 - **Do** keep the logo exactly as supplied; never redraw, recolor or resize it.
-- **Do** keep the client's studio video in the hero, never a still, except the reduced-motion poster fallback.
+- **Do** keep the client's studio video full frame in the hero, never a still, except the reduced-motion poster.
 - **Do** keep Book as the primary action, fully visible in the first viewport from 360x640 up.
-- **Do** set the exact client headline in one h1 at poster scale.
-- **Do** use one grotesk voice; the headline, labels and body share the family.
-- **Do** use mustard as a flat field only on controls and marks.
-- **Do** keep paper flat, square and hairline-edged.
-- **Do** put the practice name, Patricia and her credential in the bottom-left imprint.
+- **Do** set the exact client headline in one h1 at film-credit scale.
+- **Do** use cream type over the scrims and one mustard accent.
+- **Do** put the practice name in the tracked-caps credit above the headline.
+- **Do** keep a visible pause control on the film.
 - **Do** state only real prices, durations and claims; omit what the client has not confirmed.
-- **Do** respect `prefers-reduced-motion`: pause the video, show the poster, remove the typesetting reveal.
-- **Do** keep a visible pause control on any autoplaying footage.
+- **Do** respect `prefers-reduced-motion`: pause the video, show the poster, remove the reveal.
 
 ### Don't:
 
 - **Don't** use red anywhere, including error and sale accents.
-- **Don't** use brown or espresso as a section background.
-- **Don't** use a serif, a brass gradient, an arch, a plaque or a letterpress slip in the hero.
-- **Don't** float a tracked-caps eyebrow immediately above the h1.
-- **Don't** put soft shadows or rounded corners on new surfaces.
-- **Don't** use pills inside the Protocol Wall surfaces; pills are legacy below the hero.
-- **Don't** use em dashes in site copy; en dashes only in numeric ranges.
+- **Don't** use brown or espresso as a section background; the scrim belongs to the film only.
+- **Don't** inset, frame, arch or card the hero video.
+- **Don't** replace the film with a flat color panel or a still outside reduced motion.
+- **Don't** use a serif or a second display family.
 - **Don't** invent prices, durations, review portraits or credentials.
+- **Don't** use em dashes in site copy; en dashes only in numeric ranges.
 - **Don't** loop decorative motion or animate the hero more than once.

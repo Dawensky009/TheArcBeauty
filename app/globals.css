@@ -166,33 +166,6 @@ body::before {
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
 
-/* ---------- Hero: the poster is set once ---------- */
-@keyframes hero-unset {
-  from { clip-path: inset(100% 0 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-
-@keyframes hero-settle {
-  from { opacity: 0; transform: translate3d(0, 12px, 0); }
-  to { opacity: 1; transform: none; }
-}
-
-/* Type uncovered from the baseline, then the measured bands settle. */
-.hero-unset {
-  animation: hero-unset 0.95s var(--ease-out-strong) both;
-}
-
-.hero-settle {
-  animation: hero-settle 0.7s var(--ease-out-strong) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-unset,
-  .hero-settle {
-    animation: none;
-  }
-}
-
 /* ---------- Hero slideshow: subtle Ken-Burns drift ---------- */
 @keyframes kenburns {
   from { transform: scale(1.02); }

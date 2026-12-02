@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ShoppingBag, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { useCart } from "@/components/providers/cart";
@@ -46,8 +47,10 @@ export function Nav({
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const settings = getSettings();
-  // The home hero is ivory now, so the nav always uses the dark (default) palette.
-  const onDark = false;
+  const pathname = usePathname();
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
+  // Light nav over the full-bleed home film, then the ink palette on scroll.
+  const onDark = isHome && !scrolled && !menuOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
