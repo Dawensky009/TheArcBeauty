@@ -208,6 +208,29 @@ Rhythm: 4, 8, 12, 16, 24, 32 and 56px steps. The film bleeds to every edge; the 
 
 **The Book-Above-The-Fold Rule.** On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, the index cards move below the fold, never the booking.
 
+## Page Architecture
+
+### Home
+
+Below the film the home page is four quiet movements, divided by a hairline and a change of cream ground, not by a new visual system:
+
+1. **The esthetician** (`HomeStory`): Patricia's portrait, one paragraph on how she works, her four credentials, and the link to the full story. Cream ground.
+2. **The work** (`SignatureTreatments`): Gold Facial, Diamond Facial and Signature HydraFacial as a three-row editorial index with the live menu prices and durations. Cream Deep ground.
+3. **The proof** (`Proof`): the before/after carousel beside the 5.0 rating and one real review. Cream ground.
+4. **The next step** (`ClosingCta`): one headline, one Book pill, the phone number and the address. Silk ground.
+
+Catalog grids, bestsellers, the full review wall and the happy-client media grid stay off the home page and live on their own routes. The home does not repeat what the nav already offers.
+
+### Our Story
+
+`/[locale]/maison` is an editorial page in five movements: a portrait hero with its own h1; the full founder bio with the quote, specialties and credentials; a three-image studio triptych; three guiding values; and a compact visit panel pairing the address, hours, phone and email with the contact form. It is not a headline, one paragraph and a form.
+
+### Named Rules
+
+**The Four-Movement Rule.** The home page has exactly four sections after the film: story, treatments, proof, close. Adding a fifth means removing one.
+
+**The No-Kicker Rule.** On the home page and Our Story, a section heading stands alone. No tracked-caps label sits above it; the heading carries the section.
+
 ## Elevation & Depth
 
 Depth comes from the film and its scrims, not from stacked panels. The copy sits directly on the footage. The index cards are the one raised surface: a translucent cream glass with a 1px white ring, a backdrop blur and a soft shadow on hover. The pills carry a soft cast shadow to separate them from the film.
@@ -277,6 +300,9 @@ The film plays when a quarter of it is in view and pauses when it leaves. Under 
 - **Do** keep a visible pause control on the film.
 - **Do** state only real prices, durations and claims; omit what the client has not confirmed.
 - **Do** respect `prefers-reduced-motion`: pause the video, show the poster, remove the reveal.
+- **Do** keep the home page to the four movements below the film: story, treatments, proof, close.
+- **Do** let section headings stand alone on the home page and Our Story, with no kicker above them.
+- **Do** keep functional micro type at 11px or larger, including captions and before/after labels.
 
 ### Don't:
 
@@ -288,3 +314,5 @@ The film plays when a quarter of it is in view and pauses when it leaves. Under 
 - **Don't** invent prices, durations, review portraits or credentials.
 - **Don't** use em dashes in site copy; en dashes only in numeric ranges.
 - **Don't** loop decorative motion or animate the hero more than once.
+- **Don't** add another section to the home page without removing one; the page stays at four movements.
+- **Don't** turn Our Story back into a generic hero, paragraph and contact form.

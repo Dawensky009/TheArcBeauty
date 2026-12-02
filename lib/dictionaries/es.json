@@ -36,6 +36,46 @@
     "cardMaison": "Nuestra Historia",
     "cardMaisonDesc": "Visítanos"
   },
+  "home": {
+    "storyTitle": "La piel se lee, no se adivina.",
+    "storyLink": "Conoce nuestra historia",
+    "treatmentsTitle": "Tres formas de empezar.",
+    "treatmentsBody": "Empieza con el tratamiento que corresponde a tu piel. El plan se ajusta juntos, en el estudio.",
+    "pricesNote": "Precios y duraciones del menú del estudio.",
+    "proofTitle": "Resultados, con la misma luz.",
+    "proofBody": "Clientas reales, compartido con su permiso. Los resultados varían según cada persona.",
+    "proofReviews": "Leer todas las reseñas",
+    "ctaTitle": "Tu piel, con un plan.",
+    "ctaBody": "Reserva una consulta y sal con un siguiente paso claro para tu piel.",
+    "ctaBook": "Reserva tu experiencia",
+    "ctaCall": "Llamar al estudio"
+  },
+  "story": {
+    "title": "Una práctica construida alrededor de tu piel.",
+    "subtitle": "The Arc es un estudio de skincare correctivo en Boca Ratón, dirigido por la esteticista licenciada Patricia Dumeus. Cada plan empieza con tu piel, no con un menú predefinido.",
+    "heroCta": "Conoce a Patricia",
+    "portraitCaption": "Patricia Dumeus · Fundadora",
+    "bioTitle": "La esteticista detrás del método.",
+    "studioTitle": "Un espacio tranquilo para un trabajo enfocado.",
+    "studioBody": "Un estudio privado en Boca Ratón, preparado para el trabajo correctivo de la piel y citas sin prisas.",
+    "studioCaption": "Dentro de The Arc Beauty Services · Boca Ratón",
+    "valuesTitle": "Tres compromisos, en cada visita.",
+    "values": [
+      {
+        "title": "Cuidado personalizado",
+        "body": "Tu historial de piel, tus metas y tu tolerancia definen el tratamiento, no un guion estándar."
+      },
+      {
+        "title": "Experiencia profesional",
+        "body": "Skincare correctivo respaldado por la formación sanitaria de Patricia y una atención al detalle."
+      },
+      {
+        "title": "Bienestar elevado",
+        "body": "Cuidado experto en un entorno tranquilo y cuidado, con tiempo para hacer el trabajo bien."
+      }
+    ],
+    "contactBody": "¿Tienes preguntas antes de reservar? Envía un mensaje y te responderemos con el siguiente paso."
+  },
   "bestsellers": {
     "eyebrow": "Los más amados",
     "title": "Más vendidos",
@@ -131,7 +171,8 @@
     "directions": "Cómo llegar",
     "rights": "Todos los derechos reservados.",
     "privacy": "Política de privacidad",
-    "terms": "Términos y condiciones"
+    "terms": "Términos y condiciones",
+    "backToTop": "Volver arriba"
   },
   "cart": {
     "title": "Tu selección",

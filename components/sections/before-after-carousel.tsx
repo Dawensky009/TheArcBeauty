@@ -81,7 +81,7 @@ export function BeforeAfterCarousel({
                     />
                     <span
                       className={cn(
-                        "absolute left-2.5 top-2.5 rounded-pill px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] backdrop-blur-sm",
+                        "absolute left-2.5 top-2.5 rounded-pill px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] backdrop-blur-sm",
                         kind === "after"
                           ? "bg-gold text-obsidian"
                           : "bg-obsidian/65 text-cream",
