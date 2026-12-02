@@ -40,7 +40,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   ];
 
   return (
-    <section className="relative -mt-16 min-h-[100svh] w-full overflow-hidden bg-obsidian">
+    <section className="relative -mt-20 min-h-[100svh] w-full overflow-hidden bg-obsidian">
       {/* full-bleed studio footage (poster frame under reduced motion) */}
       <HeroMedia
         alt={`${h.studioCaption} · ${h.eyebrow}`}
@@ -51,12 +51,12 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
       {/* legibility scrims, warm and tuned for AA contrast under the headline */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#28190d]/88 via-[#28190d]/45 to-[#28190d]/10" />
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#1b1108]/60 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#1b1108]/75 via-[#1b1108]/35 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#1b1108]/82 via-[#1b1108]/25 to-transparent" />
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[100rem] flex-col px-5 pb-6 pt-28 sm:px-8 lg:px-14 lg:pb-10 lg:pt-32">
         {/* headline */}
-        <div className="stagger mt-[7vh] max-w-3xl">
+        <div className="stagger mt-[7vh] max-w-3xl [@media(max-height:700px)]:mt-[3vh]">
           <p className="flex items-center gap-3.5 text-[0.72rem] font-semibold uppercase tracking-[0.34em] text-gold-bright [text-shadow:0_2px_14px_rgba(20,12,6,0.9)]">
             <span className="h-px w-9 bg-gold-bright/55" />
             {h.eyebrow}
@@ -97,6 +97,10 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <ArrowUpRight size={14} />
             </Link>
           </div>
+
+          <p className="mt-8 max-w-lg text-[0.7rem] font-semibold uppercase leading-relaxed tracking-[0.2em] text-cream/80 [text-shadow:0_1px_14px_rgba(20,12,6,0.6)] sm:text-xs sm:tracking-[0.24em]">
+            {h.values}
+          </p>
         </div>
 
         {/* spacer with a guaranteed minimum gap so the CTAs never crowd the cards */}
@@ -111,7 +115,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <Link
               key={c.label}
               href={c.href}
-              className="group flex items-center gap-3 rounded-2xl bg-cream/80 p-2.5 ring-1 ring-white/40 backdrop-blur-md transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:bg-cream hover:shadow-[0_20px_44px_-26px_rgba(20,12,6,0.6)] lg:gap-4 lg:p-3.5"
+              className="group flex items-center gap-3 rounded-2xl bg-cream/95 p-2.5 ring-1 ring-white/40 backdrop-blur-md transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:bg-cream hover:shadow-[0_20px_44px_-26px_rgba(20,12,6,0.6)] lg:gap-4 lg:p-3.5"
             >
               <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl lg:h-[4.5rem] lg:w-[4.5rem]">
                 <Image

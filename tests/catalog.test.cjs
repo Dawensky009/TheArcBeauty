@@ -27,15 +27,17 @@ const expected = [
   ['waxing-chest',35,20,'waxing'], ['waxing-underarms',30,20,'waxing'],
   ['waxing-chin',15,15,'waxing'], ['waxing-full-face',60,30,'waxing'],
   ['waxing-eyebrows',20,30,'waxing'], ['waxing-full-legs',75,30,'waxing'],
-  ['waxing-upper-lip',15,15,'waxing'], ['waxing-brazilian',65,null,'waxing'],
-  ['waxing-bikini',60,null,'waxing'], ['brow-lamination-shape-tint',140,60,'waxing'],
+  ['waxing-upper-lip',15,15,'waxing'], ['waxing-vaginal',150,45,'waxing'],
+  ['waxing-brazilian',65,null,'waxing'], ['waxing-bikini',60,null,'waxing'],
+  ['brow-lamination-shape-tint',140,60,'waxing'],
   ['brow-lamination-shape',100,45,'waxing'], ['brow-tint',35,30,'waxing'],
   ['brightening-underarms',150,45,'brightening'], ['brightening-knees',160,45,'brightening'],
   ['brightening-neck',150,45,'brightening'], ['brightening-inner-thighs',200,45,'brightening'],
   ['brightening-bikini',185,45,'brightening'], ['brightening-back',350,60,'brightening'],
   ['brightening-buttocks',320,45,'brightening'], ['virtual-consultation',null,30,'consultation'],
   ['ionic-foot-detox',60,45,'foot-detox',1], ['ionic-foot-detox-2',110,45,'foot-detox',2],
-  ['teeth-whitening',150,45,'teeth-whitening'], ['body-wrapping',250,null,'body-wrapping'],
+  ['teeth-whitening',150,45,'teeth-whitening'], ['ear-candling',null,null,'ear-candling'],
+  ['body-wrapping',250,null,'body-wrapping'],
   ['celebration-glow-experience',300,null,'packages'],
   ['clear-confidence-acne-bootcamp',2500,null,'packages',10],
   ['radiance-renewal-pigment-program',2500,null,'packages',10],
@@ -60,7 +62,11 @@ test('all unambiguous document entries have exact prices, times, categories and 
   assert.equal(new Set(data.treatments.map(t => t.slug)).size, data.treatments.length);
   assert.equal(data.getTreatment('brightening-back').priceFrom, true);
   assert.equal(data.treatments.filter(t => /lamination/i.test(t.name.en) && /tint/i.test(t.name.en)).length,1);
-  assert.ok(!data.treatments.some(t => /vaginal|ear.candling/i.test(t.name.en)));
+  assert.equal(data.getTreatment('waxing-vaginal').price, 150);
+  assert.equal(data.getTreatment('waxing-vaginal').durationMin, 45);
+  assert.equal(data.getTreatment('ear-candling').price, null);
+  assert.equal(data.getTreatment('ear-candling').durationMin, null);
+  assert.match(data.getTreatment('ear-candling').description.en, /separate/i);
 });
 test('existing treatments remain byte-for-byte equivalent as data', () => {
   const { execFileSync } = require('node:child_process');

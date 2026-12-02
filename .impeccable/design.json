@@ -125,6 +125,10 @@
       "micro": {
         "displayName": "Micro",
         "purpose": "The sitewide eyebrow utility and nav meta. Never below 11px."
+      },
+      "values": {
+        "displayName": "Values",
+        "purpose": "The three client values under the CTA pair, from the embedded headline panel."
       }
     },
     "shadows": [
@@ -277,7 +281,7 @@
       }
     ],
     "dos": [
-      "Do keep the logo exactly as supplied; never redraw, recolor or resize it.",
+      "Do keep the logo's supplied artwork; never redraw or recolor it. Scale the block only, at 48px mobile / 64px desktop in the 80px nav.",
       "Do keep the client's studio video full frame in the hero, never a still, except the reduced-motion poster.",
       "Do keep Book as the primary action, fully visible in the first viewport from 360x640 up.",
       "Do set the exact client headline in one h1 at film-credit scale.",

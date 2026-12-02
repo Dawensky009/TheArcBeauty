@@ -91,6 +91,8 @@ const collagenIncludes = possible([
 /** Source: PATRICIA-2.docx. Unknown amounts/times are deliberately null.
  * All additions require booking until Square mappings are verified. */
 export const patriciaTreatments: Treatment[] = [
+  service("waxing-vaginal", "Waxing · Vaginal", "Depilación · Vaginal", 150, 45, "waxing", "Professional hair removal for the vaginal area, with attention to skin comfort. Brazilian and Bikini are listed separately.", "Depilación profesional de la zona vaginal, con atención a la comodidad de la piel. Brasileña y Bikini se ofrecen por separado."),
+  service("ear-candling", "Ear Candling", "Conos de cera para oídos", null, null, "ear-candling", "An ear candling service. Contact us to confirm suitability, pricing and appointment details. This is separate from the professional ear wax removal included in the Celebration Glow Experience.", "Un servicio de conos de cera para oídos. Contáctanos para confirmar la idoneidad, el precio y los detalles de la cita. Es distinto de la eliminación profesional de cerumen incluida en la Experiencia de luminosidad para celebraciones."),
   service("body-sculpting-one-area", "Body Sculpting · One Area", "Modelado corporal · Una zona", 160, 60, "body-sculpting", sculptEn, sculptEs, { sessions: 1 }),
   // The document gives no duration for the single-area series; do not infer it.
   service("body-sculpting-one-area-4", "Body Sculpting · One Area · 4 Sessions", "Modelado corporal · Una zona · 4 sesiones", 620, null, "body-sculpting", sculptEn, sculptEs, { sessions: 4, isPackage: true }),

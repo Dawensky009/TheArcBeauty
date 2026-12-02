@@ -41,7 +41,7 @@ export interface Treatment {
   priceFrom?: boolean;
   sessions?: number;
   bookingOnly?: boolean;
-  category: "signature" | "advanced" | "hydrafacial" | "body-sculpting" | "waxing" | "brightening" | "consultation" | "foot-detox" | "teeth-whitening" | "body-wrapping" | "packages";
+  category: "signature" | "advanced" | "hydrafacial" | "body-sculpting" | "waxing" | "brightening" | "consultation" | "foot-detox" | "ear-candling" | "teeth-whitening" | "body-wrapping" | "packages";
   includes?: Localized[];
   bestFor?: Localized[];
   benefits?: Localized[];
@@ -291,6 +291,7 @@ export const treatmentCategoryLabels: Record<Treatment['category'], { en: string
   "body-wrapping": { en: "Body Wrapping", es: "Envoltura corporal" },
   packages: { en: "Packages & Programs", es: "Paquetes y programas" },
   consultation: { en: "Consultation", es: "Consulta" },
+  "ear-candling": { en: "Ear Candling", es: "Conos de cera para oídos" },
 };
 
 /* Category introductions from PATRICIA-2.docx, translated. */

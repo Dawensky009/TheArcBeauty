@@ -25,7 +25,7 @@ export function Logo({
       onClick={onClick}
       aria-label="The Arc Beauty Services, home"
       className={cn(
-        "group relative inline-block h-10 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.03] lg:h-13",
+        "group relative inline-block h-12 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.03] lg:h-16",
         className,
       )}
     >

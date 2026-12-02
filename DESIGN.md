@@ -65,6 +65,12 @@ typography:
     fontSize: "0.7rem"
     fontWeight: 600
     letterSpacing: "0.18em"
+  values:
+    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.7rem"
+    fontWeight: 600
+    lineHeight: 1.6
+    letterSpacing: "0.2em"
 rounded:
   pill: "999px"
   card: "1.5rem"
@@ -178,6 +184,7 @@ Scrims are lighting, not a background color. They are never used as a flat secti
 - **Label** (600, 0.75rem, uppercase, 0.18em): Book and Explore labels, card descriptions on phones.
 - **Eyebrow** (600, 0.72rem, uppercase, 0.34em): the practice credit above the headline, with a 36px gold rule.
 - **Micro** (600, 0.7rem, uppercase, 0.18em to 0.22em): the sitewide eyebrow utility and nav meta. Never below 11px.
+- **Values** (600, 0.7rem mobile / 0.75rem desktop, uppercase, 0.2em to 0.24em, cream at 80%): the three client values under the CTA pair, from the embedded headline panel.
 
 ### Named Rules
 
@@ -189,11 +196,11 @@ Scrims are lighting, not a background color. They are never used as a flat secti
 
 ## Layout
 
-The hero is one full-bleed film behind a 100rem content frame, with 20px gutters on phones, 32px at 640px and 56px from 1024px. The copy block is capped at 48rem and starts 7vh below the 64px fixed header. The headline is followed by the subtitle at 28px, then the two pills at 40px.
+The hero is one full-bleed film behind a 100rem content frame, with 20px gutters on phones, 32px at 640px and 56px from 1024px. The copy block is capped at 48rem and starts 7vh below the 80px fixed header. The headline is followed by the subtitle at 28px, the two pills at 40px, then the values line at 32px.
 
-A flexible spacer with a 7vh minimum (6vh on desktop) separates the copy from a three-card index pinned to the bottom edge. The cards are two across on phones and three across from 1024px. The hero is at least one viewport tall (`100svh`), with 80 to 128px of top padding to clear the header.
+A flexible spacer with a 7vh minimum (6vh on desktop) separates the copy from a three-card index pinned to the bottom edge. The cards are two across on phones and three across from 1024px, on a 95% cream surface so the taupe descriptions keep contrast over the film. The hero is at least one viewport tall (`100svh`), with 80 to 128px of top padding to clear the header.
 
-On mobile the order is: eyebrow, headline, subtitle, Book, Explore, then the index cards. Book is fully visible from 360x640 up. The cards may fall below the first viewport on short phones; the booking may not.
+On mobile the order is: eyebrow, headline, subtitle, Book, Explore, values, then the index cards. Book is fully visible from 360x640 up. On screens under 700px tall the copy block starts at 3vh instead of 7vh, so the values line stays whole from 360x640 up. The cards may fall below the first viewport on short phones; the booking and values may not.
 
 Rhythm: 4, 8, 12, 16, 24, 32 and 56px steps. The film bleeds to every edge; the content never does.
 
@@ -247,7 +254,7 @@ Three glass cards pinned to the bottom edge: Shop, Treatments and Our Story. Eac
 
 ### Navigation
 
-At the top of the home page the nav is transparent with cream links and the cream logo, because it sits over the film. After 8px of scroll it becomes cream at 85% with a blur, the ink logo returns and the links turn taupe. Other pages always use the ink palette. The mustard Book Now pill is constant.
+At the top of the home page the nav is transparent with cream links and the cream logo, because it sits over the film. After 8px of scroll it becomes cream at 85% with a blur, the ink logo returns and the links turn taupe. Other pages always use the ink palette. The mustard Book Now pill is constant. The nav is 80px tall; the logo is 48px on phones and 64px from 1024px, so the supplied wordmark reads at a glance.
 
 ## Motion
 
@@ -261,7 +268,7 @@ The film plays when a quarter of it is in view and pauses when it leaves. Under 
 
 ### Do:
 
-- **Do** keep the logo exactly as supplied; never redraw, recolor or resize it.
+- **Do** keep the logo's supplied artwork; never redraw or recolor it. Scale the block only, and keep it at 48px mobile / 64px desktop in the 80px nav.
 - **Do** keep the client's studio video full frame in the hero, never a still, except the reduced-motion poster.
 - **Do** keep Book as the primary action, fully visible in the first viewport from 360x640 up.
 - **Do** set the exact client headline in one h1 at film-credit scale.

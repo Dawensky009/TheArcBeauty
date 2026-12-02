@@ -82,7 +82,7 @@ export function Nav({
             : "border-transparent bg-transparent",
         )}
       >
-        <nav className="mx-auto grid h-16 max-w-[88rem] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 lg:px-8">
+        <nav className="mx-auto grid h-20 max-w-[88rem] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 lg:px-8">
           {/* left */}
           <div className="flex items-center">
             <button

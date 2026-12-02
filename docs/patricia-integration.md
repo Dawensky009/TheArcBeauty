@@ -36,10 +36,10 @@ Les ajouts sont centralisés dans `lib/patricia-treatments.ts`, importés par `l
 
 - Les pages `/en/treatments` et `/es/treatments` utilisent `treatmentCategoryLabels` pour toutes les catégories non vides.
 - Les séries body sculpting restent dans leur famille de soin avec un marqueur package ; les programmes correctifs et Celebration sont dans `packages`.
-- Aucun service autonome « ear candling » n'est créé : seule une demande de classement existe dans la source, sans offre tarifée ni protocole. Aucune catégorie vide n'est affichée.
+- La catégorie « ear candling » est maintenant affichée avec un soin à prix sur demande et durée à confirmer. Aucun protocole, tarif ou résultat n'est inventé ; le soin reste distinct du retrait professionnel de cérumen du Celebration Glow.
 - `lib/treatment-display.ts` affiche prix sur demande, prix « From / Desde », nombre de séances et durée à confirmer / par séance sans inventer.
 - L'étiquette **Limited time only / Tiempo limitado** des fiches packages était une promesse promotionnelle non sourcée : remplacée par **Packages & Programs / Paquetes y programas**.
-- Catalogue vérifié : **51 soins par langue**, dont les **12 soins préexistants** inchangés. Les nouveaux textes de soins sont EN/ES ; les anciens soins gardent leur contenu antérieur, dont des champs ES qui recopient encore l'anglais. Ne pas présenter cette livraison comme une traduction complète du catalogue historique.
+- Catalogue vérifié : **53 soins par langue**, dont les **12 soins préexistants** inchangés. Les deux ajouts tardifs sont Vaginal $150/45 et Ear Candling à prix sur demande. Les nouveaux textes de soins sont EN/ES ; les anciens soins gardent leur contenu antérieur, dont des champs ES qui recopient encore l'anglais. Ne pas présenter cette livraison comme une traduction complète du catalogue historique.
 
 ## Politiques et memberships
 
@@ -72,21 +72,21 @@ Transcription de `word/media/image1.jpg` :
 >
 > PERSONALIZED CARE · PROFESSIONAL EXPERTISE · ELEVATED WELLNESS
 
-Le headline, l'introduction et les deux CTA sont intégrés au hero dans les dictionnaires EN/ES et `components/sections/hero.tsx`. Le CTA primaire mène maintenant aux traitements. La page Maison reprend le headline/introduction au lieu de « The Maison » comme titre. Ses coordonnées et contenu préexistants sont conservés.
+Le headline, l'introduction, la ligne de valeurs et les deux CTA sont intégrés au hero dans les dictionnaires EN/ES et `components/sections/hero.tsx`. Le CTA primaire est la réservation ; le CTA traitements reste présent. La page Maison reprend le headline/introduction au lieu de « The Maison » comme titre. Ses coordonnées et contenu préexistants sont conservés.
 
-Les libellés courts de navigation Maison et la route `/maison` ne sont pas modifiés (périmètre navigation réservé à l'agent parent). La ligne de valeurs « PERSONALIZED CARE… » est transcrite ici pour la maquette ; aucun nouveau bloc visuel n'est ajouté avant validation. Les couleurs et la composition de l'image ne sont pas appliquées au thème réel.
+Les libellés courts de navigation et de carte Maison sont remplacés par « Our Story / Nuestra Historia » (libellé de travail) et la route `/maison` reste inchangée. La ligne de valeurs « PERSONALIZED CARE · PROFESSIONAL EXPERTISE · ELEVATED WELLNESS » est maintenant rendue sous les CTA du hero, en EN et ES. La composition de l'image reste une maquette ; le hero garde la vidéo du studio et les scrims chauds.
 
 ## Points à confirmer avec Patricia avant publication commerciale
 
-1. **Vaginal $150 / 45 min** (lignes 80–81) : offre distincte, ancien libellé, erreur ou remplacement ? Les corrections Brazilian $65 et Bikini $60 ne répondent pas à cette question. L'offre ambiguë reste non affichée, sans affirmer qu'elle est supprimée/remplacée. Le commentaire erroné a été corrigé.
+1. **Vaginal $150 / 45 min** (lignes 80–81) : la source le liste séparément de Brazilian $65 et Bikini $60. Il est maintenant affiché comme soin distinct, sans affirmer qu'il remplace ou est remplacé par les autres. La relation exacte entre les trois offres reste à confirmer.
 2. **Durées manquantes** : Brazilian, Bikini, séries une zone, Body Wrapping, Celebration et séances des programmes correctifs. Les 90 min multi-zones et 45 min Foot Detox sont présentées par séance ; faire confirmer cette lecture pour les forfaits.
 3. **Prix consultation virtuelle** et méthode de devis/majoration du brightening dos à partir de $350.
-4. **Retrait professionnel de cérumen / ear candling** : protocole, qualification, admissibilité, tarif/durée si offre autonome. Ne pas présenter les deux pratiques comme équivalentes.
+4. **Retrait professionnel de cérumen / ear candling** : le retrait de cérumen reste une inclusion du Celebration Glow. Ear Candling est maintenant une catégorie avec un soin à prix sur demande et durée à confirmer ; le protocole, la qualification et l'admissibilité restent à confirmer. Ne pas présenter les deux pratiques comme équivalentes.
 5. **Fragment cuir chevelu** (417–419) : commence au milieu d'une phrase (« buildup, razor bumps, or ingrown hairs from head shaving »). Aucun nom de soin, tarif, durée ou description complète. Ne pas créer de service à partir de ce fragment. Conserver la précaution : peau intacte/non inflammatoire ; infections, plaies, irritation sévère ou suspicion d'inflammation à évaluer avant exfoliation ; aucune détoxification médicale des follicules ni guérison de chute de cheveux/pellicules/folliculite.
 6. **Memberships** : modalités de résiliation après trois mois, facturation/renouvellement, soins exclus/éligibles, fréquence de l'Express Facial, deux modalités proposées, règles crédits anniversaire/invité et application des reports. Rien de plus que les termes fournis n'est promis.
 7. **Programmes** : kit domicile garanti ou conditionnel ? La source le place dans « Your Program May Include » ; conserver le conditionnel jusqu'à confirmation. Durées/expiration et modalités d'usage des forfaits à préciser.
 8. Valider les traductions ES, allégations professionnelles et textes légaux ; traduire le catalogue historique séparément si souhaité.
-9. Valider la maquette logo plus visible / or-moutarde / ivoire chaud avant toute modification du thème réel. Confirmer le libellé court de navigation destiné à remplacer Maison, si le souhait dépasse le titre de page.
+9. La maquette logo plus visible / or-moutarde / ivoire chaud a été appliquée au thème réel : logo agrandi (48 px mobile / 64 px desktop), palette ivoire et moutarde. Confirmer le libellé court de navigation destiné à remplacer Maison, si le souhait dépasse le titre de page et « Our Story ».
 
 ## Vérification exécutée
 
@@ -113,7 +113,7 @@ Les libellés courts de navigation Maison et la route `/maison` ne sont pas modi
 
 ## Fichiers effectivement modifiés par cette finalisation
 
-- `lib/patricia-treatments.ts` : provenance exacte, ambiguïté Vaginal, indications/bénéfices EN/ES.
+- `lib/patricia-treatments.ts` : provenance exacte, Vaginal et ear candling affichés, indications/bénéfices EN/ES.
 - `lib/client-policies.ts` : provenance exacte PATRICIA-2.
 - `lib/dictionaries/en.json`, `lib/dictionaries/es.json` : contenu du hero et CTA réservation dédié, sans changement des clés nav.
 - `components/sections/hero.tsx` : CTA traitements et libellé réservation source, aucune classe visuelle modifiée.
