@@ -9,7 +9,7 @@ related_targets: ["components/sections/hero.tsx", "components/sections/hero-medi
 
 ## Scope
 
-The first viewport of `/[locale]` only. The header markup is unchanged; the only header edit is the nav's on-dark switch, because the home hero is ivory now. The announcement bar, the sections below the hero, and every other route stay untouched.
+The first viewport of `/[locale]` only. The header markup is unchanged; the nav already uses its ink palette because the hero ground is light. The announcement bar, the sections below the hero, and every other route stay untouched.
 
 ## Visitor mode
 
@@ -29,24 +29,24 @@ Logo frozen. Ivory and mustard palette, no red, no brown ground. Video required,
 
 ## Chosen direction
 
-The Consulting Room. The page is a private practice seen once: an ivory wall with a brass plaque, the exact headline set into it, a letterpress appointment card as the primary action, and the studio video seen through a tall arched brass doorway. Signature: the doorway opens once.
+The Protocol Wall. The hero is a clinical poster on unprinted stock: the exact headline set across the module at poster scale, one flat mustard action block, a measured lower band divided by a hairline, and the studio video as a captioned plate on the grid. Signature: the poster is set once on load, type uncovered from the baseline and the bands settling into place.
 
 ## Unresolved
 
-None blocking. A later pass can carry the same world into the sections below.
+None blocking. A later pass can carry the same modular world into the sections below.
 
 ## Direction contract
 
-THESIS: The hero is a private practice you are standing inside, not a spa landing page, and it refuses the full-bleed dark video hero.
+THESIS: The hero is a diagnosed, typeset clinical record, not a spa room dressed in antique props. It refuses plaque, arch, letterpress slip and every soft card.
 
-OWN-WORLD: Warm ivory limewash ground, espresso text, mustard hairlines and a brass plaque; one arched brass doorway holds the video; a letterpress appointment card; wide grotesk for everything, with a thin serif reserved for Patricia's name on the plaque.
+OWN-WORLD: Unprinted warm ivory ground, espresso ink, one mustard signal used as a flat field; a twelve-column module with hairline seams; wide grotesk at poster scale, flush left and ragged right, tabular caps for labels; the studio footage as a photographic plate with a printed caption. No serif, no radius, no shadow.
 
-STORY: This is Patricia's practice. She will look at my skin and make a plan, and the next step is a consultation.
+STORY: Patricia works from a real diagnosis, and this practice has the discipline to prove it. The next step is a consultation.
 
-FIRST VIEWPORT: Left 41% ivory wall: brass plaque carrying the practice name, Patricia and her credential; the exact headline, subtitle, appointment card carrying Book Your Experience plus Explore Treatments, values line. Right 59% is a tall arched doorway with the warm-graded video, a small ivory live caption and a pause control. The primary action sits inside the card, above the fold at 1440x900.
+FIRST VIEWPORT: The exact headline occupies the top nine columns at 3.4 to 5.5rem, breaking over three lines; the values sit as a right-marginal column baseline-aligned to its last line. A hairline closes the top band. Below it, six columns carry the subtitle, the flat mustard Book Your Experience block with Explore Treatments beside it, and the consultation line; the other six hold the captioned studio video as a 16:10 plate. The practice credit and Patricia close the left column, bottom-aligned to the plate. Book is fully visible at 1440x900.
 
-MOBILE: The same two halves stack. Book is above the fold down to 375x667; the arch follows as a wide band with the caption at its top left and the pause control at its top right. Values sit below the arch.
+MOBILE: One column in reading order: headline, subtitle, Book, Explore, consultation line, the video plate, then the values and the practice credit. Book is inside the first viewport down to 360x640; the video begins in the first viewport on 390x844.
 
-FORM: The consulting room, ranked 7 of 7 grounded directions, seed: 7d894ecdf3b889c6.
+FORM: The Protocol Wall. The roll assigned grounded direction 4 (the orchid herbarium mount); the Swiss grid poster wall challenger was fused with the product and won both axes on audience identification and product clarity, so it supplies the form. The assignment's bookishness survives only as the printed-stock discipline it donated: the page is set matter, not painted matter. Seed reference: seed:90db7af703017b31.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

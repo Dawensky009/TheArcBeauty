@@ -7,7 +7,7 @@ import { HERO_VIDEO, HERO_POSTER } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 /**
- * The studio's own footage, framed by the arched doorway.
+ * The studio's own footage, set as the hero's photographic plate.
  *
  * Motion rules:
  * - No autoplay attribute. The video starts only when it is at least a quarter
@@ -100,7 +100,7 @@ export function HeroMedia({
         src={HERO_POSTER}
         alt={alt}
         fill
-        sizes="(max-width: 1024px) 100vw, 59vw"
+        sizes="(max-width: 1024px) 100vw, 50vw"
         className={cn(
           "hidden object-cover object-center motion-reduce:block",
           failed && "block",
@@ -112,9 +112,13 @@ export function HeroMedia({
           type="button"
           onClick={toggle}
           aria-label={playing ? pauseLabel : playLabel}
-          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center bg-cream/95 text-obsidian [border-radius:2px] shadow-soft transition-colors duration-200 hover:bg-cream motion-reduce:hidden lg:bottom-4 lg:right-4 lg:top-auto lg:h-10 lg:w-10"
+          className="absolute bottom-2 right-2 z-10 grid h-11 w-11 place-items-center bg-gold text-obsidian transition-colors duration-200 hover:bg-gold-bright focus-visible:outline-cream motion-reduce:hidden"
         >
-          {playing ? <Pause size={14} /> : <Play size={14} />}
+          {playing ? (
+            <Pause size={15} strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <Play size={15} strokeWidth={2} aria-hidden="true" />
+          )}
         </button>
       )}
     </>

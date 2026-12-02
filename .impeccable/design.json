@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T20:35:00Z",
+  "generatedAt": "2026-12-01T23:20:00Z",
   "title": "Design System: The Arc Beauty Services",
   "extensions": {
     "colorMeta": {
@@ -12,7 +12,7 @@
       },
       "cream": {
         "role": "neutral",
-        "displayName": "Room Cream",
+        "displayName": "Poster Cream",
         "canonical": "#fffaf2",
         "tonalRamp": ["#241a10", "#3f2d1c", "#5f472e", "#82654a", "#a98b6e", "#cbb59c", "#e9dbc8", "#fffaf2"]
       },
@@ -60,13 +60,13 @@
       },
       "gold": {
         "role": "primary",
-        "displayName": "Mustard Brass",
+        "displayName": "Mustard Signal",
         "canonical": "#c3a033",
         "tonalRamp": ["#2e2406", "#4c3a0b", "#6d5313", "#8f6e1e", "#b08c2c", "#c3a033", "#d8ba55", "#f1e7c6"]
       },
       "gold-bright": {
         "role": "primary",
-        "displayName": "Brass Sheen",
+        "displayName": "Mustard Sheen",
         "canonical": "#d8ba55",
         "tonalRamp": ["#2e2406", "#4c3a0b", "#6d5313", "#8f6e1e", "#b08c2c", "#c3a033", "#d8ba55", "#fdf6e0"]
       },
@@ -78,7 +78,7 @@
       },
       "gold-ink": {
         "role": "primary",
-        "displayName": "Deep Brass Ink",
+        "displayName": "Deep Mustard Ink",
         "canonical": "#765b12",
         "tonalRamp": ["#1f1805", "#332708", "#4a380c", "#5e4610", "#765b12", "#93731f", "#b59448", "#d9c58f"]
       },
@@ -92,48 +92,50 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The exact client headline and page h1s. Never uppercased, never paired with an eyebrow chip."
+        "purpose": "The exact client headline on phones. Never uppercased, never paired with an eyebrow chip."
+      },
+      "display-large": {
+        "displayName": "Display Large",
+        "purpose": "The exact client headline from 1024px up, across nine of twelve columns."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Supporting copy, capped near 42ch in the wall column."
+        "purpose": "Running copy, capped near 46ch in the measured band."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The hero subtitle on phones and quiet long-form copy elsewhere."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Consultation detail and the practice credit name."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Plaque lines, meta, values, buttons. Tracked caps, never below 11px."
+        "purpose": "Book label, Explore link, studio caption, marginal values and consultation label. Tracked caps, never below 12px."
       },
-      "plaque": {
-        "displayName": "Plaque Serif",
-        "purpose": "Patricia's name on the brass plaque only. Never used for UI."
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "The sitewide eyebrow utility and nav meta. Never below 11px."
       }
     },
     "shadows": [
       {
-        "name": "frame stand-off",
-        "value": "0 30px 60px -45px rgba(44, 27, 16, 0.6)",
-        "purpose": "The arched brass frame standing off the ivory wall."
-      },
-      {
-        "name": "floating control",
-        "value": "0 1px 2px rgba(44, 27, 16, 0.04), 0 8px 24px -12px rgba(44, 27, 16, 0.14), 0 24px 60px -34px rgba(44, 27, 16, 0.22)",
-        "purpose": "Caption chip and pause control floating over the video."
-      },
-      {
         "name": "legacy soft",
         "value": "0 1px 2px rgba(44, 27, 16, 0.04), 0 8px 24px -12px rgba(44, 27, 16, 0.14), 0 24px 60px -34px rgba(44, 27, 16, 0.22)",
-        "purpose": "Existing sections below the hero, pending migration. Not for new work."
+        "purpose": "Existing sections below the hero, pending migration. The hero uses no shadow."
       },
       {
         "name": "legacy lift",
         "value": "0 2px 4px rgba(44, 27, 16, 0.05), 0 14px 32px -14px rgba(44, 27, 16, 0.2), 0 32px 72px -38px rgba(44, 27, 16, 0.28)",
-        "purpose": "Existing raised surfaces below the hero, pending migration."
+        "purpose": "Existing raised surfaces below the hero, pending migration. Not for new work."
       }
     ],
     "motion": [
       {
         "name": "ease-out-strong",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Default easing for state transitions and the door reveal."
+        "purpose": "Default easing for the hero reveal, arrows and state transitions."
       },
       {
         "name": "ease-drawer",
@@ -141,9 +143,14 @@
         "purpose": "Drawers and sheets elsewhere in the site."
       },
       {
-        "name": "door-open",
-        "value": "clip-path inset(0 0 0 100%) to inset(0 0 0 0), 1.05s cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "The arch opens once on load. Removed under prefers-reduced-motion."
+        "name": "hero-unset",
+        "value": "clip-path inset(100% 0 0 0) to inset(0 0 0 0), 0.95s cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "The headline is uncovered from the baseline once on load. Removed under prefers-reduced-motion."
+      },
+      {
+        "name": "hero-settle",
+        "value": "opacity 0 to 1, translate3d(0, 12px, 0) to none, 0.7s cubic-bezier(0.23, 1, 0.32, 1), 100 to 240ms stagger",
+        "purpose": "The subtitle, actions, consultation row, plate and imprint settle into place once on load. Removed under prefers-reduced-motion."
       },
       {
         "name": "state-transition",
@@ -155,7 +162,7 @@
       { "name": "xs", "value": "360px", "note": "Smallest tested viewport; Book must be above the fold." },
       { "name": "sm", "value": "640px" },
       { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px", "note": "Hero switches from stacked to the 41/59 room." },
+      { "name": "lg", "value": "1024px", "note": "Hero switches from the stacked reading order to the twelve-column poster module." },
       { "name": "xl", "value": "1280px" }
     ]
   },
@@ -164,56 +171,56 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The booking action. Mustard ground, espresso label, squared 2px edge, full width inside the appointment slip.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\">BOOK YOUR EXPERIENCE<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;padding:14px 24px;background:var(--color-gold,#c3a033);color:var(--color-obsidian,#2c1b10);border:1px solid #a8842a;border-radius:2px;font:600 0.72rem/1.2 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color 200ms ease}.ds-btn-primary:hover{background:var(--color-gold-bright,#d8ba55)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}.ds-btn-primary svg{flex:none}"
+      "description": "The booking action. A flat mustard square block with the label at the left and the arrow pinned to the right edge.",
+      "html": "<a class=\"ds-book\" href=\"#\"><span>BOOK YOUR EXPERIENCE</span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-book{display:flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box;width:100%;max-width:304px;height:56px;padding:0 20px;background:var(--color-gold,#c3a033);color:var(--color-obsidian,#2c1b10);border-radius:0;font:600 0.75rem/1 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:background-color 200ms ease}.ds-book:hover{background:var(--color-gold-bright,#d8ba55)}.ds-book:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}.ds-book svg{flex:none;transition:transform 300ms cubic-bezier(0.23,1,0.32,1)}.ds-book:hover svg{transform:translateX(4px)}@media (max-width:639px){.ds-book{max-width:none}}"
     },
     {
       "name": "Secondary Link",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "The quieter path to the treatment catalog, sitting under the primary action.",
-      "html": "<a class=\"ds-btn-secondary\" href=\"#\">EXPLORE TREATMENTS<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></a>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px;color:var(--color-obsidian,#2c1b10);font:600 0.72rem/1.2 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:color 200ms ease}.ds-btn-secondary:hover{color:var(--color-gold-ink,#765b12)}.ds-btn-secondary:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}.ds-btn-secondary svg{flex:none}"
+      "description": "The quieter path to the treatment catalog. No box, no underline, a diagonal arrow that lifts on hover.",
+      "html": "<a class=\"ds-explore\" href=\"#\">EXPLORE TREATMENTS<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></a>",
+      "css": ".ds-explore{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--color-obsidian,#2c1b10);font:600 0.75rem/1 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:color 200ms ease}.ds-explore:hover{color:var(--color-gold-ink,#765b12)}.ds-explore:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}.ds-explore svg{flex:none;transition:transform 300ms cubic-bezier(0.23,1,0.32,1)}.ds-explore:hover svg{transform:translate(2px,-2px)}"
     },
     {
-      "name": "Appointment Slip",
-      "kind": "card",
-      "refersTo": "card-appointment",
-      "description": "The letterpress appointment card. Flat ivory stock, hairline border, a 3px gold bar, a slip number and a squared primary action.",
-      "html": "<div class=\"ds-slip\"><div class=\"ds-slip__bar\"></div><div class=\"ds-slip__body\"><div class=\"ds-slip__row\"><p class=\"ds-slip__label\">YOUR FIRST VISIT</p><span class=\"ds-slip__no\">NO. 01</span></div><h2 class=\"ds-slip__title\">Skin consultation</h2><p class=\"ds-slip__meta\">Analysis and a plan for your skin</p><div class=\"ds-slip__rule\"></div><a class=\"ds-slip__cta\" href=\"#\">BOOK YOUR EXPERIENCE</a><a class=\"ds-slip__secondary\" href=\"#\">EXPLORE TREATMENTS</a></div></div>",
-      "css": ".ds-slip{max-width:448px;background:var(--color-ivory,#fffdf8);border:1px solid rgba(44,27,16,0.12);border-radius:3px;overflow:hidden;font-family:\"Schibsted Grotesk\",Helvetica,Arial,sans-serif;color:var(--color-obsidian,#2c1b10)}.ds-slip__bar{height:3px;background:var(--color-gold,#c3a033)}.ds-slip__body{padding:16px}.ds-slip__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ds-slip__label{margin:0;color:var(--color-gold-ink,#765b12);font-size:0.7rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase}.ds-slip__no{color:var(--color-gold-ink,#765b12);font-size:0.7rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase}.ds-slip__title{margin:8px 0 0;font-size:1.125rem;font-weight:600;line-height:1.35;letter-spacing:-0.01em}.ds-slip__meta{margin:4px 0 0;color:var(--color-stone,#7c5b40);font-size:0.875rem;line-height:1.35}.ds-slip__rule{height:1px;margin:16px 0;background:rgba(44,27,16,0.12)}.ds-slip__cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;padding:14px 24px;background:var(--color-gold,#c3a033);color:var(--color-obsidian,#2c1b10);border:1px solid #a8842a;border-radius:2px;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:background-color 200ms ease}.ds-slip__cta:hover{background:var(--color-gold-bright,#d8ba55)}.ds-slip__cta:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}.ds-slip__secondary{display:block;padding:10px 0 2px;color:var(--color-obsidian,#2c1b10);font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;text-align:center;text-decoration:none}.ds-slip__secondary:hover{color:var(--color-gold-ink,#765b12)}@media (min-width:640px){.ds-slip__body{padding:24px}}"
-    },
-    {
-      "name": "Brass Plaque",
+      "name": "Studio Plate",
       "kind": "custom",
-      "description": "The practice name, Patricia and her credential on a beveled brass plate. It replaces the hero eyebrow chip.",
-      "html": "<div class=\"ds-plaque\"><span class=\"ds-plaque__eyebrow\">THE ARC BEAUTY SERVICES</span><span class=\"ds-plaque__name\">Patricia Dumeus</span><span class=\"ds-plaque__role\">LICENSED ESTHETICIAN</span></div>",
-      "css": ".ds-plaque{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px;border-radius:3px;background-image:linear-gradient(160deg,#f7e9bd 0%,#e6cf8b 16%,#d3b453 46%,#c3a033 72%,#a8842a 100%);box-shadow:inset 0 0 0 1px rgba(125,97,28,0.5),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(74,53,12,0.22),0 2px 6px -2px rgba(44,27,16,0.3);font-family:\"Schibsted Grotesk\",Helvetica,Arial,sans-serif}.ds-plaque__eyebrow,.ds-plaque__role{color:#1f1403;font-size:0.7rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,0.35)}.ds-plaque__name{font-family:\"Bodoni Moda\",Georgia,serif;font-size:1.05rem;line-height:1;color:var(--color-obsidian,#2c1b10);text-shadow:0 1px 0 rgba(255,255,255,0.4)}.ds-plaque__role{margin-top:4px}"
+      "description": "The client's footage as a square 16:9 plate with a printed caption above it and a 44px mustard pause control inside.",
+      "html": "<figure class=\"ds-plate\"><figcaption><span class=\"ds-plate__mark\"></span>THE STUDIO · BOCA RATON</figcaption><div class=\"ds-plate__media\"><video muted loop playsinline poster=\"/media/hero-poster.jpg\" aria-label=\"The Studio · Boca Raton\"></video><button class=\"ds-plate__control\" type=\"button\" aria-label=\"Pause the studio video\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M9 5v14\"/><path d=\"M15 5v14\"/></svg></button></div></figure>",
+      "css": ".ds-plate{margin:0}.ds-plate figcaption{display:flex;align-items:center;gap:8px;color:var(--color-obsidian,#2c1b10);font:600 0.75rem/1 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.16em;text-transform:uppercase}.ds-plate__mark{width:8px;height:8px;flex:none;background:var(--color-gold,#c3a033)}.ds-plate__media{position:relative;margin-top:12px;aspect-ratio:16/9;overflow:hidden;background:var(--color-cream-deep,#f8f2e5);box-shadow:inset 0 0 0 1px rgba(44,27,16,0.1)}.ds-plate__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.ds-plate__control{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:var(--color-gold,#c3a033);color:var(--color-obsidian,#2c1b10);cursor:pointer;transition:background-color 200ms ease}.ds-plate__control:hover{background:var(--color-gold-bright,#d8ba55)}.ds-plate__control:focus-visible{outline:2px solid var(--color-cream,#fffaf2);outline-offset:3px}"
     },
     {
-      "name": "Arched Window",
+      "name": "Consultation Row",
       "kind": "custom",
-      "description": "The studio video seen through a brass arched frame, with a caption chip and a squared pause control.",
-      "html": "<div class=\"ds-arch\"><div class=\"ds-arch__video\"><span class=\"ds-arch__caption\"><span class=\"ds-arch__dot\"></span>THE STUDIO · BOCA RATON</span><button class=\"ds-arch__control\" type=\"button\" aria-label=\"Pause the studio video\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M9 5v14\"/><path d=\"M15 5v14\"/></svg></button></div></div>",
-      "css": ".ds-arch{box-sizing:border-box;width:100%;padding:10px;border-radius:50% 50% 12px 12px / 22% 22% 0 0;background-image:linear-gradient(160deg,#f7e9bd 0%,#e6cf8b 16%,#d3b453 46%,#c3a033 72%,#a8842a 100%);box-shadow:0 0 0 1px rgba(125,97,28,0.4),0 30px 60px -45px rgba(44,27,16,0.6)}.ds-arch__video{position:relative;height:320px;border-radius:50% 50% 12px 12px / 22% 22% 0 0;background:var(--color-cream-deep,#f8f2e5);box-shadow:inset 0 0 0 1px rgba(44,27,16,0.25);overflow:hidden}.ds-arch__caption{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:2px;background:rgba(255,250,242,0.95);color:var(--color-obsidian,#2c1b10);font:600 0.7rem/1.2 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.14em;text-transform:uppercase;box-shadow:0 1px 2px rgba(44,27,16,0.04),0 8px 24px -12px rgba(44,27,16,0.14)}.ds-arch__dot{width:6px;height:6px;border-radius:999px;background:var(--color-gold,#c3a033)}.ds-arch__control{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:2px;background:rgba(255,250,242,0.95);color:var(--color-obsidian,#2c1b10);cursor:pointer}.ds-arch__control:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}"
+      "description": "The first-visit specification: a tracked-caps mustard-ink label and the visit name with one line of detail, closed by a hairline.",
+      "html": "<dl class=\"ds-visit\"><dt>YOUR FIRST VISIT</dt><dd>Skin consultation<span>Analysis and a plan for your skin</span></dd></dl>",
+      "css": ".ds-visit{display:grid;grid-template-columns:auto 1fr;column-gap:20px;margin:0;padding-top:12px;border-top:1px solid rgba(44,27,16,0.12);font-family:\"Schibsted Grotesk\",Helvetica,Arial,sans-serif}.ds-visit dt{color:var(--color-gold-ink,#765b12);font-size:0.75rem;font-weight:600;line-height:1.6;letter-spacing:0.16em;text-transform:uppercase}.ds-visit dd{margin:0;color:var(--color-obsidian,#2c1b10);font-size:0.875rem;line-height:1.375}.ds-visit dd span{display:block;margin-top:2px;color:var(--color-stone,#7c5b40)}"
+    },
+    {
+      "name": "Practice Imprint",
+      "kind": "custom",
+      "description": "The bottom-left close: the practice name in tracked caps, then Patricia and her credential. It replaces the eyebrow chip and the brass plaque.",
+      "html": "<div class=\"ds-imprint\"><p class=\"ds-imprint__name\">THE ARC BEAUTY SERVICES</p><p class=\"ds-imprint__who\">Patricia Dumeus<span>, Licensed Esthetician</span></p></div>",
+      "css": ".ds-imprint{font-family:\"Schibsted Grotesk\",Helvetica,Arial,sans-serif}.ds-imprint__name{margin:0;color:var(--color-gold-ink,#765b12);font-size:0.75rem;font-weight:600;line-height:1;letter-spacing:0.18em;text-transform:uppercase}.ds-imprint__who{margin:8px 0 0;color:var(--color-obsidian,#2c1b10);font-size:0.875rem;line-height:1.375}.ds-imprint__who span{color:var(--color-stone,#7c5b40)}"
     }
   ],
   "narrative": {
-    "northStar": "The Consulting Room",
-    "overview": "The Arc is presented as a private practice you step into, not a spa landing page. Warm ivory walls, a brass name plaque, a letterpress appointment slip and one tall arched window holding the studio's own footage. The room is quiet and exact: specificity earns trust, and luxury is the setting rather than the claim.\n\nMaterials carry the depth. Brass is a metal gradient, paper is flat stock with a hairline edge, and the only ornament is a 3px mustard rule or a live caption. Nothing floats on a soft shadow, and nothing loops decoratively. The doorway opens once and then holds still.\n\nThe hero is the first expression of this world. The sections below it still use the older rounded, soft-shadow vocabulary; they are pending migration, and the two vocabularies must not be mixed inside one surface.",
+    "northStar": "The Protocol Wall",
+    "overview": "The Arc is presented as a diagnosed, typeset clinical record, not a spa room dressed in antique props. The exact client headline is set at poster scale across a twelve-column module on unprinted warm ivory. A hairline closes the top band, a measured band carries the copy and one flat mustard action block, and the studio's own footage sits in the right half as a captioned photographic plate.\n\nThe page is set matter, not painted matter. There is one grotesk voice, no serif, no radius, no shadow and no decorative frame. Depth comes from scale, alignment and the single mustard field; the only ornament is a hairline, a square caption mark or a live caption. The poster is typeset once on load and then holds still.\n\nThe hero is the first expression of this world. The sections below it still use the older rounded, soft-shadow vocabulary; they are pending migration, and the two vocabularies must not be mixed inside one surface.",
     "keyCharacteristics": [
-      "Warm ivory ground, espresso text, mustard hairlines.",
-      "Brass and letterpress, not glassmorphism and soft UI.",
-      "One accent (mustard); no red, no brown grounds.",
-      "Real footage through a framed arch, with a pause control.",
-      "Wide grotesk everywhere; one serif reserved for the plaque name.",
-      "Squared 2–3px paper edges; the arch is the only curve."
+      "Unprinted ivory ground, espresso ink, hairline seams.",
+      "One accent, mustard, used as a flat field for the primary action and the media control.",
+      "One grotesk voice at every size; no serif anywhere.",
+      "A twelve-column poster module with a measured lower band.",
+      "The studio video as a captioned plate, never a framed ornament.",
+      "Square edges throughout the hero; motion is a single typesetting reveal.",
+      "No red, no brown ground, no em dashes."
     ],
     "rules": [
       {
         "name": "The One Accent Rule",
-        "body": "Mustard is the only accent color in the system. Brass is a material, not a second accent. No red, no cool blue, no green, no second warm hue competing with the gold.",
+        "body": "Mustard is the only accent color in the system. No red, no cool blue, no green, no second warm hue competing with the gold.",
         "section": "colors"
       },
       {
@@ -222,18 +229,13 @@
         "section": "colors"
       },
       {
-        "name": "The Brass-Is-Metal Rule",
-        "body": "The brass gradient appears only on the name plaque and the arched frame. It is never used as a page or card background.",
+        "name": "The Mustard-Field Rule",
+        "body": "Mustard may fill a control, a mark or the Book block. It is never a page, section or card background.",
         "section": "colors"
       },
       {
-        "name": "The Plaque Serif Rule",
-        "body": "Bodoni is reserved for Patricia's name on the brass plaque. It is never used for headings, buttons, slip numbers or body copy.",
-        "section": "typography"
-      },
-      {
-        "name": "The No-Eyebrow-Chip Rule",
-        "body": "Do not float a tracked-caps label immediately above an oversized h1. The practice name, the practitioner and the credential live on the plaque instead; that object is the kicker.",
+        "name": "The One Voice Rule",
+        "body": "Schibsted Grotesk is the only family in the hero. No serif, no display face, no mono. If a surface needs a second voice, it needs a better hierarchy instead.",
         "section": "typography"
       },
       {
@@ -242,18 +244,28 @@
         "section": "typography"
       },
       {
-        "name": "The Two-Halves Rule",
-        "body": "At large sizes the composition is always wall and room side by side. Do not center a single column over the video; the split is the world.",
+        "name": "The No-Eyebrow-Chip Rule",
+        "body": "Do not float a tracked-caps label immediately above the h1. The practice name and Patricia sit in the bottom-left imprint, and the studio caption belongs to the plate.",
+        "section": "typography"
+      },
+      {
+        "name": "The Marginal-Values Rule",
+        "body": "The three values are a right-marginal column baseline-aligned to the last line of the headline on desktop. On phones they drop below the plate as one wrapped line. They are never a centered row of chips.",
+        "section": "typography"
+      },
+      {
+        "name": "The Poster-Module Rule",
+        "body": "At large sizes the hero is always a headline module over a measured two-column band. Do not center a single column over the video; the module is the world.",
         "section": "layout"
       },
       {
         "name": "The Book-Above-The-Fold Rule",
-        "body": "On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, the values line moves below the arch, never the booking.",
+        "body": "On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, the values and imprint move below the plate, never the booking.",
         "section": "layout"
       },
       {
         "name": "The Flat-By-Default Rule",
-        "body": "New surfaces are flat at rest. A shadow is allowed only when an object floats over media or physically stands off the wall.",
+        "body": "New surfaces are flat at rest. The hero uses no shadow at all; a plate is separated by a ring and a caption, not by elevation.",
         "section": "elevation"
       },
       {
@@ -262,33 +274,39 @@
         "section": "elevation"
       },
       {
-        "name": "The Arch Rule",
-        "body": "There is at most one arch per surface. It is a frame for real footage, with a brass band 8 to 10px wide, an inner rebate and a caption. The arch is never a decorative shape behind text.",
-        "section": "components"
+        "name": "The No-Radius Rule",
+        "body": "There is no decorative radius in the hero. If an element looks like a chip, a pill or a card, it is the wrong element.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Set-Once Rule",
+        "body": "The hero animates on load only. Do not add scroll-linked motion, parallax or a second reveal inside the first viewport.",
+        "section": "motion"
       }
     ],
     "dos": [
       "Do keep the logo exactly as supplied; never redraw, recolor or resize it.",
       "Do keep the client's studio video in the hero, never a still, except the reduced-motion poster fallback.",
       "Do keep Book as the primary action, fully visible in the first viewport from 360x640 up.",
-      "Do set the exact client headline in one h1 with the display grotesk.",
-      "Do put the practice name, Patricia and her credential on the brass plaque.",
-      "Do use the brass gradient only for the plaque and the arch frame.",
-      "Do use Bodoni only for Patricia's name on the plaque.",
-      "Do keep paper flat, squared and hairline-edged.",
+      "Do set the exact client headline in one h1 at poster scale.",
+      "Do use one grotesk voice; the headline, labels and body share the family.",
+      "Do use mustard as a flat field only on controls and marks.",
+      "Do keep paper flat, square and hairline-edged.",
+      "Do put the practice name, Patricia and her credential in the bottom-left imprint.",
       "Do state only real prices, durations and claims; omit what the client has not confirmed.",
-      "Do respect prefers-reduced-motion: pause the video, show the poster, remove the door animation.",
+      "Do respect prefers-reduced-motion: pause the video, show the poster, remove the typesetting reveal.",
       "Do keep a visible pause control on any autoplaying footage."
     ],
     "donts": [
       "Don't use red anywhere, including error and sale accents.",
       "Don't use brown or espresso as a section background.",
+      "Don't use a serif, a brass gradient, an arch, a plaque or a letterpress slip in the hero.",
       "Don't float a tracked-caps eyebrow immediately above the h1.",
-      "Don't put soft shadows or 24px radii on new cards.",
-      "Don't use pills inside the consulting-room surfaces; pills are legacy below the hero.",
+      "Don't put soft shadows or rounded corners on new surfaces.",
+      "Don't use pills inside the Protocol Wall surfaces; pills are legacy below the hero.",
       "Don't use em dashes in site copy; en dashes only in numeric ranges.",
       "Don't invent prices, durations, review portraits or credentials.",
-      "Don't loop decorative motion or auto-open the arch more than once."
+      "Don't loop decorative motion or animate the hero more than once."
     ]
   }
 }

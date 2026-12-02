@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk, Bodoni_Moda } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Toaster } from "sonner";
 import "../globals.css";
@@ -19,14 +19,6 @@ const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-schibsted",
-  display: "swap",
-});
-
-// Reserved for Patricia's name on the brass plaque only.
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-bodoni",
   display: "swap",
 });
 
@@ -86,7 +78,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={`${schibsted.variable} ${bodoni.variable} h-full antialiased`}
+      className={`${schibsted.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <SmoothScroll />

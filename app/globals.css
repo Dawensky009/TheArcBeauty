@@ -55,7 +55,6 @@
 @theme inline {
   --font-display: var(--font-schibsted);
   --font-body: var(--font-schibsted);
-  --font-serif: var(--font-bodoni);
 }
 
 /* ---------- Base ---------- */
@@ -167,35 +166,29 @@ body::before {
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
 
-/* ---------- Consulting room: arched doorway holding the studio video ---------- */
-.arch-window {
-  border-radius: 50% 50% 12px 12px / 22% 22% 0 0;
-}
-
-/* Warm brass: the name plaque and the doorway frame. Never brown grounds. */
-.brass {
-  background-image: linear-gradient(
-    160deg,
-    #f7e9bd 0%,
-    #e6cf8b 16%,
-    #d3b453 46%,
-    #c3a033 72%,
-    #a8842a 100%
-  );
-}
-
-@keyframes door-open {
-  from { clip-path: inset(0 0 0 100%); }
+/* ---------- Hero: the poster is set once ---------- */
+@keyframes hero-unset {
+  from { clip-path: inset(100% 0 0 0); }
   to { clip-path: inset(0 0 0 0); }
 }
 
-/* One opening, like a door, instead of a looping decorative wipe. */
-.door-open {
-  animation: door-open 1.05s var(--ease-out-strong) both;
+@keyframes hero-settle {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Type uncovered from the baseline, then the measured bands settle. */
+.hero-unset {
+  animation: hero-unset 0.95s var(--ease-out-strong) both;
+}
+
+.hero-settle {
+  animation: hero-settle 0.7s var(--ease-out-strong) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .door-open {
+  .hero-unset,
+  .hero-settle {
     animation: none;
   }
 }
