@@ -22,7 +22,7 @@ export function LocaleSwitch({
         const swapped = pathname.replace(/^\/(en|es)/, `/${l}`);
         return (
           <span key={l} className="flex items-center gap-1.5">
-            {i > 0 && <span className={light ? "text-cream/55" : "text-stone-light"}>·</span>}
+            {i > 0 && <span className={light ? "text-cream/40" : "text-stone-light"}>·</span>}
             <Link
               href={swapped}
               hrefLang={l}
@@ -33,7 +33,7 @@ export function LocaleSwitch({
                     ? "text-gold-bright"
                     : "text-gold-ink"
                   : light
-                    ? "text-cream/90 hover:text-cream"
+                    ? "text-cream/70 hover:text-cream"
                     : "text-stone hover:text-obsidian",
               )}
               aria-current={l === locale ? "true" : undefined}

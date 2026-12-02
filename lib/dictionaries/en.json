@@ -36,46 +36,6 @@
     "cardMaison": "Our Story",
     "cardMaisonDesc": "Visit us"
   },
-  "home": {
-    "storyTitle": "Skin is read, not guessed.",
-    "storyLink": "Read our story",
-    "treatmentsTitle": "Three ways in.",
-    "treatmentsBody": "Start with the treatment that matches your skin. The plan is refined together, in the studio.",
-    "pricesNote": "Prices and durations from the studio menu.",
-    "proofTitle": "Results, in the same light.",
-    "proofBody": "Real clients, shared with permission. Individual results vary.",
-    "proofReviews": "Read all reviews",
-    "ctaTitle": "Your skin, with a plan.",
-    "ctaBody": "Book a consultation and leave with a clear next step for your skin.",
-    "ctaBook": "Book your experience",
-    "ctaCall": "Call the studio"
-  },
-  "story": {
-    "title": "A practice built around your skin.",
-    "subtitle": "The Arc is a corrective skincare studio in Boca Raton, led by licensed esthetician Patricia Dumeus. Every plan starts with your skin, not a preset menu.",
-    "heroCta": "Meet Patricia",
-    "portraitCaption": "Patricia Dumeus · Founder",
-    "bioTitle": "The esthetician behind the method.",
-    "studioTitle": "A calm room for focused work.",
-    "studioBody": "A private studio in Boca Raton, set up for corrective skin work and unhurried appointments.",
-    "studioCaption": "Inside The Arc Beauty Services · Boca Raton",
-    "valuesTitle": "Three commitments, every visit.",
-    "values": [
-      {
-        "title": "Personalized care",
-        "body": "Your skin history, goals and tolerance shape the treatment, not a standard script."
-      },
-      {
-        "title": "Professional expertise",
-        "body": "Corrective skincare backed by Patricia's healthcare training and a detail-first approach."
-      },
-      {
-        "title": "Elevated wellness",
-        "body": "Expert care in a quiet, considered setting, with time for the work to be done properly."
-      }
-    ],
-    "contactBody": "Questions before you book? Send a note and we will reply with the next step."
-  },
   "bestsellers": {
     "eyebrow": "Most loved",
     "title": "Bestsellers",
@@ -171,8 +131,7 @@
     "directions": "Get directions",
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
-    "terms": "Terms & Conditions",
-    "backToTop": "Back to top"
+    "terms": "Terms & Conditions"
   },
   "cart": {
     "title": "Your selection",

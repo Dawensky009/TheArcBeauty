@@ -1,10 +1,14 @@
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
+import { getTreatments } from "@/lib/data";
 import { Hero } from "@/components/sections/hero";
-import { HomeStory } from "@/components/sections/home-story";
-import { SignatureTreatments } from "@/components/sections/signature-treatments";
-import { Proof } from "@/components/sections/proof";
-import { ClosingCta } from "@/components/sections/closing-cta";
+import { Services } from "@/components/sections/services";
+import { Bestsellers } from "@/components/sections/bestsellers";
+import { PopularTreatments } from "@/components/sections/popular-treatments";
+import { BeforeAfter } from "@/components/sections/before-after";
+import { HappyCustomers } from "@/components/sections/happy-customers";
+import { Reviews } from "@/components/sections/reviews";
+import { Founder } from "@/components/sections/founder";
 
 export default async function HomePage({
   params,
@@ -19,10 +23,13 @@ export default async function HomePage({
   return (
     <>
       <Hero locale={l} dict={dict} />
-      <HomeStory locale={l} dict={dict} />
-      <SignatureTreatments locale={l} dict={dict} />
-      <Proof locale={l} dict={dict} />
-      <ClosingCta locale={l} dict={dict} />
+      <Services locale={l} dict={dict} />
+      <Bestsellers locale={l} dict={dict} />
+      <PopularTreatments locale={l} dict={dict} treatments={getTreatments()} />
+      <BeforeAfter locale={l} dict={dict} />
+      <HappyCustomers locale={l} dict={dict} />
+      <Founder locale={l} dict={dict} variant="compact" />
+      <Reviews locale={l} dict={dict} />
     </>
   );
 }

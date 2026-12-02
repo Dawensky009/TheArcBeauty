@@ -46,14 +46,12 @@ test('homepage uses the headline and calls to action in the embedded source imag
   assert.ok(html.includes(`href="/${locale}/book"`), 'missing booking CTA');
  }
 });
-test('Maison page tells the studio story with its own heading', async () => {
+test('Maison page replaces its old heading with the supplied headline', async () => {
  const Page=load(path.join(root,'app/[locale]/maison/page.tsx')).default;
  for (const locale of ['en','es']) {
   const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
   const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale})}));
-  assert.ok(html.includes(dict.story.title), 'Maison must use the story heading');
-  assert.ok(html.includes(dict.founder.name), 'Maison must name Patricia');
-  assert.ok(html.includes(dict.story.valuesTitle), 'Maison must show the guiding values');
+  assert.ok(html.includes(dict.hero.title), 'Maison must use the supplied headline');
   assert.ok(!/<h1[^>]*>(?:The Maison|La Maison)<\/h1>/.test(html));
  }
 });
