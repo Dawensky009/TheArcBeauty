@@ -1,9 +1,10 @@
 {
   "nav": {
     "treatments": "Tratamientos",
+    "memberships": "Membresías",
     "shop": "Tienda",
     "giftCards": "Tarjetas regalo",
-    "maison": "Nuestra Historia",
+    "maison": "Contacto",
     "book": "Reservar",
     "menu": "Menú",
     "close": "Cerrar",
@@ -33,7 +34,7 @@
     "cardTreatmentsDesc": "Faciales y rituales",
     "cardGift": "Tarjetas regalo",
     "cardGiftDesc": "El regalo del glow",
-    "cardMaison": "Nuestra Historia",
+    "cardMaison": "Contacto",
     "cardMaisonDesc": "Visítanos"
   },
   "bestsellers": {
@@ -76,7 +77,8 @@
     "title": "Radiantes, y se nota",
     "subtitle": "Caras reales, resultados reales, directo desde la cabina.",
     "videoCaption": "Dentro de una sesión",
-    "photoAlt": "Clienta feliz en The Arc Beauty"
+    "photoAlt": "Clienta feliz en The Arc Beauty",
+    "googleCta": "Leer todas en Google"
   },
   "beforeAfter": {
     "eyebrow": "Resultados reales",
@@ -122,6 +124,11 @@
     "quote": "Ayudar a otras a alcanzar sus metas de piel y cuerpo es más que mi profesión; es mi propósito.",
     "cta": "Reservar con Patricia"
   },
+  "closing": {
+    "eyebrow": "Cuando quieras",
+    "title": "Reserva tu visita",
+    "body": "Elige tu tratamiento y reserva tu hora en línea."
+  },
   "footer": {
     "tagline": "Realza tu glow. Descubre tu belleza.",
     "explore": "Explorar",
@@ -162,7 +169,7 @@
     "benefits": "Beneficios",
     "bookTitle": "Reserva tu cita",
     "package": "Paquete",
-    "bookSubtitle": "Elige la hora que prefieras. Un pequeño depósito asegura tu cita y se aplica a tu saldo."
+    "bookSubtitle": "Se requiere una tarjeta válida o un depósito para asegurar tu cita."
   },
   "giftCards": {
     "eyebrow": "El regalo del glow",
@@ -175,7 +182,10 @@
   "booking": {
     "unavailableTitle": "La reserva online se está preparando",
     "unavailableBody": "Llámanos y nuestro equipo organizará el momento perfecto para tu ritual.",
-    "call": "Llamar para reservar"
+    "call": "Llamar para reservar",
+    "beforeTitle": "Antes de reservar",
+    "fullPolicy": "Leer la política de reserva completa",
+    "openInNewTab": "¿El calendario no carga? Abre en una pestaña nueva"
   },
   "checkout": {
     "title": "Pago",
@@ -190,11 +200,8 @@
   },
   "maison": {
     "eyebrow": "Boca Ratón",
-    "title": "Donde el cuidado avanzado de la piel se une a la belleza atemporal",
-    "subtitle": "Un santuario silencioso para la piel en el corazón de Boca Ratón.",
-    "about": "The Arc Beauty Services nació de una idea sencilla: todas merecemos sentirnos seguras y radiantes. Cada ritual se realiza a mano, sin prisas y totalmente adaptado a ti. Entra y deja que devolvamos tu glow.",
-    "visitTitle": "Visítanos",
-    "visitBody": "Adoramos a nuestras clientas. Reserva con antelación y prepararemos tu ritual privado.",
+    "visitTitle": "Contacto",
+    "visitBody": "Mejor aún, visítanos en persona. Queremos a nuestras clientas, así que no dudes en agendar una cita.",
     "formTitle": "Envíanos un mensaje",
     "name": "Nombre",
     "email": "Email",

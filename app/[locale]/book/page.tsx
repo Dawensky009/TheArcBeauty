@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
+import { ChevronDown } from "lucide-react";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { getPopularTreatments } from "@/lib/data";
+import { bookingPolicies } from "@/lib/client-policies";
 import { PageHero } from "@/components/ui/page-hero";
 import { BookingEmbed } from "@/components/commerce/booking-embed";
 import { BookingPolicy } from "@/components/commerce/booking-policy";
@@ -17,20 +19,47 @@ export default async function BookPage({
   const dict = getDictionary(locale);
   const l = locale as Locale;
   const popular = getPopularTreatments().slice(0, 4);
+  const policy = bookingPolicies[locale];
+  const keyRules = policy.rules.filter((rule) =>
+    ["Cancellations", "No-shows", "Late arrivals", "Cancelaciones", "Ausencias", "Llegadas tarde"].includes(rule.title),
+  );
 
   return (
     <>
       <PageHero
+        compact
         eyebrow={dict.popular.eyebrow}
         title={dict.treatment.bookTitle}
         subtitle={dict.treatment.bookSubtitle}
       />
 
-      <section className="mx-auto max-w-3xl px-5 py-12 lg:px-8 lg:py-16">
-        <BookingPolicy locale={locale} />
-        <div className="mt-10">
+      <section className="mx-auto max-w-5xl px-5 pb-14 pt-8 lg:px-8 lg:pb-20 lg:pt-10">
         <BookingEmbed dict={dict} />
+
+        <div className="mt-10">
+          <p className="eyebrow">{dict.booking.beforeTitle}</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {keyRules.map((rule) => (
+              <div key={rule.title} className="rounded-card border border-line bg-cream p-5">
+                <p className="text-sm font-medium text-obsidian">{rule.title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone">{rule.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
+
+        <details className="group mt-6 rounded-card border border-line bg-cream">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-obsidian lg:px-7 [&::-webkit-details-marker]:hidden">
+            {dict.booking.fullPolicy}
+            <ChevronDown
+              size={16}
+              className="shrink-0 text-stone transition-transform duration-200 group-open:rotate-180"
+            />
+          </summary>
+          <div className="border-t border-line px-5 pb-6 pt-6 lg:px-7">
+            <BookingPolicy locale={locale} />
+          </div>
+        </details>
       </section>
 
       <section className="mx-auto max-w-[88rem] border-t border-line px-5 py-14 lg:px-8 lg:py-20">

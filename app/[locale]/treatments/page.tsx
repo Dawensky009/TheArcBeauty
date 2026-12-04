@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { getTreatments, treatmentCategoryLabels, treatmentCategoryIntros } from "@/lib/data";
 import { loc } from "@/lib/utils";
-import { Memberships } from "@/components/sections/memberships";
 import { PageHero } from "@/components/ui/page-hero";
 import { TreatmentCard } from "@/components/commerce/treatment-card";
 import { Reveal } from "@/components/ui/reveal";
@@ -62,7 +61,6 @@ export default async function TreatmentsPage({
           );
         })}
       </div>
-      <Memberships locale={l} />
     </>
   );
 }

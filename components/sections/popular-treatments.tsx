@@ -10,6 +10,17 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 
 type Filter = "all" | "signature" | "advanced" | "hydrafacial";
 
+// Homepage edit: two treatments per pillar, each with a photo.
+// Never fall back to catalog order, which leads with intimate waxing.
+const FEATURED_SLUGS = [
+  "gold-facial",
+  "diamond-facial",
+  "luxury-dermaplaning-treatment",
+  "pdrn-skin-regeneration",
+  "signature-hydrafacial",
+  "custom-hydrafacial",
+] as const;
+
 export function PopularTreatments({
   locale,
   dict,
@@ -29,9 +40,12 @@ export function PopularTreatments({
     { key: "hydrafacial", label: p.hydrafacial },
   ];
 
-  const filtered = (
-    active === "all" ? treatments : treatments.filter((t) => t.category === active)
-  ).slice(0, 6);
+  const featured = FEATURED_SLUGS.map((slug) =>
+    treatments.find((t) => t.slug === slug),
+  ).filter((t): t is Treatment => Boolean(t));
+
+  const filtered =
+    active === "all" ? featured : featured.filter((t) => t.category === active);
 
   return (
     <section className="mx-auto max-w-[88rem] px-5 py-14 lg:px-8 lg:py-28">
@@ -65,7 +79,7 @@ export function PopularTreatments({
 
       <div
         key={active}
-        className="stagger mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 sm:gap-y-12 md:mt-14 md:grid-cols-4"
+        className="stagger mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 sm:gap-y-12 md:mt-14 md:grid-cols-3 md:gap-x-8"
       >
         {filtered.map((t) => (
           <TreatmentCard

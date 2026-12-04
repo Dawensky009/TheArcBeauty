@@ -27,8 +27,8 @@ export const SERVICE_IMAGES: Record<string, string> = {
   body: img("1544843776-7c98a52e08a4"),
 };
 
-// Maison / about
-export const MAISON_IMAGE = img("1600334129128-685c5582fd35");
+// Maison / about: real studio interior from the client's footage
+export const MAISON_IMAGE = "/media/hero-poster.jpg";
 
 // Founder: Patricia, owner. Warm professional portrait (Unsplash, verified 200).
 // Founder portrait: Patricia Dumeus (local asset in /public)
@@ -100,20 +100,9 @@ const TREATMENT_IMAGES: Record<string, string> = {
   "back-hydrafacial": "/media/treatments/back-facial-2.jpg", // real studio photo
 };
 
-// Review avatars
-const REVIEW_AVATARS: Record<string, string> = {
-  "Kerrine Estime": img("1535485156230-020016c5b156", 160),
-  "tamauri hopkins": img("1581182800629-7d90925ad072", 160),
-  Stephanie: img("1627561037197-f41503b0a7d4", 160),
-  "Daniela R.": img("1624819318229-f006595a4993", 160),
-};
-
 export function productImage(slug: string): string | undefined {
   return PRODUCT_IMAGES[slug];
 }
 export function treatmentImage(slug: string): string | undefined {
   return TREATMENT_IMAGES[slug];
-}
-export function reviewAvatar(author: string): string | undefined {
-  return REVIEW_AVATARS[author];
 }

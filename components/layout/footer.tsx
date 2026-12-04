@@ -14,6 +14,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   const explore = [
     { href: `/${locale}/treatments`, label: dict.nav.treatments },
+    { href: `/${locale}/memberships`, label: dict.nav.memberships },
     { href: `/${locale}/shop`, label: dict.nav.shop },
     { href: `/${locale}/maison`, label: dict.nav.maison },
     { href: `/${locale}/book`, label: dict.nav.book },
@@ -26,12 +27,32 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
       <div className="mx-auto max-w-[88rem] px-5 py-16 lg:px-8 lg:py-24">
         {/* brand statement */}
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div className="max-w-sm">
             <Logo locale={locale} />
             <p className="font-display mt-6 text-3xl leading-tight text-obsidian">
               {loc(s.tagline, locale)}
             </p>
+            <div className="mt-7 flex gap-3">
+              <a
+                href={s.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="grid h-11 w-11 place-items-center rounded-full border border-line text-stone transition-colors hover:border-gold/50 hover:text-gold-ink"
+              >
+                <InstagramIcon size={18} />
+              </a>
+              <a
+                href={s.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="grid h-11 w-11 place-items-center rounded-full border border-line text-stone transition-colors hover:border-gold/50 hover:text-gold-ink"
+              >
+                <FacebookIcon size={18} />
+              </a>
+            </div>
           </div>
 
           {/* explore */}
@@ -81,33 +102,6 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </ul>
           </div>
 
-          {/* connect */}
-          <div>
-            <h3 className="eyebrow mb-5 text-stone">{f.connect}</h3>
-            <div className="flex gap-3">
-              <a
-                href={s.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="grid h-11 w-11 place-items-center rounded-full border border-line text-stone transition-colors hover:border-gold/50 hover:text-gold-ink"
-              >
-                <InstagramIcon size={18} />
-              </a>
-              <a
-                href={s.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="grid h-11 w-11 place-items-center rounded-full border border-line text-stone transition-colors hover:border-gold/50 hover:text-gold-ink"
-              >
-                <FacebookIcon size={18} />
-              </a>
-            </div>
-            <div className="mt-8">
-              <LocaleSwitch locale={locale} />
-            </div>
-          </div>
         </div>
 
         {/* bottom bar */}
@@ -115,7 +109,8 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <p>
             © {year} {s.name}. {f.rights}
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <LocaleSwitch locale={locale} />
             <Link href={`/${locale}/privacy`} className="transition-colors hover:text-obsidian">
               {f.privacy}
             </Link>

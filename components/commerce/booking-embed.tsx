@@ -1,4 +1,4 @@
-import { Phone, CalendarClock, Mail } from "lucide-react";
+import { Phone, CalendarClock, Mail, ArrowUpRight } from "lucide-react";
 import { getSettings } from "@/lib/data";
 import type { Dictionary } from "@/lib/i18n";
 
@@ -24,17 +24,35 @@ export function BookingEmbed({
 
   if (bookingUrl) {
     return (
-      <div className="overflow-hidden rounded-card border border-line bg-cream">
-        <iframe
-          src={bookingUrl}
-          title={
-            treatmentSlug
-              ? `${dict.treatment.bookTitle}: ${treatmentSlug}`
-              : dict.treatment.bookTitle
-          }
-          className="h-[44rem] w-full"
-          loading="lazy"
-        />
+      <div>
+        <div className="overflow-hidden rounded-card border border-line bg-cream">
+          <iframe
+            src={bookingUrl}
+            title={
+              treatmentSlug
+                ? `${dict.treatment.bookTitle}: ${treatmentSlug}`
+                : dict.treatment.bookTitle
+            }
+            className="h-[38rem] w-full sm:h-[46rem] lg:h-[52rem]"
+            loading="lazy"
+          />
+        </div>
+        <div className="mt-3 flex flex-col gap-2 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href={bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-gold-ink transition-opacity hover:opacity-80"
+          >
+            {dict.booking.openInNewTab} <ArrowUpRight size={14} />
+          </a>
+          <a
+            href={settings.phoneHref}
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-obsidian"
+          >
+            <Phone size={14} /> {settings.phone}
+          </a>
+        </div>
       </div>
     );
   }

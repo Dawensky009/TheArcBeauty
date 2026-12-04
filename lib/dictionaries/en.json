@@ -1,9 +1,10 @@
 {
   "nav": {
     "treatments": "Treatments",
+    "memberships": "Memberships",
     "shop": "Shop",
     "giftCards": "Gift Cards",
-    "maison": "Our Story",
+    "maison": "Contact",
     "book": "Book Now",
     "menu": "Menu",
     "close": "Close",
@@ -33,7 +34,7 @@
     "cardTreatmentsDesc": "Facials & rituals",
     "cardGift": "Gift Cards",
     "cardGiftDesc": "The gift of glow",
-    "cardMaison": "Our Story",
+    "cardMaison": "Contact",
     "cardMaisonDesc": "Visit us"
   },
   "bestsellers": {
@@ -76,7 +77,8 @@
     "title": "Glowing and telling everyone",
     "subtitle": "Real faces, real results, straight from the treatment room.",
     "videoCaption": "Inside a session",
-    "photoAlt": "Happy client at The Arc Beauty"
+    "photoAlt": "Happy client at The Arc Beauty",
+    "googleCta": "Read all on Google"
   },
   "beforeAfter": {
     "eyebrow": "Real results",
@@ -122,6 +124,11 @@
     "quote": "Helping others achieve their skin and body goals is more than my profession; it's my purpose.",
     "cta": "Book with Patricia"
   },
+  "closing": {
+    "eyebrow": "Ready when you are",
+    "title": "Book your visit",
+    "body": "Choose your treatment and reserve your time online."
+  },
   "footer": {
     "tagline": "Enhance your glow. Discover your beauty.",
     "explore": "Explore",
@@ -162,7 +169,7 @@
     "benefits": "Benefits",
     "bookTitle": "Reserve your appointment",
     "package": "Package",
-    "bookSubtitle": "Choose a time that suits you. A small deposit secures your slot and is applied to your balance."
+    "bookSubtitle": "A valid card or deposit is required to secure your appointment."
   },
   "giftCards": {
     "eyebrow": "The gift of glow",
@@ -175,7 +182,10 @@
   "booking": {
     "unavailableTitle": "Online booking is being prepared",
     "unavailableBody": "Call us and our team will arrange the perfect time for your ritual.",
-    "call": "Call to book"
+    "call": "Call to book",
+    "beforeTitle": "Before you book",
+    "fullPolicy": "Read the full booking policy",
+    "openInNewTab": "Calendar not loading? Open in a new tab"
   },
   "checkout": {
     "title": "Checkout",
@@ -190,11 +200,8 @@
   },
   "maison": {
     "eyebrow": "Boca Raton",
-    "title": "Where Advanced Skincare Meets Timeless Beauty",
-    "subtitle": "A quiet sanctuary for skin in the heart of Boca Raton.",
-    "about": "The Arc Beauty Services was founded on a simple belief: everyone deserves to feel confident and radiant. Every ritual is performed by hand, never rushed, and tailored entirely to you. Step inside and let us restore your glow.",
-    "visitTitle": "Visit us",
-    "visitBody": "We love our clients. Book ahead and let us prepare your private ritual.",
+    "visitTitle": "Contact",
+    "visitBody": "Better yet, see us in person! We love our customers, so feel free to set up an appointment.",
     "formTitle": "Send a note",
     "name": "Name",
     "email": "Email",

@@ -250,7 +250,7 @@ This soft vocabulary matches the sections below the hero. The earlier square pos
 
 ### Index Cards
 
-Three glass cards pinned to the bottom edge: Shop, Treatments and Our Story. Each carries a 72px thumbnail, a tracked-caps name and one line of taupe description. Two across on phones, three across from 1024px. The card lifts 2px and clears to solid cream on hover.
+Three glass cards pinned to the bottom edge: Shop, Treatments and Contact. Each carries a 72px thumbnail, a tracked-caps name and one line of taupe description. Two across on phones, three across from 1024px. The card lifts 2px and clears to solid cream on hover.
 
 ### Navigation
 

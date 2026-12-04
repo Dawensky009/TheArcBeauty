@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Reveal } from "@/components/ui/reveal";
-import { Stars } from "@/components/ui/stars";
+import { GoogleReviewsButton } from "@/components/ui/google-reviews-button";
 import { HAPPY_IMAGES, HAPPY_VIDEO } from "@/lib/images";
+import { getSettings } from "@/lib/data";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 /**
@@ -11,6 +12,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
  */
 export function HappyCustomers({ dict }: { locale: Locale; dict: Dictionary }) {
   const h = dict.happy;
+  const s = getSettings();
 
   return (
     <section className="bg-cream-deep py-14 lg:py-28">
@@ -32,7 +34,6 @@ export function HappyCustomers({ dict }: { locale: Locale; dict: Dictionary }) {
               </video>
               <figcaption className="flex items-center justify-between gap-3 px-5 py-4">
                 <span className="text-sm text-stone">{h.videoCaption}</span>
-                <Stars rating={5} size={13} />
               </figcaption>
             </figure>
           </Reveal>
@@ -53,6 +54,10 @@ export function HappyCustomers({ dict }: { locale: Locale; dict: Dictionary }) {
               </Reveal>
             ))}
           </div>
+        </div>
+
+        <div className="mt-10 flex justify-center lg:mt-14">
+          <GoogleReviewsButton href={s.mapsUrl} label={h.googleCta} />
         </div>
       </div>
     </section>

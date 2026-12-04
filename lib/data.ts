@@ -51,14 +51,6 @@ export interface Treatment {
   popular?: boolean;
 }
 
-export interface Review {
-  author: string;
-  rating: number;
-  date: string;
-  text: Localized;
-  source: "google";
-}
-
 export interface RatingSummary {
   rating: number;
   total: number;
@@ -734,51 +726,6 @@ export const treatments: Treatment[] = [
   },
 ];
 
-/* ----------------------------- Reviews ----------------------------- */
-
-export const reviews: Review[] = [
-  {
-    author: "Kerrine Estime",
-    rating: 5,
-    date: "2026-05-14",
-    source: "google",
-    text: {
-      en: "Highly recommend: it was so relaxing. I got a facial and my skin has never looked better. The whole experience felt like a private retreat.",
-      es: "Muy recomendable: fue tan relajante. Me hice un facial y mi piel nunca se vio mejor. Toda la experiencia fue como un retiro privado.",
-    },
-  },
-  {
-    author: "tamauri hopkins",
-    rating: 5,
-    date: "2026-03-25",
-    source: "google",
-    text: {
-      en: "A beautiful experience for my 40th birthday celebration. My first facial ever and I left absolutely glowing. I'll definitely be back.",
-      es: "Una experiencia preciosa para celebrar mis 40. Mi primer facial y salí radiante. Sin duda volveré.",
-    },
-  },
-  {
-    author: "Stephanie",
-    rating: 5,
-    date: "2026-06-15",
-    source: "google",
-    text: {
-      en: "From the welcome to the final touch, every detail was perfect. The most luxurious facial I've had in South Florida.",
-      es: "Desde la bienvenida hasta el último detalle, todo fue perfecto. El facial más lujoso que he tenido en el sur de Florida.",
-    },
-  },
-  {
-    author: "Daniela R.",
-    rating: 5,
-    date: "2026-02-10",
-    source: "google",
-    text: {
-      en: "Obsessed. The HydroFacial is worth every penny; my skin looks lit from within for weeks afterwards.",
-      es: "Obsesionada. El HydroFacial vale cada centavo; mi piel luce iluminada desde dentro durante semanas.",
-    },
-  },
-];
-
 /* -------------------------- Gift card data ------------------------- */
 
 export const giftCardAmounts = [50, 100, 150, 250, 300, 500];
@@ -795,6 +742,5 @@ export const getTreatment = (slug: string) => treatments.find((t) => t.slug === 
 export const getPackages = () => treatments.filter((t) => t.isPackage);
 export const getPopularTreatments = () => treatments.filter((t) => t.popular);
 
-export const getReviews = () => reviews;
 export const getRatingSummary = () => ratingSummary;
 export const getSettings = () => settings;

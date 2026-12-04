@@ -43,16 +43,22 @@ Les ajouts sont centralisés dans `lib/patricia-treatments.ts`, importés par `l
 
 ## Politiques et memberships
 
-`lib/client-policies.ts`, `components/commerce/booking-policy.tsx` et `components/sections/memberships.tsx` sont réutilisés dans les pages catalogue, réservation, fiches et conditions.
+`lib/client-policies.ts` et `components/commerce/booking-policy.tsx` restent utilisés par la réservation, les fiches et les conditions. `components/sections/memberships.tsx` est désormais sur la page dédiée `/[locale]/memberships`, avec un teaser sur l'accueil et des liens dans la navigation et le pied de page.
 
 - Booking, lignes 159–187 : carte valide **ou** dépôt ; préavis d'au moins 24 h ; annulation tardive pouvant entraîner perte du dépôt ; absence pouvant être facturée **jusqu'à 100 %** ; prépaiement futur possible ; tolérance 10 min ; service raccourci/replanifié si retard ; prestations achevées non remboursables ; informations santé à communiquer au salon ; conditions propres aux packages/memberships/promotions ; environnement respectueux ; reconnaissance des politiques.
-- Aucun montant/pourcentage d'acompte inventé ; les déclarations de santé sont renvoyées directement au salon, pas à un formulaire médical sur ce site.
+- Aucun montant/pourcentage d'acompte inventé ; les déclarations de santé restent à communiquer avant le soin, sans formulaire médical sur ce site.
 - Essential Glow, lignes 196–221 : $99/mois, facial personnalisé 60 min mensuel, remises 10 % soins et produits, LED, consultation, crédit anniversaire $25, priorité/promotions et événements ; nettoyage/exfoliation/extraction/produits de finition.
 - Prestige VIP, lignes 223–250 : $199/mois, Hydrofacial ou facial correctif avancé admissible 60 min mensuel, Express Facial 30 min offert, deux modalités, remises 15 % soins et produits, bilan trimestriel, crédit anniversaire $40, priorité/invitations VIP, accès anticipé, remise invité $20 tous les trois mois.
 - Conditions communes, ligne 252 : engagement minimum trois mois ; un soin mensuel inutilisé reportable 30 jours tant que l'abonnement est actif ; remises non cumulables ; exclusions de spécialités ; disponibilité et admissibilité.
-- Les memberships sont **enquiry only** : lien contact `/[locale]/maison`, aucune activation, paiement ou formulaire d'abonnement. Fréquence du facial Express et choix des modalités non déduits.
+- Les memberships sont **enquiry only** : lien contact `/[locale]/maison#contact`, aucune activation, paiement ou formulaire d'abonnement. Fréquence du facial Express et choix des modalités non déduits.
 - Le checkout serveur rejette les soins `bookingOnly`, prix inconnus et devis, y compris dans un panier mixte. Pas de mapping Square créé.
-- Les conditions commerciales historiques hors booking restent explicitement signalées comme modèle non validé à faire relire juridiquement.
+- Les conditions commerciales hors booking (paiements, produits, cartes cadeaux) ont été retirées : elles ne figurent pas dans le document de Patricia et avaient été rédigées pour le site. La page Conditions ne contient plus que la politique de réservation fournie.
+
+## Avis Google
+
+- Le mur d'avis statique a été retiré : il affichait des avis et des notes codés en dur sous l'étiquette Google, sans lien avec la fiche réelle.
+- `components/ui/google-reviews-button.tsx` conserve le bouton pilule d'origine et pointe vers la fiche Google de l'établissement (`settings.mapsUrl`, CID 16562646255384912103). Il est placé dans `components/sections/happy-customers.tsx`, sous les photos réelles et la vidéo témoignage.
+- Aucune note, aucun nombre d'avis et aucun texte d'avis n'est affiché tant qu'un widget Google conforme n'est pas branché. La preuve sociale visible reste les photos et la vidéo du studio.
 
 ## Headline retrouvé dans l'image intégrée
 
@@ -72,9 +78,21 @@ Transcription de `word/media/image1.jpg` :
 >
 > PERSONALIZED CARE · PROFESSIONAL EXPERTISE · ELEVATED WELLNESS
 
-Le headline, l'introduction, la ligne de valeurs et les deux CTA sont intégrés au hero dans les dictionnaires EN/ES et `components/sections/hero.tsx`. Le CTA primaire est la réservation ; le CTA traitements reste présent. La page Maison reprend le headline/introduction au lieu de « The Maison » comme titre. Ses coordonnées et contenu préexistants sont conservés.
+Le headline, l'introduction, la ligne de valeurs et les deux CTA sont intégrés au hero dans les dictionnaires EN/ES et `components/sections/hero.tsx`. Le CTA primaire est la réservation ; le CTA traitements reste présent.
 
-Les libellés courts de navigation et de carte Maison sont remplacés par « Our Story / Nuestra Historia » (libellé de travail) et la route `/maison` reste inchangée. La ligne de valeurs « PERSONALIZED CARE · PROFESSIONAL EXPERTISE · ELEVATED WELLNESS » est maintenant rendue sous les CTA du hero, en EN et ES. La composition de l'image reste une maquette ; le hero garde la vidéo du studio et les scrims chauds.
+La page `/maison` n'est plus une page « Our Story » : c'est désormais une page **contact** uniquement. Le hero éditorial, le paragraphe « À propos » et l'image de présentation ont été retirés, car le récit d'origine était en partie inventé (voir ci-dessous). La page conserve uniquement les coordonnées réelles, la carte, les liens sociaux et le formulaire de contact. Le titre visible est « Contact / Contacto », et les libellés de navigation et de carte d'accueil sont alignés.
+
+La narrative inventée (« founded on a simple belief », « Every ritual is performed by hand », « Step inside ») et le sous-titre inutilisé « A quiet sanctuary » ont été supprimés. Le texte de contact reprend la section « Contact Us (Boca Location) » du site client. La route `/maison` reste inchangée pour ne pas casser les liens existants, notamment le CTA memberships vers `/[locale]/maison#contact`. La carte « Contact » de l'accueil utilise une vraie photo du studio (`/media/hero-poster.jpg`) et non plus une photo Unsplash.
+
+## Réservation
+
+- Le calendrier Square est désormais placé avant la politique, directement sous le hero. Il est visible dès le premier écran : environ 390 px du haut en desktop et 418 px en mobile, contre 1 364 px et 1 565 px auparavant.
+- Hauteur du cadre : 38 rem mobile, 46 rem tablette, 52 rem desktop, au lieu d'une hauteur fixe de 44 rem qui créait un double défilement.
+- Un lien « Calendrier ne charge pas ? Ouvrir dans un nouvel onglet » et le téléphone du salon restent disponibles sous le calendrier.
+- Les trois règles essentielles (annulation 24 h, absence jusqu'à 100 %, tolérance 10 min) sont affichées sous le calendrier, avec le texte exact de Patricia.
+- La politique complète reste sur la page, dans un bloc repliable, et sur `/terms`.
+
+Les libellés courts de navigation et de carte sont « Contact / Contacto » ; la route `/maison` reste inchangée. La ligne de valeurs « PERSONALIZED CARE · PROFESSIONAL EXPERTISE · ELEVATED WELLNESS » est maintenant rendue sous les CTA du hero, en EN et ES. La composition de l'image reste une maquette ; le hero garde la vidéo du studio et les scrims chauds.
 
 ## Points à confirmer avec Patricia avant publication commerciale
 
@@ -86,7 +104,7 @@ Les libellés courts de navigation et de carte Maison sont remplacés par « Our
 6. **Memberships** : modalités de résiliation après trois mois, facturation/renouvellement, soins exclus/éligibles, fréquence de l'Express Facial, deux modalités proposées, règles crédits anniversaire/invité et application des reports. Rien de plus que les termes fournis n'est promis.
 7. **Programmes** : kit domicile garanti ou conditionnel ? La source le place dans « Your Program May Include » ; conserver le conditionnel jusqu'à confirmation. Durées/expiration et modalités d'usage des forfaits à préciser.
 8. Valider les traductions ES, allégations professionnelles et textes légaux ; traduire le catalogue historique séparément si souhaité.
-9. La maquette logo plus visible / or-moutarde / ivoire chaud a été appliquée au thème réel : logo agrandi (48 px mobile / 64 px desktop), palette ivoire et moutarde. Confirmer le libellé court de navigation destiné à remplacer Maison, si le souhait dépasse le titre de page et « Our Story ».
+9. La maquette logo plus visible / or-moutarde / ivoire chaud a été appliquée au thème réel : logo agrandi (48 px mobile / 64 px desktop), palette ivoire et moutarde. Le libellé court de navigation est maintenant « Contact / Contacto » ; le titre de page et la carte d'accueil suivent. Confirmer ce choix si Patricia souhaite un autre intitulé.
 
 ## Vérification exécutée
 
@@ -94,8 +112,8 @@ Les libellés courts de navigation et de carte Maison sont remplacés par « Our
 | --- | --- |
 | `npm test` avant corrections | 12/12 passent. |
 | Tests RED puis GREEN ciblés | Publics/bénéfices manquants ; mauvaise étiquette « Limited time » ; headline/CTA source absent ; titre Maison absent. Échecs d'assertion observés puis corrigés. |
-| `npm test` après corrections | **16/16 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, formats prix/durée, protection checkout simulée. |
-| `npm run build` avant et après corrections | **Succès**, Next.js 16.2.9 / Turbopack, TypeScript et génération **141/141** pages. |
+| `npm test` après corrections | **19/19 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, formats prix/durée, protection checkout simulée. |
+| `npm run build` avant et après corrections | **Succès**, Next.js 16.2.9 / Turbopack, TypeScript et génération **146/146** pages. |
 | Inspection des HTML de production `.next/server/app` | 51 liens de soins dans chaque catalogue EN/ES et 51 fiches HTML par langue ; headline source trouvé dans la page d'accueil produite. |
 | `npm run lint` avant et après corrections | Même état préexistant : **2 erreurs et 4 warnings**, aucun nouveau diagnostic. Erreurs `react-hooks/set-state-in-effect` dans `components/providers/cart.tsx:51` et `components/ui/count-up.tsx:30`. Warnings : import Link dans cart-drawer, paramètre locale dans gift-card-picker, directives eslint inutiles dans catalog-pages et policies. Pas de refactor de persistance panier/animation dans cette livraison de contenu. |
 | `git diff --check` | Succès ; avertissements Git LF/CRLF seulement. |

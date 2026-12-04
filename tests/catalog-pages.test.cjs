@@ -46,23 +46,70 @@ test('homepage uses the headline and calls to action in the embedded source imag
   assert.ok(html.includes(`href="/${locale}/book"`), 'missing booking CTA');
  }
 });
-test('Maison page replaces its old heading with the supplied headline', async () => {
- const Page=load(path.join(root,'app/[locale]/maison/page.tsx')).default;
+test('the happy clients section links to the verified Google listing', () => {
+ const {HappyCustomers}=load(path.join(root,'components/sections/happy-customers.tsx'));
+ const {getSettings}=load(path.join(root,'lib/data.ts'));
+ const mapsUrl=getSettings().mapsUrl;
+ assert.ok(mapsUrl.includes('cid='), 'the Google link must be the studio listing, not a search');
  for (const locale of ['en','es']) {
   const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
-  const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale})}));
-  assert.ok(html.includes(dict.hero.title), 'Maison must use the supplied headline');
-  assert.ok(!/<h1[^>]*>(?:The Maison|La Maison)<\/h1>/.test(html));
+  const html=renderToStaticMarkup(React.createElement(HappyCustomers,{locale,dict}));
+  assert.ok(html.includes(`href="${mapsUrl}"`), `missing Google listing link in ${locale}`);
+  assert.ok(html.includes('target="_blank"'), `Google link must open in a new tab in ${locale}`);
+  assert.ok(html.includes(dict.happy.googleCta), `missing Google button label in ${locale}`);
  }
 });
-test('both service listings expose every catalog entry, category and membership',async()=>{
+test('the booking page puts the calendar before the full policy', () => {
+ const code=fs.readFileSync(path.join(root,'app/[locale]/book/page.tsx'),'utf8');
+ const embed=code.indexOf('<BookingEmbed');
+ const policy=code.indexOf('<BookingPolicy');
+ assert.ok(embed!==-1 && policy!==-1);
+ assert.ok(embed<policy, 'the booking calendar must come before the full policy');
+});
+test('the Maison route is a contact page with the client copy, not a story page', async () => {
+ const Page=load(path.join(root,'app/[locale]/maison/page.tsx')).default;
+ const code=fs.readFileSync(path.join(root,'app/[locale]/maison/page.tsx'),'utf8');
+ assert.ok(!code.includes('m.about'), 'the story paragraph must not render');
+ assert.ok(!code.includes('PageHero'), 'the story hero must not render');
+ assert.ok(!code.includes('MAISON_IMAGE'), 'the story image must not render');
+ for (const locale of ['en','es']) {
+  const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+  assert.ok(!('about' in dict.maison), `story copy must be removed in ${locale}`);
+  assert.ok(!('title' in dict.maison), `story headline must be removed in ${locale}`);
+  assert.ok(!('subtitle' in dict.maison), `story subtitle must be removed in ${locale}`);
+  const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale})}));
+  assert.ok(html.includes(`id="contact"`), `missing contact anchor in ${locale}`);
+  assert.ok(html.includes(dict.maison.visitTitle), `missing contact heading in ${locale}`);
+  assert.ok(html.includes(dict.maison.visitBody), `missing client contact copy in ${locale}`);
+  assert.ok(html.includes(dict.maison.formTitle), `missing contact form in ${locale}`);
+  assert.ok(!html.includes(dict.hero.title), `the story hero must be gone in ${locale}`);
+ }
+ const en=JSON.parse(fs.readFileSync(path.join(root,'lib/dictionaries/en.json'),'utf8'));
+ const es=JSON.parse(fs.readFileSync(path.join(root,'lib/dictionaries/es.json'),'utf8'));
+ assert.equal(en.nav.maison, 'Contact');
+ assert.equal(es.nav.maison, 'Contacto');
+ assert.equal(en.hero.cardMaison, 'Contact');
+ assert.equal(es.hero.cardMaison, 'Contacto');
+ assert.ok(en.maison.visitBody.includes('see us in person'));
+ assert.ok(es.maison.visitBody.includes('visítanos en persona'));
+ const images=fs.readFileSync(path.join(root,'lib/images.ts'),'utf8');
+ assert.match(images,/MAISON_IMAGE = "\/media\/hero-poster\.jpg"/, 'the contact card must use a real studio image');
+});
+test('the treatments listing exposes every catalog entry and category',async()=>{
  const {getTreatments,treatmentCategoryLabels}=load(path.join(root,'lib/data.ts'));
  const Page=load(path.join(root,'app/[locale]/treatments/page.tsx')).default;
  for(const locale of ['en','es']) {
   const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale})}));
   for(const t of getTreatments()) assert.ok(html.includes(`/${locale}/treatments/${t.slug}`),`missing ${t.slug} in ${locale}`);
   for(const label of Object.values(treatmentCategoryLabels)) assert.ok(html.includes(label[locale].replaceAll('&','&amp;')),`missing category ${label[locale]}`);
-  assert.ok(html.includes('Essential Glow')); assert.ok(html.includes('Prestige VIP'));
+ }
+});
+test('the memberships page exposes both tiers and prices in both languages',async()=>{
+ const Page=load(path.join(root,'app/[locale]/memberships/page.tsx')).default;
+ for(const locale of ['en','es']) {
+  const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale})}));
+  for(const value of ['Essential Glow','Prestige VIP','$99','$199']) assert.ok(html.includes(value),`missing ${value} in ${locale}`);
+  assert.ok(html.includes(`href="/${locale}/maison#contact"`),'membership enquiry must target the contact form');
  }
 });
 test('program details do not invent a limited-time promotion', async () => {

@@ -68,6 +68,7 @@ export function Nav({
 
   const links = [
     { href: `/${locale}/treatments`, label: dict.nav.treatments },
+    { href: `/${locale}/memberships`, label: dict.nav.memberships },
     { href: `/${locale}/shop`, label: dict.nav.shop },
     { href: `/${locale}/maison`, label: dict.nav.maison },
   ];
@@ -98,7 +99,7 @@ export function Nav({
             </button>
             <ul
               className={cn(
-                "hidden items-center gap-7 text-[0.7rem] uppercase tracking-[0.16em] transition-colors lg:flex",
+                "hidden items-center gap-4 text-[0.7rem] uppercase tracking-[0.16em] transition-colors lg:flex xl:gap-6",
                 onDark ? "text-cream/85" : "text-stone",
               )}
             >
