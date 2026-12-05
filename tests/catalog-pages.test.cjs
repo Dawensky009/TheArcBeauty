@@ -95,6 +95,24 @@ test('the Maison route is a contact page with the client copy, not a story page'
  const images=fs.readFileSync(path.join(root,'lib/images.ts'),'utf8');
  assert.match(images,/MAISON_IMAGE = "\/media\/hero-poster\.jpg"/, 'the contact card must use a real studio image');
 });
+test('every supplied treatment photo is mapped and exists on disk', () => {
+ const {getTreatments}=load(path.join(root,'lib/data.ts'));
+ const {treatmentImage}=load(path.join(root,'lib/images.ts'));
+ const broken=[];
+ for(const t of getTreatments()){
+  const src=treatmentImage(t.slug);
+  if(src && src.startsWith('/')){
+   if(!fs.existsSync(path.join(root,'public',src.slice(1)))) broken.push(`${t.slug}: ${src}`);
+  }
+ }
+ assert.deepEqual(broken,[]);
+ for(const slug of ['gold-facial','luxury-microdermabrasion-facial','waxing-brazilian','brightening-bikini','body-wrapping','teeth-whitening','clear-confidence-acne-bootcamp','virtual-consultation']){
+  const src=treatmentImage(slug);
+  assert.ok(src && src.startsWith('/media/treatments/'), `${slug} must use a local treatment photo`);
+ }
+ const files=fs.readdirSync(path.join(root,'public/media/treatments')).filter((f)=>f.endsWith('.webp'));
+ assert.equal(files.length,43,'expected all 43 supplied treatment photos');
+});
 test('the treatments listing exposes every catalog entry and category',async()=>{
  const {getTreatments,treatmentCategoryLabels}=load(path.join(root,'lib/data.ts'));
  const Page=load(path.join(root,'app/[locale]/treatments/page.tsx')).default;

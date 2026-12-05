@@ -94,6 +94,10 @@ La narrative inventée (« founded on a simple belief », « Every ritual is per
 
 Les libellés courts de navigation et de carte sont « Contact / Contacto » ; la route `/maison` reste inchangée. La ligne de valeurs « PERSONALIZED CARE · PROFESSIONAL EXPERTISE · ELEVATED WELLNESS » est maintenant rendue sous les CTA du hero, en EN et ES. La composition de l'image reste une maquette ; le hero garde la vidéo du studio et les scrims chauds.
 
+## Images de soins
+
+Les 43 photos fournies dans `Treatment-Images/` ont été vérifiées visuellement, copiées dans `public/media/treatments/` sous le slug du soin et branchées dans `lib/images.ts` (`TREATMENT_IMAGES`). Chaque soin disposant d'une photo affiche désormais sa propre image sur la fiche, la liste des soins et les cartes associées. Les HydraFacial Signature et Back gardent leurs photos studio existantes, `custom-hydrafacial` garde son placeholder, et les soins de modelage corporel sans photo fournie conservent le placeholder. Les trois cartes de services de l'accueil utilisent aussi ces photos réelles.
+
 ## Points à confirmer avec Patricia avant publication commerciale
 
 1. **Vaginal $150 / 45 min** (lignes 80–81) : la source le liste séparément de Brazilian $65 et Bikini $60. Il est maintenant affiché comme soin distinct, sans affirmer qu'il remplace ou est remplacé par les autres. La relation exacte entre les trois offres reste à confirmer.
@@ -112,7 +116,7 @@ Les libellés courts de navigation et de carte sont « Contact / Contacto » ; l
 | --- | --- |
 | `npm test` avant corrections | 12/12 passent. |
 | Tests RED puis GREEN ciblés | Publics/bénéfices manquants ; mauvaise étiquette « Limited time » ; headline/CTA source absent ; titre Maison absent. Échecs d'assertion observés puis corrigés. |
-| `npm test` après corrections | **19/19 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, formats prix/durée, protection checkout simulée. |
+| `npm test` après corrections | **20/20 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, images de soins mappées et présentes, formats prix/durée, protection checkout simulée. |
 | `npm run build` avant et après corrections | **Succès**, Next.js 16.2.9 / Turbopack, TypeScript et génération **146/146** pages. |
 | Inspection des HTML de production `.next/server/app` | 51 liens de soins dans chaque catalogue EN/ES et 51 fiches HTML par langue ; headline source trouvé dans la page d'accueil produite. |
 | `npm run lint` avant et après corrections | Même état préexistant : **2 erreurs et 4 warnings**, aucun nouveau diagnostic. Erreurs `react-hooks/set-state-in-effect` dans `components/providers/cart.tsx:51` et `components/ui/count-up.tsx:30`. Warnings : import Link dans cart-drawer, paramètre locale dans gift-card-picker, directives eslint inutiles dans catalog-pages et policies. Pas de refactor de persistance panier/animation dans cette livraison de contenu. |

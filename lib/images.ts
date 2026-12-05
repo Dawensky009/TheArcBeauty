@@ -1,6 +1,7 @@
 /* ------------------------------------------------------------------ *
- * Curated free imagery (Unsplash CDN): placeholders for the client's
- * own HD photography. All IDs verified to return 200. Swap freely.
+ * Imagery: client-supplied treatment photos from /public/media plus a
+ * few remaining Unsplash placeholders. Swap placeholders when real
+ * studio photos are available.
  * ------------------------------------------------------------------ */
 
 function img(id: string, w = 1200): string {
@@ -20,11 +21,11 @@ export const HERO_SLIDES: string[] = [
 ];
 export const HERO_MAIN = HERO_SLIDES[0];
 
-// Salon services showcase
+// Salon services showcase: client-supplied treatment photos
 export const SERVICE_IMAGES: Record<string, string> = {
-  skincare: img("1648249969490-44f3052a3721"),
-  facials: img("1570172619644-dfd03ed5d881"),
-  body: img("1544843776-7c98a52e08a4"),
+  skincare: "/media/treatments/pdrn-skin-regeneration.webp",
+  facials: "/media/treatments/gold-facial.webp",
+  body: "/media/treatments/facial-1.png",
 };
 
 // Maison / about: real studio interior from the client's footage
@@ -81,23 +82,65 @@ const PRODUCT_IMAGES: Record<string, string> = {
   "petalisse-body-oil": img("1625457191941-9023e1fb14d4", 800),
 };
 
-// Treatments: facial / spa imagery per slug
+// Treatments: one client-supplied photo per slug where available
 const TREATMENT_IMAGES: Record<string, string> = {
   // Signature Facial Collection
-  "silver-facial": img("1544717304-a2db4a7b16ee"),
-  "gold-facial": "/media/happy/4.jpg", // real result from the studio
-  "diamond-facial": img("1552693673-1bf958298935"),
-  "platinum-facial": img("1600334129128-685c5582fd35"),
+  "silver-facial": "/media/treatments/silver-facial.webp",
+  "gold-facial": "/media/treatments/gold-facial.webp",
+  "diamond-facial": "/media/treatments/diamond-facial.webp",
+  "platinum-facial": "/media/treatments/platinum-facial.webp",
+  "luxury-back-facial": "/media/treatments/luxury-back-facial.webp",
   // Advanced Corrective Skincare
-  "luxury-microdermabrasion-facial": img("1531299244174-d247dd4e5a66"),
-  "luxury-dermaplaning-treatment": img("1616394584738-fc6e612e71b9"),
-  "nanoneedling-skin-infusion": img("1646457417455-77a66a9fcf34"),
-  "pdrn-skin-regeneration": img("1613876215075-276fd62c89a4"),
-  "collagen-booster-treatment": img("1693004927824-f2623bbedc8b"),
+  "luxury-microdermabrasion-facial": "/media/treatments/luxury-microdermabrasion-facial.webp",
+  "luxury-dermaplaning-treatment": "/media/treatments/luxury-dermaplaning-treatment.webp",
+  "nanoneedling-skin-infusion": "/media/treatments/nanoneedling-skin-infusion.webp",
+  "pdrn-skin-regeneration": "/media/treatments/pdrn-skin-regeneration.webp",
+  "collagen-booster-treatment": "/media/treatments/collagen-booster-treatment.webp",
   // HydraFacial Collection
   "signature-hydrafacial": "/media/treatments/facial-1.png", // real studio photo
   "custom-hydrafacial": img("1570172619644-dfd03ed5d881"),
   "back-hydrafacial": "/media/treatments/back-facial-2.jpg", // real studio photo
+  // Professional Waxing Services
+  "waxing-vaginal": "/media/treatments/waxing-vaginal.webp",
+  "waxing-arms": "/media/treatments/waxing-arms.webp",
+  "waxing-full-back": "/media/treatments/waxing-full-back.webp",
+  "waxing-chest": "/media/treatments/waxing-chest.webp",
+  "waxing-underarms": "/media/treatments/waxing-underarms.webp",
+  "waxing-chin": "/media/treatments/waxing-chin.webp",
+  "waxing-full-face": "/media/treatments/waxing-full-face.webp",
+  "waxing-eyebrows": "/media/treatments/waxing-eyebrows.webp",
+  "waxing-full-legs": "/media/treatments/waxing-full-legs.webp",
+  "waxing-upper-lip": "/media/treatments/waxing-upper-lip.webp",
+  "waxing-brazilian": "/media/treatments/waxing-brazilian.webp",
+  "waxing-bikini": "/media/treatments/waxing-bikini.webp",
+  "brow-lamination-shape-tint": "/media/treatments/brow-lamination-shape-tint.webp",
+  "brow-lamination-shape": "/media/treatments/brow-lamination-shape.webp",
+  "brow-tint": "/media/treatments/brow-tint.webp",
+  // Intimate Brightening Treatment
+  "brightening-underarms": "/media/treatments/brightening-underarms.webp",
+  "brightening-knees": "/media/treatments/brightening-knees.webp",
+  "brightening-neck": "/media/treatments/brightening-neck.webp",
+  "brightening-inner-thighs": "/media/treatments/brightening-inner-thighs.webp",
+  "brightening-bikini": "/media/treatments/brightening-bikini.webp",
+  "brightening-back": "/media/treatments/brightening-back.webp",
+  "brightening-buttocks": "/media/treatments/brightening-buttocks.webp",
+  // Body Wrapping
+  "body-wrapping": "/media/treatments/body-wrapping.webp",
+  // Ear Candling
+  "ear-candling": "/media/treatments/ear-candling.webp",
+  // Foot Detox
+  "ionic-foot-detox": "/media/treatments/ionic-foot-detox.webp",
+  "ionic-foot-detox-2": "/media/treatments/ionic-foot-detox-2.webp",
+  // Teeth Whitening
+  "teeth-whitening": "/media/treatments/teeth-whitening.webp",
+  // Packages & Programs
+  "celebration-glow-experience": "/media/treatments/celebration-glow-experience.webp",
+  "clear-confidence-acne-bootcamp": "/media/treatments/clear-confidence-acne-bootcamp.webp",
+  "radiance-renewal-pigment-program": "/media/treatments/radiance-renewal-pigment-program.webp",
+  "collagen-renewal-elite-4": "/media/treatments/collagen-renewal-elite-4.webp",
+  "collagen-renewal-elite-6": "/media/treatments/collagen-renewal-elite-6.webp",
+  // Consultation
+  "virtual-consultation": "/media/treatments/virtual-consultation.webp",
 };
 
 export function productImage(slug: string): string | undefined {
