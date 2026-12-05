@@ -124,6 +124,14 @@ const TREATMENT_IMAGES: Record<string, string> = {
   "brightening-bikini": "/media/treatments/brightening-bikini.webp",
   "brightening-back": "/media/treatments/brightening-back.webp",
   "brightening-buttocks": "/media/treatments/brightening-buttocks.webp",
+  // Body Sculpting
+  "body-sculpting-one-area": "/media/treatments/body-sculpting-one-area.webp",
+  "body-sculpting-one-area-4": "/media/treatments/body-sculpting-one-area-4.webp",
+  "body-sculpting-one-area-8": "/media/treatments/body-sculpting-one-area-8.webp",
+  "body-sculpting-multiple-areas": "/media/treatments/body-sculpting-multiple-areas.webp",
+  "body-sculpting-multiple-areas-4": "/media/treatments/body-sculpting-multiple-areas-4.webp",
+  "body-sculpting-multiple-areas-8": "/media/treatments/body-sculpting-multiple-areas-8.webp",
+  "butt-hip-lifting-cupping": "/media/treatments/butt-hip-lifting-cupping.webp",
   // Body Wrapping
   "body-wrapping": "/media/treatments/body-wrapping.webp",
   // Ear Candling

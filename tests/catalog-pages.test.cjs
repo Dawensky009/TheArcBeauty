@@ -106,12 +106,12 @@ test('every supplied treatment photo is mapped and exists on disk', () => {
   }
  }
  assert.deepEqual(broken,[]);
- for(const slug of ['gold-facial','luxury-microdermabrasion-facial','waxing-brazilian','brightening-bikini','body-wrapping','teeth-whitening','clear-confidence-acne-bootcamp','virtual-consultation']){
+ for(const slug of ['gold-facial','luxury-microdermabrasion-facial','waxing-brazilian','brightening-bikini','body-wrapping','body-sculpting-one-area','butt-hip-lifting-cupping','teeth-whitening','clear-confidence-acne-bootcamp','virtual-consultation']){
   const src=treatmentImage(slug);
   assert.ok(src && src.startsWith('/media/treatments/'), `${slug} must use a local treatment photo`);
  }
  const files=fs.readdirSync(path.join(root,'public/media/treatments')).filter((f)=>f.endsWith('.webp'));
- assert.equal(files.length,43,'expected all 43 supplied treatment photos');
+ assert.equal(files.length,50,'expected all 50 supplied treatment photos');
 });
 test('the treatments listing exposes every catalog entry and category',async()=>{
  const {getTreatments,treatmentCategoryLabels}=load(path.join(root,'lib/data.ts'));

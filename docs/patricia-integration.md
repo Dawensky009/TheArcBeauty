@@ -96,7 +96,7 @@ Les libellés courts de navigation et de carte sont « Contact / Contacto » ; l
 
 ## Images de soins
 
-Les 43 photos fournies dans `Treatment-Images/` ont été vérifiées visuellement, copiées dans `public/media/treatments/` sous le slug du soin et branchées dans `lib/images.ts` (`TREATMENT_IMAGES`). Chaque soin disposant d'une photo affiche désormais sa propre image sur la fiche, la liste des soins et les cartes associées. Les HydraFacial Signature et Back gardent leurs photos studio existantes, `custom-hydrafacial` garde son placeholder, et les soins de modelage corporel sans photo fournie conservent le placeholder. Les trois cartes de services de l'accueil utilisent aussi ces photos réelles.
+Les 50 photos fournies dans `Treatment-Images/` et `body_images/` ont été vérifiées visuellement, copiées dans `public/media/treatments/` sous le slug du soin et branchées dans `lib/images.ts` (`TREATMENT_IMAGES`). Chaque soin disposant d'une photo affiche désormais sa propre image sur la fiche, la liste des soins et les cartes associées, y compris les sept soins de modelage corporel et le butt & hip lifting. Les HydraFacial Signature et Back gardent leurs photos studio existantes, et `custom-hydrafacial` garde son placeholder. Les trois cartes de services de l'accueil utilisent aussi ces photos réelles.
 
 ## Points à confirmer avec Patricia avant publication commerciale
 
