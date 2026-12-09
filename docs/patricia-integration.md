@@ -108,6 +108,10 @@ Les 50 photos fournies dans `Treatment-Images/` et `body_images/` ont été vér
 
 Le panneau mobile est maintenant en ivoire `#fffaf2` (`.bg-cream`), le CTA « Book Now » en moutarde, et la carte photo avec dégradé sombre a été retirée pour ne laisser aucun aplat brun, marron ou proche du noir. Le slogan de la marque s'affiche en texte au-dessus du CTA. Un test vérifie l'absence de `bg-obsidian`, `bg-stone`, `bg-cream-deep` et des dégradés obsidienne dans le menu.
 
+## Avant / après
+
+La section est devenue une galerie pleine largeur : une paire à la fois, deux cadres 4:3 côte à côte, un compteur `01 / 03` et les flèches en haut à droite, les onglets `01 02 03` et la mention en bas, sur une bande ivoire chaude `bg-cream-deep`. Les libellés « Before / After » sont maintenant sur fond ivoire et moutarde, sans pastille sombre. Sur mobile, les deux photos s'empilent pour garder toute leur largeur, et les flèches restent au-dessus. Navigation tactile, clavier (flèches gauche/droite) et respect de `prefers-reduced-motion`. Aucun texte n'a été ajouté : la section n'utilise que `dict.beforeAfter` et les trois paires fournies dans `public/media/ba`.
+
 ## Points à confirmer avec Patricia avant publication commerciale
 
 1. **Vaginal $150 / 45 min** (lignes 80–81) : la source le liste séparément de Brazilian $65 et Bikini $60. Il est maintenant affiché comme soin distinct, sans affirmer qu'il remplace ou est remplacé par les autres. La relation exacte entre les trois offres reste à confirmer.
@@ -126,7 +130,7 @@ Le panneau mobile est maintenant en ivoire `#fffaf2` (`.bg-cream`), le CTA « Bo
 | --- | --- |
 | `npm test` avant corrections | 12/12 passent. |
 | Tests RED puis GREEN ciblés | Publics/bénéfices manquants ; mauvaise étiquette « Limited time » ; headline/CTA source absent ; titre Maison absent. Échecs d'assertion observés puis corrigés. |
-| `npm test` après corrections | **24/24 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, images de soins mappées et présentes, menu des soins groupé par catégorie, formats prix/durée, protection checkout simulée, accueil avec une seule photo par catégorie et lignes alternées, menu mobile sans aplat brun. |
+| `npm test` après corrections | **25/25 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, images de soins mappées et présentes, menu des soins groupé par catégorie, formats prix/durée, protection checkout simulée, accueil avec une seule photo par catégorie et lignes alternées, menu mobile sans aplat brun, paires avant/après réelles et présentes. |
 | `npm run build` avant et après corrections | **Succès**, Next.js 16.2.9 / Turbopack, TypeScript et génération **146/146** pages. |
 | Inspection des HTML de production `.next/server/app` | 51 liens de soins dans chaque catalogue EN/ES et 51 fiches HTML par langue ; headline source trouvé dans la page d'accueil produite. |
 | `npm run lint` avant et après corrections | Même état préexistant : **2 erreurs et 4 warnings**, aucun nouveau diagnostic. Erreurs `react-hooks/set-state-in-effect` dans `components/providers/cart.tsx:51` et `components/ui/count-up.tsx:30`. Warnings : import Link dans cart-drawer, paramètre locale dans gift-card-picker, directives eslint inutiles dans catalog-pages et policies. Pas de refactor de persistance panier/animation dans cette livraison de contenu. |

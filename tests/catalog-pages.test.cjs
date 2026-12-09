@@ -79,6 +79,20 @@ test('the mobile menu has no brown, maroon or near-black surface', () => {
  assert.ok(!/bg-(obsidian|stone|cream-deep)/.test(menu), 'the mobile menu must not use a dark or beige panel');
  assert.ok(!/from-obsidian|to-obsidian/.test(menu), 'the mobile menu must not use a dark gradient');
 });
+test('the before and after pairs use real photos', () => {
+ const {BEFORE_AFTER}=load(path.join(root,'lib/images.ts'));
+ assert.equal(BEFORE_AFTER.length,3,'expected three matched pairs');
+ for(const pair of BEFORE_AFTER){
+  for(const src of [pair.before,pair.after]){
+   assert.ok(src.startsWith('/media/ba/'),`${src} must be a supplied studio photo`);
+   assert.ok(fs.existsSync(path.join(root,'public',src.slice(1))),`missing ${src}`);
+  }
+ }
+ // The section renders the proof band with light labels only.
+ const code=fs.readFileSync(path.join(root,'components/sections/before-after.tsx'),'utf8');
+ assert.ok(!/bg-obsidian/.test(code),'the before label must not use a dark chip');
+ assert.match(code,/aria-roledescription="carousel"/,'the pair gallery must expose its role');
+});
 test('the happy clients section links to the verified Google listing', () => {
  const {HappyCustomers}=load(path.join(root,'components/sections/happy-customers.tsx'));
  const {getSettings}=load(path.join(root,'lib/data.ts'));
