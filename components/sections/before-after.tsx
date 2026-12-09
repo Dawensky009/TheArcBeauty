@@ -16,7 +16,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Before / after: real client results, one matched pair at a time, large
  * enough to read. Side-by-side rather than a drag slider, because the shots
  * are handheld at slightly different angles. Stacks on narrow screens so each
- * photo keeps its width.
+ * photo keeps its width. Every pair loads eagerly at low priority, so
+ * switching tabs never shows an empty frame.
  */
 export function BeforeAfter({ dict }: { locale: Locale; dict: Dictionary }) {
   const b = dict.beforeAfter;
@@ -114,6 +115,8 @@ export function BeforeAfter({ dict }: { locale: Locale; dict: Dictionary }) {
                           alt={`${b.before} ${i + 1}`}
                           fill
                           priority={i === 0}
+                          loading={i === 0 ? undefined : "eager"}
+                          fetchPriority={i === 0 ? undefined : "low"}
                           sizes="(max-width: 640px) 100vw, 45vw"
                           className="object-cover"
                         />
@@ -128,6 +131,8 @@ export function BeforeAfter({ dict }: { locale: Locale; dict: Dictionary }) {
                           alt={`${b.after} ${i + 1}`}
                           fill
                           priority={i === 0}
+                          loading={i === 0 ? undefined : "eager"}
+                          fetchPriority={i === 0 ? undefined : "low"}
                           sizes="(max-width: 640px) 100vw, 45vw"
                           className="object-cover"
                         />
