@@ -16,7 +16,7 @@ function load(file) {
   // Next's image optimizer needs its runtime config; images are outside these content assertions.
   if(name==='next/image') return {__esModule:true,default:()=>null};
   if(name==='@/components/ui/reveal') return {Reveal:({children})=>React.createElement('div',null,children)};
-  if(name==='@/components/visual/placeholder') return {Placeholder:()=>null};
+  if(name==='@/components/visual/placeholder') return {Placeholder:(props)=>React.createElement('img',{src:props.src,alt:props.alt})};
   if(name.startsWith('@/')||name.startsWith('.')) {
    const base=name.startsWith('@/')?path.join(root,name.slice(2)):path.resolve(path.dirname(file),name);
    const resolved=['','.ts','.tsx','.json'].map(e=>base+e).find(p=>fs.existsSync(p)&&fs.statSync(p).isFile());
@@ -45,6 +45,39 @@ test('homepage uses the headline and calls to action in the embedded source imag
   assert.ok(html.includes(`href="/${locale}/treatments"`), 'missing treatments CTA');
   assert.ok(html.includes(`href="/${locale}/book"`), 'missing booking CTA');
  }
+});
+test('the home treatments area shows one photo per category, not one per treatment', () => {
+ const {TreatmentCategories}=load(path.join(root,'components/sections/treatment-categories.tsx'));
+ const {treatmentImage}=load(path.join(root,'lib/images.ts'));
+ const {treatmentCategoryLabels}=load(path.join(root,'lib/data.ts'));
+ const rows={signature:'platinum-facial',advanced:'luxury-microdermabrasion-facial',hydrafacial:'signature-hydrafacial'};
+ for(const locale of ['en','es']) {
+  const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+  const html=renderToStaticMarkup(React.createElement(TreatmentCategories,{locale,dict}));
+  for(const [key,slug] of Object.entries(rows)) {
+   assert.ok(html.includes(`href="/${locale}/treatments#${key}"`), `missing ${key} category link in ${locale}`);
+   assert.ok(html.includes(treatmentCategoryLabels[key][locale].replaceAll('&','&amp;')), `missing ${key} label in ${locale}`);
+   const src=treatmentImage(slug);
+   assert.ok(src && fs.existsSync(path.join(root,'public',src.slice(1))), `missing photo for ${key}`);
+   assert.ok(html.includes(`src="${src}"`), `missing ${key} photo in ${locale}`);
+  }
+  assert.equal((html.match(/src="\/media\/treatments\//g)||[]).length, 3, `expected one photo per category in ${locale}`);
+  for(const slug of ['gold-facial','diamond-facial','custom-hydrafacial','pdrn-skin-regeneration']) {
+   assert.ok(!html.includes(`/treatments/${slug}`), `home must not feature treatment ${slug} in ${locale}`);
+  }
+ }
+});
+test('the home treatments area uses the alternating image and text layout', () => {
+ const code=fs.readFileSync(path.join(root,'components/sections/treatment-categories.tsx'),'utf8');
+ assert.match(code, /md:order-2/, 'every other row must flip the image to the right');
+ assert.match(code, /dict\.nav\.treatments/, 'the section eyebrow comes from the dictionary');
+});
+test('the mobile menu has no brown, maroon or near-black surface', () => {
+ const code=fs.readFileSync(path.join(root,'components/layout/nav.tsx'),'utf8');
+ const menu=code.slice(code.indexOf('{/* mobile menu */}'));
+ assert.match(menu, /fixed inset-0 z-\[60\][^"]*bg-cream\b/, 'the mobile panel must be warm ivory');
+ assert.ok(!/bg-(obsidian|stone|cream-deep)/.test(menu), 'the mobile menu must not use a dark or beige panel');
+ assert.ok(!/from-obsidian|to-obsidian/.test(menu), 'the mobile menu must not use a dark gradient');
 });
 test('the happy clients section links to the verified Google listing', () => {
  const {HappyCustomers}=load(path.join(root,'components/sections/happy-customers.tsx'));

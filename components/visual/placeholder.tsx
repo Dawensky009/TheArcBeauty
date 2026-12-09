@@ -74,6 +74,7 @@ export function Placeholder({
   label,
   monogram = "A",
   fill = false,
+  objectPosition,
   className,
 }: {
   tone?: Tone;
@@ -86,6 +87,7 @@ export function Placeholder({
   label?: string;
   monogram?: string;
   fill?: boolean;
+  objectPosition?: string;
   className?: string;
 }) {
   const t = TONES[tone];
@@ -100,7 +102,15 @@ export function Placeholder({
       style={{ backgroundImage: `linear-gradient(155deg, ${t.from}, ${t.to})` }}
     >
       {src ? (
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className="object-cover"
+          style={objectPosition ? { objectPosition } : undefined}
+        />
       ) : (
         <>
           <div

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ShoppingBag, Phone, MapPin, ArrowUpRight, ChevronDown } from "lucide-react";
@@ -12,10 +11,8 @@ import { LocaleSwitch } from "./locale-switch";
 import { ButtonLink } from "@/components/ui/button";
 import { InstagramIcon, FacebookIcon } from "@/components/ui/social-icons";
 import { getSettings } from "@/lib/data";
-import { HERO_SLIDES } from "@/lib/images";
-import { loc } from "@/lib/utils";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
+import { cn, loc } from "@/lib/utils";
 
 function MenuToggle({ open }: { open: boolean }) {
   const bar =
@@ -290,7 +287,7 @@ export function Nav({
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-[60] overflow-y-auto bg-cream-deep lg:hidden"
+            className="fixed inset-0 z-[60] overflow-y-auto bg-cream lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -324,30 +321,15 @@ export function Nav({
                 ))}
               </nav>
 
-              {/* featured image (taller screens) */}
-              <div
-                className="relative mt-6 hidden aspect-[16/10] overflow-hidden rounded-card [@media(min-height:760px)]:block"
-                style={{ animation: "reveal-up 0.5s 0.32s both cubic-bezier(0.23,1,0.32,1)" }}
-              >
-                <Image
-                  src={HERO_SLIDES[1]}
-                  alt=""
-                  fill
-                  sizes="100vw"
-                  className="object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/45 to-transparent" />
-                <span className="font-display absolute bottom-4 left-5 text-2xl text-cream">
-                  {loc(settings.tagline, locale)}
-                </span>
-              </div>
-
               {/* footer */}
               <div className="mt-auto pt-8">
+                <p className="font-display border-t border-line pt-6 text-2xl leading-snug text-obsidian">
+                  {loc(settings.tagline, locale)}
+                </p>
                 <ButtonLink
                   href={`/${locale}/book`}
                   onClick={() => setMenuOpen(false)}
-                  className="w-full"
+                  className="mt-6 w-full"
                   size="lg"
                 >
                   {dict.nav.book}

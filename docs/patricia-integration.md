@@ -98,7 +98,15 @@ Le menu desktop « Treatments » ouvre au survol un panneau qui liste les 53 soi
 
 ## Images de soins
 
-Les 50 photos fournies dans `Treatment-Images/` et `body_images/` ont été vérifiées visuellement, copiées dans `public/media/treatments/` sous le slug du soin et branchées dans `lib/images.ts` (`TREATMENT_IMAGES`). Chaque soin disposant d'une photo affiche désormais sa propre image sur la fiche, la liste des soins et les cartes associées, y compris les sept soins de modelage corporel et le butt & hip lifting. Les HydraFacial Signature et Back gardent leurs photos studio existantes, et `custom-hydrafacial` garde son placeholder. Les trois cartes de services de l'accueil utilisent aussi ces photos réelles.
+Les 50 photos fournies dans `Treatment-Images/` et `body_images/` ont été vérifiées visuellement, copiées dans `public/media/treatments/` sous le slug du soin et branchées dans `lib/images.ts` (`TREATMENT_IMAGES`). Chaque soin disposant d'une photo affiche désormais sa propre image sur la fiche, la liste des soins et les cartes associées, y compris les sept soins de modelage corporel et le butt & hip lifting. Les HydraFacial Signature et Back gardent leurs photos studio existantes, et `custom-hydrafacial` garde son placeholder.
+
+## Accueil : une photo par catégorie, lignes alternées
+
+À la demande de Patricia, l'accueil ne montre plus une image par soin. Les trois cartes « services » et la grille « soins populaires » (six cartes, filtres) sont remplacées par une seule section, `components/sections/treatment-categories.tsx` : trois lignes image/texte alternées (Signature Facials, Advanced Facials, HydraFacial), une photo réelle par catégorie, reprise de `TREATMENT_IMAGES` (`platinum-facial`, `luxury-microdermabrasion-facial`, `signature-hydrafacial`). Chaque ligne pointe vers l'ancre de sa catégorie sur `/[locale]/treatments` (`#signature`, `#advanced`, `#hydrafacial`) et le lien final mène à la page complète. Les 53 soins, prix, durées et photos individuelles restent sur la page soins. Aucun texte, prix ou allégation n'a été ajouté : la section réutilise `dict.services` et `dict.treatment.viewAll`.
+
+## Menu mobile
+
+Le panneau mobile est maintenant en ivoire `#fffaf2` (`.bg-cream`), le CTA « Book Now » en moutarde, et la carte photo avec dégradé sombre a été retirée pour ne laisser aucun aplat brun, marron ou proche du noir. Le slogan de la marque s'affiche en texte au-dessus du CTA. Un test vérifie l'absence de `bg-obsidian`, `bg-stone`, `bg-cream-deep` et des dégradés obsidienne dans le menu.
 
 ## Points à confirmer avec Patricia avant publication commerciale
 
@@ -118,7 +126,7 @@ Les 50 photos fournies dans `Treatment-Images/` et `body_images/` ont été vér
 | --- | --- |
 | `npm test` avant corrections | 12/12 passent. |
 | Tests RED puis GREEN ciblés | Publics/bénéfices manquants ; mauvaise étiquette « Limited time » ; headline/CTA source absent ; titre Maison absent. Échecs d'assertion observés puis corrigés. |
-| `npm test` après corrections | **21/21 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, images de soins mappées et présentes, menu des soins groupé par catégorie, formats prix/durée, protection checkout simulée. |
+| `npm test` après corrections | **24/24 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, images de soins mappées et présentes, menu des soins groupé par catégorie, formats prix/durée, protection checkout simulée, accueil avec une seule photo par catégorie et lignes alternées, menu mobile sans aplat brun. |
 | `npm run build` avant et après corrections | **Succès**, Next.js 16.2.9 / Turbopack, TypeScript et génération **146/146** pages. |
 | Inspection des HTML de production `.next/server/app` | 51 liens de soins dans chaque catalogue EN/ES et 51 fiches HTML par langue ; headline source trouvé dans la page d'accueil produite. |
 | `npm run lint` avant et après corrections | Même état préexistant : **2 erreurs et 4 warnings**, aucun nouveau diagnostic. Erreurs `react-hooks/set-state-in-effect` dans `components/providers/cart.tsx:51` et `components/ui/count-up.tsx:30`. Warnings : import Link dans cart-drawer, paramètre locale dans gift-card-picker, directives eslint inutiles dans catalog-pages et policies. Pas de refactor de persistance panier/animation dans cette livraison de contenu. |
