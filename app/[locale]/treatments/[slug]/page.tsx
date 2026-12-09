@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Clock, Check, ArrowLeft } from "lucide-react";
+import { Clock, Check, ArrowLeft, ChevronDown } from "lucide-react";
 import { locales, getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { getTreatments, getTreatment, treatmentCategoryLabels } from "@/lib/data";
 import { loc } from "@/lib/utils";
@@ -166,8 +166,19 @@ export default async function TreatmentDetail({
               {dict.treatment.bookSubtitle}
             </p>
           </div>
-          <div className="mb-10"><BookingPolicy locale={l} /></div>
-          <BookingEmbed dict={dict} treatmentSlug={t.slug} />
+          <div className="mb-8"><BookingEmbed dict={dict} /></div>
+          <details className="group rounded-card border border-line bg-cream">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-obsidian lg:px-7 [&::-webkit-details-marker]:hidden">
+              {dict.booking.fullPolicy}
+              <ChevronDown
+                size={16}
+                className="shrink-0 text-stone transition-transform duration-200 group-open:rotate-180"
+              />
+            </summary>
+            <div className="border-t border-line px-5 pb-6 pt-6 lg:px-7">
+              <BookingPolicy locale={l} />
+            </div>
+          </details>
         </div>
       </section>
 

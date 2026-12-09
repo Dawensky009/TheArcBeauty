@@ -106,12 +106,36 @@ test('the happy clients section links to the verified Google listing', () => {
   assert.ok(html.includes(dict.happy.googleCta), `missing Google button label in ${locale}`);
  }
 });
-test('the booking page puts the calendar before the full policy', () => {
+test('the booking page puts the Square hand-off before the full policy', () => {
  const code=fs.readFileSync(path.join(root,'app/[locale]/book/page.tsx'),'utf8');
  const embed=code.indexOf('<BookingEmbed');
  const policy=code.indexOf('<BookingPolicy');
  assert.ok(embed!==-1 && policy!==-1);
- assert.ok(embed<policy, 'the booking calendar must come before the full policy');
+ assert.ok(embed<policy, 'the booking hand-off must come before the full policy');
+});
+test('the booking panel hands off to Square instead of embedding it', () => {
+ const {BookingEmbed}=load(path.join(root,'components/commerce/booking-embed.tsx'));
+ const code=fs.readFileSync(path.join(root,'components/commerce/booking-embed.tsx'),'utf8');
+ assert.ok(!/<iframe/.test(code), 'Square must not be embedded in an iframe');
+ assert.match(code,/NEXT_PUBLIC_SQUARE_BOOKING_URL/);
+ assert.match(code,/rel="noopener noreferrer"/);
+ const url='https://book.squareup.com/appointments/test/location/test/services';
+ process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL=url;
+ try {
+  for(const locale of ['en','es']) {
+   const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+   for(const key of ['bookOnSquare','bookOnSquareBody','continueToSquare','secureNote']) {
+    assert.ok(dict.booking[key], `missing booking.${key} in ${locale}`);
+   }
+   const html=renderToStaticMarkup(React.createElement(BookingEmbed,{dict}));
+   assert.ok(html.includes(url), `missing Square booking URL in ${locale}`);
+   assert.ok(html.includes('target="_blank"'), `Square must open in a new tab in ${locale}`);
+   assert.ok(html.includes('rel="noopener noreferrer"'), `missing rel guard in ${locale}`);
+   assert.ok(html.includes(dict.booking.continueToSquare), `missing button label in ${locale}`);
+  }
+ } finally {
+  delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+ }
 });
 test('the Maison route is a contact page with the client copy, not a story page', async () => {
  const Page=load(path.join(root,'app/[locale]/maison/page.tsx')).default;

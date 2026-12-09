@@ -6,7 +6,7 @@ A bespoke, light editorial e-commerce & salon-booking website for **The Arc Beau
 
 - **Cinematic hero slideshow**: vivid, full-colour beauty imagery, crossfade + Ken-Burns, autoplay, arrows & dots.
 - **E-commerce**: product grid with hover-to-zoom and glassmorphism "Key Ingredients" panels, cart drawer, checkout (Square-ready).
-- **Salon services & booking**: services showcase, treatment pages with an inline booking flow (Square Appointments-ready, graceful concierge fallback).
+- **Salon services & booking**: services showcase, treatment pages with a booking hand-off to Square's hosted flow (prepayment and calendar stay in Square), plus a phone fallback.
 - **Bespoke Google Reviews**: elegant 5★ social proof (no generic widget).
 - **Bilingual**: English / Spanish (`/en`, `/es`) with locale routing.
 - **Fully responsive**: phone, tablet & desktop; swipe carousels and adaptive layouts on mobile.

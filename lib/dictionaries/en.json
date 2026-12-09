@@ -169,7 +169,7 @@
     "benefits": "Benefits",
     "bookTitle": "Reserve your appointment",
     "package": "Package",
-    "bookSubtitle": "A valid card or deposit is required to secure your appointment."
+    "bookSubtitle": "Choose your service and time on Square. Payment is taken when you confirm."
   },
   "giftCards": {
     "eyebrow": "The gift of glow",
@@ -185,7 +185,10 @@
     "call": "Call to book",
     "beforeTitle": "Before you book",
     "fullPolicy": "Read the full booking policy",
-    "openInNewTab": "Calendar not loading? Open in a new tab"
+    "bookOnSquare": "Book on Square",
+    "bookOnSquareBody": "Pick your service, date and time in our secure Square calendar. You will finish your booking and payment on Square.",
+    "continueToSquare": "Continue to Square",
+    "secureNote": "Secure booking and payment handled by Square"
   },
   "checkout": {
     "title": "Checkout",

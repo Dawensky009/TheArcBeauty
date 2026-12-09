@@ -1,51 +1,53 @@
-import { Phone, CalendarClock, Mail, ArrowUpRight } from "lucide-react";
+import { Phone, CalendarClock, ArrowUpRight, ShieldCheck, Mail } from "lucide-react";
 import { getSettings } from "@/lib/data";
 import type { Dictionary } from "@/lib/i18n";
 
 /**
- * Booking: Square Appointments. When NEXT_PUBLIC_SQUARE_BOOKING_URL is set,
- * embeds the salon's published Square booking site. Until then, shows a
- * refined concierge fallback so the page is always functional.
+ * Booking: Square Appointments, hosted by Square.
  *
- * The URL comes from Square Dashboard → Appointments → online booking site
- * ("copy link"). If the client's Square plan blocks iframing (X-Frame-Options),
- * swap this iframe for Square's official embed snippet (script-based widget).
- * `treatmentSlug` is reserved for future per-service deep-linking.
+ * The Square flow cannot be embedded reliably: Safari blocks the third-party
+ * storage it needs, and our own iframe and official-widget tests both stayed
+ * on a loading spinner. Square's guidance is to open the flow in a new tab, so
+ * this panel explains the hand-off and opens the published booking site there.
+ * Service choice, payment and confirmation all stay inside Square.
+ *
+ * The URL comes from Square Dashboard, Appointments, Online Booking, Channels,
+ * "Get URL". Prepayment, deposits and the cancellation policy are configured in
+ * Square, not here.
  */
-export function BookingEmbed({
-  dict,
-  treatmentSlug,
-}: {
-  dict: Dictionary;
-  treatmentSlug?: string;
-}) {
+export function BookingEmbed({ dict }: { dict: Dictionary }) {
   const bookingUrl = process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
   const settings = getSettings();
 
   if (bookingUrl) {
     return (
-      <div>
-        <div className="overflow-hidden rounded-card border border-line bg-cream">
-          <iframe
-            src={bookingUrl}
-            title={
-              treatmentSlug
-                ? `${dict.treatment.bookTitle}: ${treatmentSlug}`
-                : dict.treatment.bookTitle
-            }
-            className="h-[38rem] w-full sm:h-[46rem] lg:h-[52rem]"
-            loading="lazy"
-          />
-        </div>
-        <div className="mt-3 flex flex-col gap-2 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-card border border-line bg-cream p-6 sm:p-9">
+        <div className="flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-md">
+            <p className="eyebrow">{dict.booking.bookOnSquare}</p>
+            <h3 className="font-display mt-3 text-2xl text-obsidian">
+              {dict.treatment.bookTitle}
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-stone">
+              {dict.booking.bookOnSquareBody}
+            </p>
+          </div>
           <a
             href={bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-gold-ink transition-opacity hover:opacity-80"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-pill bg-gold px-7 py-4 text-xs font-medium uppercase tracking-[0.14em] text-obsidian transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-gold-bright active:scale-[0.97]"
           >
-            {dict.booking.openInNewTab} <ArrowUpRight size={14} />
+            {dict.booking.continueToSquare}
+            <ArrowUpRight size={15} />
           </a>
+        </div>
+
+        <div className="mt-7 flex flex-col gap-3 border-t border-line pt-5 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck size={14} className="text-gold-ink" />
+            {dict.booking.secureNote}
+          </span>
           <a
             href={settings.phoneHref}
             className="inline-flex items-center gap-1.5 transition-colors hover:text-obsidian"

@@ -86,11 +86,15 @@ La narrative inventée (« founded on a simple belief », « Every ritual is per
 
 ## Réservation
 
-- Le calendrier Square est désormais placé avant la politique, directement sous le hero. Il est visible dès le premier écran : environ 390 px du haut en desktop et 418 px en mobile, contre 1 364 px et 1 565 px auparavant.
-- Hauteur du cadre : 38 rem mobile, 46 rem tablette, 52 rem desktop, au lieu d'une hauteur fixe de 44 rem qui créait un double défilement.
-- Un lien « Calendrier ne charge pas ? Ouvrir dans un nouvel onglet » et le téléphone du salon restent disponibles sous le calendrier.
-- Les trois règles essentielles (annulation 24 h, absence jusqu'à 100 %, tolérance 10 min) sont affichées sous le calendrier, avec le texte exact de Patricia.
-- La politique complète reste sur la page, dans un bloc repliable, et sur `/terms`.
+- La réservation se fait dans le **flow Square hébergé**. L'iframe et le widget officiel ne s'affichent pas de façon fiable : écran de chargement bloqué en test, stockage tiers bloqué sur Safari, et Square recommande lui-même d'ouvrir le flow dans un nouvel onglet. La page `/book` et les fiches de soin affichent donc un panneau avec un bouton « Continue to Square / Continuar en Square » qui ouvre le site de réservation publié dans un nouvel onglet.
+- Le prépaiement est configuré dans Square, pas dans le site : le compte de Patricia est en `all_clients_required` (100 % du soin à la réservation), avec Apple Pay et Google Pay. Square gère le paiement, la confirmation et le calendrier. Aucun montant n'est saisi ni recalculé côté site.
+- Les trois règles essentielles (annulation 24 h, absence, tolérance 10 min) restent affichées sous le panneau, avec le texte exact de Patricia. La politique complète reste sur la page, dans un bloc repliable, et sur `/terms`.
+- `NEXT_PUBLIC_SQUARE_BOOKING_URL` doit être défini dans l'environnement de production. Sans cette variable, le panneau de repli affiche le téléphone et l'email du salon.
+- La politique d'annulation configurée dans Square est vide à ce jour. Le texte exact de Patricia doit y être collé pour que le client le voie pendant la réservation.
+
+## Catalogue et Square
+
+Le catalogue du site (53 soins) et celui de Square (26 services réservables) ne coïncident pas : noms, prix et durées diffèrent, et plusieurs soins du site n'existent pas dans Square. Décision retenue avec le client : **Square fait foi**. Avant de retirer ou de requalifier des fiches, un rapport de correspondance doit être validé par Patricia, puis les prix et durées du site doivent être alignés sur les 26 services Square. Aucun prix ni aucune durée ne sera modifié sans cette validation.
 
 Les libellés courts de navigation et de carte sont « Contact / Contacto » ; la route `/maison` reste inchangée. La ligne de valeurs « PERSONALIZED CARE · PROFESSIONAL EXPERTISE · ELEVATED WELLNESS » est maintenant rendue sous les CTA du hero, en EN et ES. La composition de l'image reste une maquette ; le hero garde la vidéo du studio et les scrims chauds.
 
@@ -130,7 +134,7 @@ La section est devenue une galerie pleine largeur : une paire à la fois, deux c
 | --- | --- |
 | `npm test` avant corrections | 12/12 passent. |
 | Tests RED puis GREEN ciblés | Publics/bénéfices manquants ; mauvaise étiquette « Limited time » ; headline/CTA source absent ; titre Maison absent. Échecs d'assertion observés puis corrigés. |
-| `npm test` après corrections | **25/25 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, images de soins mappées et présentes, menu des soins groupé par catégorie, formats prix/durée, protection checkout simulée, accueil avec une seule photo par catégorie et lignes alternées, menu mobile sans aplat brun, paires avant/après réelles et présentes. |
+| `npm test` après corrections | **26/26 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre hand-off Square/politique, hand-off Square sans iframe et libellés EN/ES, page contact sans récit inventé, images de soins mappées et présentes, menu des soins groupé par catégorie, formats prix/durée, protection checkout simulée, accueil avec une seule photo par catégorie et lignes alternées, menu mobile sans aplat brun, paires avant/après réelles et présentes. |
 | `npm run build` avant et après corrections | **Succès**, Next.js 16.2.9 / Turbopack, TypeScript et génération **146/146** pages. |
 | Inspection des HTML de production `.next/server/app` | 51 liens de soins dans chaque catalogue EN/ES et 51 fiches HTML par langue ; headline source trouvé dans la page d'accueil produite. |
 | `npm run lint` avant et après corrections | Même état préexistant : **2 erreurs et 4 warnings**, aucun nouveau diagnostic. Erreurs `react-hooks/set-state-in-effect` dans `components/providers/cart.tsx:51` et `components/ui/count-up.tsx:30`. Warnings : import Link dans cart-drawer, paramètre locale dans gift-card-picker, directives eslint inutiles dans catalog-pages et policies. Pas de refactor de persistance panier/animation dans cette livraison de contenu. |

@@ -25,7 +25,7 @@ Clinical results, luxury delivery. Patricia's corrective protocols and personali
 ## Operating Context
 
 - Studio: 166 W Yamato Rd, Boca Raton, FL 33431. Phone +1 561 577 5953. Email hello@thearcbeautyservice.com.
-- Booking runs through Square Appointments, embedded on `/book` and reachable from every treatment page.
+- Booking runs through Square Appointments' hosted flow, opened in a new tab from `/book` and every treatment page. Square handles availability, prepayment and confirmation.
 - Services are organized into Signature, Advanced, HydraFacial, Waxing, Brightening, Foot Detox, Teeth Whitening, Body Sculpting, Body Wrapping, Packages and Consultation.
 - Revenue includes single treatments, multi-session programs (for example 4 and 8 session body sculpting, 10-session corrective programs), two monthly memberships, retail products and gift cards.
 - The studio is bilingual; every surface exists in English and Spanish.

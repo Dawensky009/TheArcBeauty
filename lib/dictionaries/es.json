@@ -169,7 +169,7 @@
     "benefits": "Beneficios",
     "bookTitle": "Reserva tu cita",
     "package": "Paquete",
-    "bookSubtitle": "Se requiere una tarjeta válida o un depósito para asegurar tu cita."
+    "bookSubtitle": "Elige tu servicio y tu hora en Square. El pago se realiza al confirmar."
   },
   "giftCards": {
     "eyebrow": "El regalo del glow",
@@ -185,7 +185,10 @@
     "call": "Llamar para reservar",
     "beforeTitle": "Antes de reservar",
     "fullPolicy": "Leer la política de reserva completa",
-    "openInNewTab": "¿El calendario no carga? Abre en una pestaña nueva"
+    "bookOnSquare": "Reserva en Square",
+    "bookOnSquareBody": "Elige tu servicio, fecha y hora en nuestro calendario seguro de Square. Terminarás tu reserva y tu pago en Square.",
+    "continueToSquare": "Continuar en Square",
+    "secureNote": "Reserva y pago seguros gestionados por Square"
   },
   "checkout": {
     "title": "Pago",
