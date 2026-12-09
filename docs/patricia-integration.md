@@ -94,6 +94,8 @@ La narrative inventée (« founded on a simple belief », « Every ritual is per
 
 Les libellés courts de navigation et de carte sont « Contact / Contacto » ; la route `/maison` reste inchangée. La ligne de valeurs « PERSONALIZED CARE · PROFESSIONAL EXPERTISE · ELEVATED WELLNESS » est maintenant rendue sous les CTA du hero, en EN et ES. La composition de l'image reste une maquette ; le hero garde la vidéo du studio et les scrims chauds.
 
+Le menu desktop « Treatments » ouvre au survol un panneau qui liste les 53 soins sous leurs 12 catégories, conformément à la demande de Patricia : « All services have to be under the right category » (`PATRICIA-2.docx`, section CORRECTION, lignes 393-394). Le panneau inclut un lien vers la page complète des soins, se ferme à la sortie du header ou avec Échap, et reste accessible au clavier. Sur mobile, le lien ouvre la page des soins, déjà groupée par catégorie.
+
 ## Images de soins
 
 Les 50 photos fournies dans `Treatment-Images/` et `body_images/` ont été vérifiées visuellement, copiées dans `public/media/treatments/` sous le slug du soin et branchées dans `lib/images.ts` (`TREATMENT_IMAGES`). Chaque soin disposant d'une photo affiche désormais sa propre image sur la fiche, la liste des soins et les cartes associées, y compris les sept soins de modelage corporel et le butt & hip lifting. Les HydraFacial Signature et Back gardent leurs photos studio existantes, et `custom-hydrafacial` garde son placeholder. Les trois cartes de services de l'accueil utilisent aussi ces photos réelles.
@@ -116,7 +118,7 @@ Les 50 photos fournies dans `Treatment-Images/` et `body_images/` ont été vér
 | --- | --- |
 | `npm test` avant corrections | 12/12 passent. |
 | Tests RED puis GREEN ciblés | Publics/bénéfices manquants ; mauvaise étiquette « Limited time » ; headline/CTA source absent ; titre Maison absent. Échecs d'assertion observés puis corrigés. |
-| `npm test` après corrections | **20/20 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, images de soins mappées et présentes, formats prix/durée, protection checkout simulée. |
+| `npm test` après corrections | **21/21 passent**, zéro échec. Tests catalogue exact, données historiques, traductions ajoutées, SSR des pages et memberships/politiques, page memberships dédiée, lien Google vérifié, ordre calendrier/politique, page contact sans récit inventé, images de soins mappées et présentes, menu des soins groupé par catégorie, formats prix/durée, protection checkout simulée. |
 | `npm run build` avant et après corrections | **Succès**, Next.js 16.2.9 / Turbopack, TypeScript et génération **146/146** pages. |
 | Inspection des HTML de production `.next/server/app` | 51 liens de soins dans chaque catalogue EN/ES et 51 fiches HTML par langue ; headline source trouvé dans la page d'accueil produite. |
 | `npm run lint` avant et après corrections | Même état préexistant : **2 erreurs et 4 warnings**, aucun nouveau diagnostic. Erreurs `react-hooks/set-state-in-effect` dans `components/providers/cart.tsx:51` et `components/ui/count-up.tsx:30`. Warnings : import Link dans cart-drawer, paramètre locale dans gift-card-picker, directives eslint inutiles dans catalog-pages et policies. Pas de refactor de persistance panier/animation dans cette livraison de contenu. |

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ShoppingBag, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { ShoppingBag, Phone, MapPin, ArrowUpRight, ChevronDown } from "lucide-react";
 import { useCart } from "@/components/providers/cart";
 import { Logo } from "@/components/ui/logo";
 import { LocaleSwitch } from "./locale-switch";
@@ -34,23 +34,42 @@ function MenuToggle({ open }: { open: boolean }) {
   );
 }
 
+export type NavTreatmentGroup = {
+  category: string;
+  label: string;
+  treatments: { slug: string; name: string }[];
+};
+
 export function Nav({
   locale,
   dict,
   phoneHref,
+  treatmentGroups,
 }: {
   locale: Locale;
   dict: Dictionary;
   phoneHref: string;
+  treatmentGroups: NavTreatmentGroup[];
 }) {
   const { count, setOpen: setCartOpen } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [treatmentsOpen, setTreatmentsOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const settings = getSettings();
   const pathname = usePathname();
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   // Light nav over the full-bleed home film, then the ink palette on scroll.
-  const onDark = isHome && !scrolled && !menuOpen;
+  const onDark = isHome && !scrolled && !menuOpen && !treatmentsOpen;
+
+  const openTreatments = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setTreatmentsOpen(true);
+  };
+  const scheduleTreatmentsClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setTreatmentsOpen(false), 180);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -58,6 +77,25 @@ export function Nav({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setTreatmentsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setTreatmentsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -76,9 +114,15 @@ export function Nav({
   return (
     <>
       <header
+        onMouseLeave={scheduleTreatmentsClose}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setTreatmentsOpen(false);
+          }
+        }}
         className={cn(
           "sticky top-0 z-[70] border-b transition-colors duration-300",
-          scrolled && !menuOpen
+          (scrolled || treatmentsOpen) && !menuOpen
             ? "border-line bg-cream/85 backdrop-blur-xl"
             : "border-transparent bg-transparent",
         )}
@@ -91,7 +135,10 @@ export function Nav({
                 "grid h-11 w-11 place-items-center transition-colors lg:hidden",
                 onDark ? "text-cream hover:text-cream/70" : "text-obsidian hover:text-gold-ink",
               )}
-              onClick={() => setMenuOpen((v) => !v)}
+              onClick={() => {
+                setMenuOpen((v) => !v);
+                setTreatmentsOpen(false);
+              }}
               aria-label={menuOpen ? dict.nav.close : dict.nav.menu}
               aria-expanded={menuOpen}
             >
@@ -103,19 +150,42 @@ export function Nav({
                 onDark ? "text-cream/85" : "text-stone",
               )}
             >
-              {links.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className={cn(
-                      "link-underline pb-0.5 transition-colors duration-200",
-                      onDark ? "hover:text-cream" : "hover:text-obsidian",
-                    )}
+              {links.map((l) => {
+                const isTreatments = l.href === `/${locale}/treatments`;
+                return (
+                  <li
+                    key={l.href}
+                    onMouseEnter={() => {
+                      if (isTreatments) openTreatments();
+                      else setTreatmentsOpen(false);
+                    }}
                   >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+                    <Link
+                      href={l.href}
+                      onFocus={isTreatments ? openTreatments : undefined}
+                      aria-haspopup={isTreatments ? "true" : undefined}
+                      aria-expanded={isTreatments ? treatmentsOpen : undefined}
+                      aria-controls={isTreatments ? "treatments-menu" : undefined}
+                      className={cn(
+                        "link-underline inline-flex items-center gap-1 pb-0.5 transition-colors duration-200",
+                        onDark ? "hover:text-cream" : "hover:text-obsidian",
+                      )}
+                    >
+                      {l.label}
+                      {isTreatments && (
+                        <ChevronDown
+                          size={12}
+                          aria-hidden="true"
+                          className={cn(
+                            "transition-transform duration-200",
+                            treatmentsOpen && "rotate-180",
+                          )}
+                        />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -168,6 +238,52 @@ export function Nav({
             </ButtonLink>
           </div>
         </nav>
+
+        {treatmentsOpen && (
+          <div
+            id="treatments-menu"
+            className="absolute inset-x-0 top-full hidden border-b border-line bg-cream shadow-[0_30px_60px_-40px_rgba(44,27,16,0.45)] lg:block"
+          >
+            <div className="mx-auto max-h-[calc(100vh-6rem)] max-w-[88rem] overflow-y-auto px-5 pb-7 pt-5 lg:px-8">
+              <div className="flex items-end justify-between gap-6 border-b border-line pb-4">
+                <p className="font-display text-2xl text-obsidian">{dict.nav.treatments}</p>
+                <Link
+                  href={`/${locale}/treatments`}
+                  onClick={() => setTreatmentsOpen(false)}
+                  className="inline-flex items-center gap-1.5 text-[0.7rem] uppercase tracking-[0.14em] text-gold-ink transition-opacity hover:opacity-80"
+                >
+                  {dict.treatment.viewAll} <ArrowUpRight size={14} />
+                </Link>
+              </div>
+              <div className="mt-5 columns-3 gap-8 xl:columns-4">
+                {treatmentGroups.map((group) => (
+                  <div key={group.category} className="mb-5 break-inside-avoid">
+                    <Link
+                      href={`/${locale}/treatments#${group.category}`}
+                      onClick={() => setTreatmentsOpen(false)}
+                      className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-obsidian transition-colors hover:text-gold-ink"
+                    >
+                      {group.label}
+                    </Link>
+                    <ul className="mt-2 space-y-1.5">
+                      {group.treatments.map((treatment) => (
+                        <li key={treatment.slug}>
+                          <Link
+                            href={`/${locale}/treatments/${treatment.slug}`}
+                            onClick={() => setTreatmentsOpen(false)}
+                            className="block text-[0.82rem] leading-snug text-stone transition-colors hover:text-gold-ink"
+                          >
+                            {treatment.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* mobile menu */}

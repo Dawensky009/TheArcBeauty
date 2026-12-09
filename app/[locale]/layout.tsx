@@ -5,7 +5,7 @@ import { Toaster } from "sonner";
 import "../globals.css";
 
 import { locales, isLocale, getDictionary, type Locale } from "@/lib/i18n";
-import { getSettings } from "@/lib/data";
+import { getSettings, getTreatmentGroups } from "@/lib/data";
 import { loc } from "@/lib/utils";
 import { CartProvider } from "@/components/providers/cart";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
@@ -73,6 +73,7 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
   const settings = getSettings();
   const typedLocale = locale as Locale;
+  const treatmentGroups = getTreatmentGroups(typedLocale);
 
   return (
     <html
@@ -85,7 +86,12 @@ export default async function LocaleLayout({
         <CartProvider>
           <CheckoutSuccess message={dict.checkout.success} />
           <AnnouncementBar text={dict.announce} />
-          <Nav locale={typedLocale} dict={dict} phoneHref={settings.phoneHref} />
+          <Nav
+            locale={typedLocale}
+            dict={dict}
+            phoneHref={settings.phoneHref}
+            treatmentGroups={treatmentGroups}
+          />
           <main className="flex-1">{children}</main>
           <Footer locale={typedLocale} dict={dict} />
           <CartDrawer locale={typedLocale} dict={dict} />

@@ -113,6 +113,19 @@ test('every supplied treatment photo is mapped and exists on disk', () => {
  const files=fs.readdirSync(path.join(root,'public/media/treatments')).filter((f)=>f.endsWith('.webp'));
  assert.equal(files.length,50,'expected all 50 supplied treatment photos');
 });
+test('the treatments menu groups every treatment under its category', () => {
+ const {getTreatmentGroups,getTreatments}=load(path.join(root,'lib/data.ts'));
+ const expected=getTreatments().map((t)=>t.slug).sort();
+ for(const locale of ['en','es']){
+  const groups=getTreatmentGroups(locale);
+  assert.equal(groups.length,12,`expected 12 categories in ${locale}`);
+  assert.deepEqual(groups.flatMap((g)=>g.treatments.map((t)=>t.slug)).sort(),expected,`menu must list every treatment in ${locale}`);
+  for(const group of groups){
+   assert.ok(group.label.length>0,`missing category label in ${locale}`);
+   assert.ok(group.treatments.every((t)=>t.name.length>0),`missing treatment name in ${locale}`);
+  }
+ }
+});
 test('the treatments listing exposes every catalog entry and category',async()=>{
  const {getTreatments,treatmentCategoryLabels}=load(path.join(root,'lib/data.ts'));
  const Page=load(path.join(root,'app/[locale]/treatments/page.tsx')).default;

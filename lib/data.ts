@@ -742,5 +742,21 @@ export const getTreatment = (slug: string) => treatments.find((t) => t.slug === 
 export const getPackages = () => treatments.filter((t) => t.isPackage);
 export const getPopularTreatments = () => treatments.filter((t) => t.popular);
 
+/** Lightweight treatment index for navigation: every category and its treatments. */
+export function getTreatmentGroups(locale: "en" | "es") {
+  return Object.entries(treatmentCategoryLabels)
+    .map(([category, label]) => ({
+      category,
+      label: label[locale],
+      treatments: treatments
+        .filter((treatment) => treatment.category === category)
+        .map((treatment) => ({
+          slug: treatment.slug,
+          name: treatment.name[locale],
+        })),
+    }))
+    .filter((group) => group.treatments.length > 0);
+}
+
 export const getRatingSummary = () => ratingSummary;
 export const getSettings = () => settings;
