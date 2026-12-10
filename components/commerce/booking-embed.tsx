@@ -1,6 +1,6 @@
 import { Phone, CalendarClock, ArrowUpRight, ShieldCheck, Mail } from "lucide-react";
 import { getSettings } from "@/lib/data";
-import { squareServiceFor } from "@/lib/square-catalog";
+import { squareBookingUrl, squareServiceFor } from "@/lib/square-catalog";
 import type { Dictionary } from "@/lib/i18n";
 
 /**
@@ -18,8 +18,9 @@ import type { Dictionary } from "@/lib/i18n";
  * shows the full Square catalog.
  *
  * The URL comes from Square Dashboard, Appointments, Online Booking, Channels,
- * "Get URL". Prepayment, deposits and the cancellation policy are configured in
- * Square, not here.
+ * "Get URL". It lives in lib/square-catalog.ts, with an environment override.
+ * Prepayment, deposits and the cancellation policy are configured in Square,
+ * not here.
  */
 export function BookingEmbed({
   dict,
@@ -28,7 +29,7 @@ export function BookingEmbed({
   dict: Dictionary;
   treatmentSlug?: string;
 }) {
-  const bookingUrl = process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+  const bookingUrl = squareBookingUrl();
   const settings = getSettings();
   const isInSquare = treatmentSlug ? Boolean(squareServiceFor(treatmentSlug)) : true;
 

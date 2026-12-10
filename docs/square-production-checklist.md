@@ -56,7 +56,7 @@ node scripts/square-import-services.mjs --apply    # écriture réelle
 
 ## 4. Test de bout en bout
 
-1. Le site de production doit avoir `NEXT_PUBLIC_SQUARE_BOOKING_URL`.
+1. Le site de production utilise par défaut le lien public codé dans `lib/square-catalog.ts`. `NEXT_PUBLIC_SQUARE_BOOKING_URL` peut le remplacer sans redéploiement de code si Patricia change son lien Square.
 2. Depuis le site, cliquer sur un soin, puis sur **Continue to Square**.
 3. Choisir un créneau, payer avec une carte réelle approuvée par Patricia.
 4. Vérifier dans Square :
@@ -79,4 +79,4 @@ Square ne fournit pas de carte de test en production. Le test réel doit donc ê
 
 ## Constat sur le site Vercel
 
-Le 2026-12-09, `https://the-arc-beauty.vercel.app/en` sert bien la dernière version du code : la fiche `platinum-facial` affiche le fallback téléphone. En revanche, `NEXT_PUBLIC_SQUARE_BOOKING_URL` n'est pas définie dans l'environnement de production. La page `/book` et les fiches mappées affichent donc encore « Online booking is being prepared » au lieu du bouton Square. C'est la seule variable à ajouter pour activer le flow hébergé sur cette URL.
+Le 2026-12-09, `https://the-arc-beauty.vercel.app/en` sert bien la dernière version du code : la fiche `platinum-facial` affiche le fallback téléphone. `NEXT_PUBLIC_SQUARE_BOOKING_URL` n'était pas définie dans l'environnement de production, donc `/book` et les fiches mappées affichaient « Online booking is being prepared ». Le lien public de réservation est maintenant codé par défaut dans `lib/square-catalog.ts`, avec la variable en override : le bouton Square doit apparaître dès le prochain déploiement, sans réglage Vercel.

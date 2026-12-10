@@ -6,6 +6,19 @@
  * changes a service in Square.
  */
 
+/**
+ * Public Square booking page. This URL is public, the same link Square shows
+ * to clients, so it is kept in code rather than treated as a secret. The
+ * environment variable stays first so Patricia can point the site at a new
+ * Square booking link without a code change.
+ */
+export const DEFAULT_SQUARE_BOOKING_URL =
+  "https://book.squareup.com/appointments/ezfrmsggmr9a1z/location/LDWWEDG3VRVH3/services";
+
+export function squareBookingUrl(): string {
+  return process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL || DEFAULT_SQUARE_BOOKING_URL;
+}
+
 export interface SquareService {
   id: string;
   variationId: string;

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { getPopularTreatments } from "@/lib/data";
+import { squareBookingUrl } from "@/lib/square-catalog";
 import { bookingPolicies } from "@/lib/client-policies";
 import { PageHero } from "@/components/ui/page-hero";
 import { BookingEmbed } from "@/components/commerce/booking-embed";
@@ -18,7 +19,7 @@ export default async function BookPage({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const l = locale as Locale;
-  const bookingUrl = process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+  const bookingUrl = squareBookingUrl();
   const popular = getPopularTreatments().slice(0, 4);
   const policy = bookingPolicies[locale];
   const keyRules = policy.rules.filter((rule) =>

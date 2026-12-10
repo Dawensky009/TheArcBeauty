@@ -7,7 +7,7 @@ import { loc } from "@/lib/utils";
 import { treatmentPrice, treatmentDuration } from "@/lib/treatment-display";
 import { Placeholder } from "@/components/visual/placeholder";
 import { treatmentImage } from "@/lib/images";
-import { squareServiceFor } from "@/lib/square-catalog";
+import { squareBookingUrl, squareServiceFor } from "@/lib/square-catalog";
 import { ButtonLink } from "@/components/ui/button";
 import { BookingEmbed } from "@/components/commerce/booking-embed";
 import { BookingPolicy } from "@/components/commerce/booking-policy";
@@ -47,7 +47,7 @@ export default async function TreatmentDetail({
   const dict = getDictionary(locale);
   const l = locale as Locale;
   const isInSquare = Boolean(squareServiceFor(t.slug));
-  const bookingUrl = process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+  const bookingUrl = squareBookingUrl();
   const canBookOnline = Boolean(bookingUrl) && isInSquare;
   const related = getTreatments()
     .filter((x) => x.category === t.category && x.slug !== t.slug)
