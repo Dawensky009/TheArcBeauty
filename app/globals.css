@@ -20,11 +20,11 @@
   --color-stone: #7c5b40;        /* warm taupe (muted) */
   --color-stone-light: #8a6647;  /* warm dim: darkened to pass AA (4.6:1 on cream) */
 
-  /* Mustard gold (client correction: gold / yellow mustard) */
-  --color-gold: #c3a033;         /* Yellow mustard: accent */
-  --color-gold-ink: #765b12;     /* Deep gold ink: legible accent text */
-  --color-gold-bright: #d8ba55;  /* Lighter mustard: hover / sheen */
-  --color-gold-soft: #f1e7c6;    /* Soft mustard tint: fills */
+  /* Amber gold (client correction: #DF8E07) */
+  --color-gold: #df8e07;         /* Amber gold: accent */
+  --color-gold-ink: #8a5a00;     /* Deep amber ink: legible accent text */
+  --color-gold-bright: #f2a32a;  /* Lighter amber: hover / sheen */
+  --color-gold-soft: #fbe9c9;    /* Soft amber tint: fills */
 
   /* Lines / surfaces */
   --color-line: rgba(44, 27, 16, 0.12);
@@ -132,8 +132,8 @@ body::before {
 .halo-gold {
   background: radial-gradient(
     60% 60% at 50% 40%,
-    rgba(195, 160, 51, 0.22) 0%,
-    rgba(195, 160, 51, 0.07) 40%,
+    rgba(223, 142, 7, 0.22) 0%,
+    rgba(223, 142, 7, 0.07) 40%,
     transparent 72%
   );
 }

@@ -11,7 +11,7 @@ import type { Tone } from "@/lib/data";
 const TONES: Record<Tone, { from: string; to: string; accent: string }> = {
   amber: { from: "#f8eedb", to: "#efdfbe", accent: "#b8945a" },
   sage: { from: "#edf1e9", to: "#dde7d8", accent: "#8aa088" },
-  rose: { from: "#f8f1da", to: "#efe3c2", accent: "#c3a033" },
+  rose: { from: "#f8f1da", to: "#efe3c2", accent: "#df8e07" },
   espresso: { from: "#f1e9dd", to: "#e6d6c2", accent: "#a8825c" },
   ocean: { from: "#eaf0f2", to: "#dae6ea", accent: "#7fa0ae" },
   plum: { from: "#f2eaf1", to: "#e7dae6", accent: "#a487ae" },

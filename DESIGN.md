@@ -11,10 +11,10 @@ colors:
   obsidian: "#2c1b10"
   stone: "#7c5b40"
   stone-light: "#8a6647"
-  gold: "#c3a033"
-  gold-bright: "#d8ba55"
-  gold-soft: "#f1e7c6"
-  gold-ink: "#765b12"
+  gold: "#df8e07"
+  gold-bright: "#f2a32a"
+  gold-soft: "#fbe9c9"
+  gold-ink: "#8a5a00"
   line: "rgba(44, 27, 16, 0.12)"
 typography:
   display:
@@ -133,14 +133,14 @@ This is the first hero, restored. It is a film credit rather than a brochure cov
 
 ## Colors
 
-A warm room filmed in low light, with one mustard signal and cream type.
+A warm room filmed in low light, with one amber signal and cream type.
 
 ### Primary
 
-- **Mustard Signal** (#c3a033): the single accent. The Book pill, the pause/play control and the focus ring. It may fill a control; it never becomes a page wash.
-- **Mustard Sheen** (#d8ba55): hover only, one step lighter.
-- **Deep Mustard Ink** (#765b12): small accent text on light surfaces, card arrows, focus outline.
-- **Soft Mustard** (#f1e7c6): selection and quiet tint fills only.
+- **Amber Signal** (#df8e07): the single accent. The Book pill, the pause/play control and the focus ring. It may fill a control; it never becomes a page wash.
+- **Amber Sheen** (#f2a32a): hover only, one step lighter.
+- **Deep Amber Ink** (#8a5a00): small accent text on light surfaces, card arrows, focus outline.
+- **Soft Amber** (#fbe9c9): selection and quiet tint fills only.
 
 ### Neutral
 
@@ -236,7 +236,7 @@ This soft vocabulary matches the sections below the hero. The earlier square pos
 
 ### Buttons
 
-- **Primary:** mustard pill, espresso 0.75rem tracked caps, 36px side padding, 16px vertical padding, arrow 10px from the label. Hover lifts 2px, lightens to #d8ba55 and deepens the cast shadow.
+- **Primary:** amber pill, espresso 0.75rem tracked caps, 36px side padding, 16px vertical padding, arrow 10px from the label. Hover lifts 2px, lightens to #f2a32a and deepens the cast shadow.
 - **Secondary:** transparent pill with a 1px cream ring at 40%, cream label, 32px side padding, backdrop blur. Hover fills cream at 10% and strengthens the ring.
 - **Focus:** 2px deep-mustard outline at 3px offset, never a glow.
 - **Order:** Book first, Explore second. On phones they stack full width; from 640px they sit side by side.

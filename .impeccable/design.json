@@ -61,26 +61,26 @@
       "gold": {
         "role": "primary",
         "displayName": "Mustard Signal",
-        "canonical": "#c3a033",
-        "tonalRamp": ["#2e2406", "#4c3a0b", "#6d5313", "#8f6e1e", "#b08c2c", "#c3a033", "#d8ba55", "#f1e7c6"]
+        "canonical": "#df8e07",
+        "tonalRamp": ["#2e2406", "#4c3a0b", "#6d5313", "#8f6e1e", "#b08c2c", "#df8e07", "#f2a32a", "#fbe9c9"]
       },
       "gold-bright": {
         "role": "primary",
         "displayName": "Mustard Sheen",
-        "canonical": "#d8ba55",
-        "tonalRamp": ["#2e2406", "#4c3a0b", "#6d5313", "#8f6e1e", "#b08c2c", "#c3a033", "#d8ba55", "#fdf6e0"]
+        "canonical": "#f2a32a",
+        "tonalRamp": ["#2e2406", "#4c3a0b", "#6d5313", "#8f6e1e", "#b08c2c", "#df8e07", "#f2a32a", "#fdf6e0"]
       },
       "gold-soft": {
         "role": "primary",
         "displayName": "Soft Mustard",
-        "canonical": "#f1e7c6",
-        "tonalRamp": ["#241c0a", "#3f3213", "#5e4c1d", "#7f682b", "#a3873c", "#c5aa63", "#e0d099", "#f1e7c6"]
+        "canonical": "#fbe9c9",
+        "tonalRamp": ["#241c0a", "#3f3213", "#5e4c1d", "#7f682b", "#a3873c", "#c5aa63", "#e0d099", "#fbe9c9"]
       },
       "gold-ink": {
         "role": "primary",
         "displayName": "Deep Mustard Ink",
-        "canonical": "#765b12",
-        "tonalRamp": ["#1f1805", "#332708", "#4a380c", "#5e4610", "#765b12", "#93731f", "#b59448", "#d9c58f"]
+        "canonical": "#8a5a00",
+        "tonalRamp": ["#1f1805", "#332708", "#4a380c", "#5e4610", "#8a5a00", "#93731f", "#b59448", "#d9c58f"]
       },
       "line": {
         "role": "neutral",
@@ -190,7 +190,7 @@
       "refersTo": "button-primary",
       "description": "The booking action. A mustard pill with the label at the left and the arrow 10px after it.",
       "html": "<a class=\"ds-book\" href=\"#\">BOOK YOUR EXPERIENCE<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
-      "css": ".ds-book{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 36px;border-radius:999px;background:var(--color-gold,#c3a033);color:var(--color-obsidian,#2c1b10);font:600 0.75rem/1 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 18px 46px -18px rgba(20,12,6,0.7);transition:transform 300ms cubic-bezier(0.23,1,0.32,1),background-color 300ms ease,box-shadow 300ms ease}.ds-book:hover{transform:translateY(-2px);background:var(--color-gold-bright,#d8ba55);box-shadow:0 28px 64px -22px rgba(20,12,6,0.85)}.ds-book:active{transform:translateY(0) scale(0.98)}.ds-book:focus-visible{outline:2px solid var(--color-gold-ink,#765b12);outline-offset:3px}.ds-book svg{flex:none;transition:transform 300ms cubic-bezier(0.23,1,0.32,1)}.ds-book:hover svg{transform:translateX(4px)}@media (max-width:639px){.ds-book{display:flex;width:100%}}"
+      "css": ".ds-book{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 36px;border-radius:999px;background:var(--color-gold,#df8e07);color:var(--color-obsidian,#2c1b10);font:600 0.75rem/1 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 18px 46px -18px rgba(20,12,6,0.7);transition:transform 300ms cubic-bezier(0.23,1,0.32,1),background-color 300ms ease,box-shadow 300ms ease}.ds-book:hover{transform:translateY(-2px);background:var(--color-gold-bright,#f2a32a);box-shadow:0 28px 64px -22px rgba(20,12,6,0.85)}.ds-book:active{transform:translateY(0) scale(0.98)}.ds-book:focus-visible{outline:2px solid var(--color-gold-ink,#8a5a00);outline-offset:3px}.ds-book svg{flex:none;transition:transform 300ms cubic-bezier(0.23,1,0.32,1)}.ds-book:hover svg{transform:translateX(4px)}@media (max-width:639px){.ds-book{display:flex;width:100%}}"
     },
     {
       "name": "Secondary Button",
@@ -205,7 +205,7 @@
       "kind": "custom",
       "description": "The client's footage full frame behind the hero, with warm scrims, a poster fallback and a 44px square pause control.",
       "html": "<div class=\"ds-film\"><video muted loop playsinline poster=\"/media/hero-poster.jpg\" aria-label=\"The studio\"></video><div class=\"ds-film__scrim\"></div><button class=\"ds-film__control\" type=\"button\" aria-label=\"Pause the studio video\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M9 5v14\"/><path d=\"M15 5v14\"/></svg></button></div>",
-      "css": ".ds-film{position:relative;min-height:100svh;overflow:hidden;background:var(--color-obsidian,#2c1b10)}.ds-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.ds-film__scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,25,13,0.88),rgba(40,25,13,0.45) 55%,rgba(40,25,13,0.1))}.ds-film__control{position:absolute;top:96px;right:20px;z-index:10;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:var(--color-gold,#c3a033);color:var(--color-obsidian,#2c1b10);cursor:pointer;transition:background-color 200ms ease}.ds-film__control:hover{background:var(--color-gold-bright,#d8ba55)}.ds-film__control:focus-visible{outline:2px solid var(--color-cream,#fffaf2);outline-offset:3px}"
+      "css": ".ds-film{position:relative;min-height:100svh;overflow:hidden;background:var(--color-obsidian,#2c1b10)}.ds-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.ds-film__scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,25,13,0.88),rgba(40,25,13,0.45) 55%,rgba(40,25,13,0.1))}.ds-film__control{position:absolute;top:96px;right:20px;z-index:10;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:var(--color-gold,#df8e07);color:var(--color-obsidian,#2c1b10);cursor:pointer;transition:background-color 200ms ease}.ds-film__control:hover{background:var(--color-gold-bright,#f2a32a)}.ds-film__control:focus-visible{outline:2px solid var(--color-cream,#fffaf2);outline-offset:3px}"
     },
     {
       "name": "Index Cards",
