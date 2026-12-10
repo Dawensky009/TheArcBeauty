@@ -33,7 +33,7 @@ Clinical results, luxury delivery. Patricia's corrective protocols and personali
 
 ## Capabilities and Constraints
 
-- 39 treatments live with prices and durations, plus memberships, policies, shop, gift cards and booking.
+- 53 treatments live with prices and durations, plus memberships, policies, shop, gift cards and booking. Ten already mirror Square exactly; 28 more are ready to create in Square, and 15 need client-supplied values before they can be created.
 - Prices and durations must match the live Square menu. Where they disagree, Square is the booking source of truth and the site must be reconciled to it.
 - Undecided, do not invent: vaginal waxing ($150 / 45 min in the client file), ear candling (named only), and a scalp treatment (description fragment only). They stay omitted until the client supplies full data.
 - The booking embed receives no treatment slug today; per-service deep linking is reserved but not implemented.

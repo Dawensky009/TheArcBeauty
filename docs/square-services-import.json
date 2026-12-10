@@ -1,0 +1,1132 @@
+{
+  "generatedAt": "2026-12-09",
+  "siteCatalogSource": "lib/data.ts",
+  "squareCatalogSource": "lib/square-catalog.ts (public Square booking site snapshot)",
+  "squareBusiness": "The Arc Beauty Services, LLC",
+  "bookingUnitToken": "LDWWEDG3VRVH3",
+  "teamMemberId": "xvh38hvfj3bv31",
+  "counts": {
+    "total": 53,
+    "mapped": 10,
+    "create": 28,
+    "needsInfo": 15,
+    "squareOnly": 16
+  },
+  "services": [
+    {
+      "siteSlug": "waxing-vaginal",
+      "siteName": "Waxing · Vaginal",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 150,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Vaginal",
+        "description": "Professional hair removal for the vaginal area, with attention to skin comfort. Brazilian and Bikini are listed separately.",
+        "price": 150,
+        "durationMin": 45,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "ear-candling",
+      "siteName": "Ear Candling",
+      "siteCategory": "ear-candling",
+      "siteCategoryLabel": "Ear Candling",
+      "price": 50,
+      "durationMin": 30,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "EAR WAX REMOVAL/EAR CANDLING",
+        "itemId": "BRBP4EBALNVQSJM4MS4OSBTV",
+        "variationId": "ARTF73OVEL5INZHKE6FN2SND",
+        "price": 50,
+        "durationMin": 30,
+        "categoryId": "CNQFCKSQEEJCJWVOYEKMHVSO"
+      }
+    },
+    {
+      "siteSlug": "body-sculpting-one-area",
+      "siteName": "Body Sculpting · One Area",
+      "siteCategory": "body-sculpting",
+      "siteCategoryLabel": "Body Sculpting",
+      "price": 180,
+      "durationMin": 60,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "BODY SCULPTING (Cavitation therapy)",
+        "itemId": "NJNP6YPQHTO3DSVNBHWJGYLT",
+        "variationId": "RTO43DEY3JAUE5SEAO5OBSSO",
+        "price": 180,
+        "durationMin": 60,
+        "categoryId": "2DQQDNORA74DL6HTFPPEX5PP"
+      }
+    },
+    {
+      "siteSlug": "body-sculpting-one-area-4",
+      "siteName": "Body Sculpting · One Area · 4 Sessions",
+      "siteCategory": "body-sculpting",
+      "siteCategoryLabel": "Body Sculpting",
+      "price": 620,
+      "durationMin": null,
+      "sessions": 4,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration",
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "Body Sculpting · One Area · 4 Sessions",
+        "categoryName": "Body Sculpting"
+      }
+    },
+    {
+      "siteSlug": "body-sculpting-one-area-8",
+      "siteName": "Body Sculpting · One Area · 8 Sessions",
+      "siteCategory": "body-sculpting",
+      "siteCategoryLabel": "Body Sculpting",
+      "price": 1200,
+      "durationMin": null,
+      "sessions": 8,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration",
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "Body Sculpting · One Area · 8 Sessions",
+        "categoryName": "Body Sculpting"
+      }
+    },
+    {
+      "siteSlug": "body-sculpting-multiple-areas",
+      "siteName": "Body Sculpting · Multiple Areas",
+      "siteCategory": "body-sculpting",
+      "siteCategoryLabel": "Body Sculpting",
+      "price": 250,
+      "durationMin": 90,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Body Sculpting · Multiple Areas",
+        "description": "Body contouring with radio frequency, ultrasonic cavitation and wood therapy. A consultation is recommended to assess suitability; results vary.",
+        "price": 250,
+        "durationMin": 90,
+        "categoryName": "Body Sculpting"
+      }
+    },
+    {
+      "siteSlug": "body-sculpting-multiple-areas-4",
+      "siteName": "Body Sculpting · Multiple Areas · 4 Sessions",
+      "siteCategory": "body-sculpting",
+      "siteCategoryLabel": "Body Sculpting",
+      "price": 850,
+      "durationMin": 90,
+      "sessions": 4,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "Body Sculpting · Multiple Areas · 4 Sessions",
+        "categoryName": "Body Sculpting"
+      }
+    },
+    {
+      "siteSlug": "body-sculpting-multiple-areas-8",
+      "siteName": "Body Sculpting · Multiple Areas · 8 Sessions",
+      "siteCategory": "body-sculpting",
+      "siteCategoryLabel": "Body Sculpting",
+      "price": 1500,
+      "durationMin": 90,
+      "sessions": 8,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "Body Sculpting · Multiple Areas · 8 Sessions",
+        "categoryName": "Body Sculpting"
+      }
+    },
+    {
+      "siteSlug": "butt-hip-lifting-cupping",
+      "siteName": "Butt & Hip Lifting or Cupping",
+      "siteCategory": "body-sculpting",
+      "siteCategoryLabel": "Body Sculpting",
+      "price": 150,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "BUTT LIFTING",
+        "itemId": "EOUNKVSERMQWGTSRR4SOTIC5",
+        "variationId": "3DXUA47TTBOEYMBYCSDB4HAB",
+        "price": 150,
+        "durationMin": 45,
+        "categoryId": "2DQQDNORA74DL6HTFPPEX5PP"
+      }
+    },
+    {
+      "siteSlug": "waxing-arms",
+      "siteName": "Waxing · Arms",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 40,
+      "durationMin": 30,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Arms",
+        "description": "Professional hair removal for arms, with attention to skin comfort.",
+        "price": 40,
+        "durationMin": 30,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-full-back",
+      "siteName": "Waxing · Full Back",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 65,
+      "durationMin": 30,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Full Back",
+        "description": "Professional hair removal for full back, with attention to skin comfort.",
+        "price": 65,
+        "durationMin": 30,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-chest",
+      "siteName": "Waxing · Chest",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 35,
+      "durationMin": 20,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Chest",
+        "description": "Professional hair removal for chest, with attention to skin comfort.",
+        "price": 35,
+        "durationMin": 20,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-underarms",
+      "siteName": "Waxing · Underarms",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 30,
+      "durationMin": 20,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Underarms",
+        "description": "Professional hair removal for underarms, with attention to skin comfort.",
+        "price": 30,
+        "durationMin": 20,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-chin",
+      "siteName": "Waxing · Chin",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 15,
+      "durationMin": 15,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Chin",
+        "description": "Professional hair removal for chin, with attention to skin comfort.",
+        "price": 15,
+        "durationMin": 15,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-full-face",
+      "siteName": "Waxing · Full Face",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 60,
+      "durationMin": 30,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Full Face",
+        "description": "Professional hair removal for full face, with attention to skin comfort.",
+        "price": 60,
+        "durationMin": 30,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-eyebrows",
+      "siteName": "Waxing · Eyebrows",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 20,
+      "durationMin": 30,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Eyebrows",
+        "description": "Professional hair removal for eyebrows, with attention to skin comfort.",
+        "price": 20,
+        "durationMin": 30,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-full-legs",
+      "siteName": "Waxing · Full Legs",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 75,
+      "durationMin": 30,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Full Legs",
+        "description": "Professional hair removal for full legs, with attention to skin comfort.",
+        "price": 75,
+        "durationMin": 30,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-upper-lip",
+      "siteName": "Waxing · Upper Lip",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 15,
+      "durationMin": 15,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Waxing · Upper Lip",
+        "description": "Professional hair removal for upper lip, with attention to skin comfort.",
+        "price": 15,
+        "durationMin": 15,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-brazilian",
+      "siteName": "Waxing · Brazilian",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 65,
+      "durationMin": null,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration"
+      ],
+      "square": {
+        "name": "Waxing · Brazilian",
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "waxing-bikini",
+      "siteName": "Waxing · Bikini",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 60,
+      "durationMin": null,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration"
+      ],
+      "square": {
+        "name": "Waxing · Bikini",
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "brow-lamination-shape-tint",
+      "siteName": "Brow Lamination, Shape & Tint",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 140,
+      "durationMin": 60,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Brow Lamination, Shape & Tint",
+        "description": "Smooth and shape brow hairs with lamination and customized tint for a groomed appearance.",
+        "price": 140,
+        "durationMin": 60,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "brow-lamination-shape",
+      "siteName": "Brow Lamination & Shape",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 100,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Brow Lamination & Shape",
+        "description": "Lamination and shaping to groom and define your natural brows.",
+        "price": 100,
+        "durationMin": 45,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "brow-tint",
+      "siteName": "Brow Tint",
+      "siteCategory": "waxing",
+      "siteCategoryLabel": "Professional Waxing Services",
+      "price": 35,
+      "durationMin": 30,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Brow Tint",
+        "description": "Customized brow color for a more defined appearance.",
+        "price": 35,
+        "durationMin": 30,
+        "categoryName": "Waxing"
+      }
+    },
+    {
+      "siteSlug": "brightening-underarms",
+      "siteName": "Brightening · Underarms",
+      "siteCategory": "brightening",
+      "siteCategoryLabel": "Intimate Brightening Treatment",
+      "price": 150,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Brightening · Underarms",
+        "description": "Customized external skin care for underarms, focused on the appearance of uneven tone. Multiple sessions may be recommended. Results vary.",
+        "price": 150,
+        "durationMin": 45,
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "brightening-knees",
+      "siteName": "Brightening · Knees",
+      "siteCategory": "brightening",
+      "siteCategoryLabel": "Intimate Brightening Treatment",
+      "price": 160,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Brightening · Knees",
+        "description": "Customized external skin care for knees, focused on the appearance of uneven tone. Multiple sessions may be recommended. Results vary.",
+        "price": 160,
+        "durationMin": 45,
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "brightening-neck",
+      "siteName": "Brightening · Neck",
+      "siteCategory": "brightening",
+      "siteCategoryLabel": "Intimate Brightening Treatment",
+      "price": 150,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Brightening · Neck",
+        "description": "Customized external skin care for neck, focused on the appearance of uneven tone. Multiple sessions may be recommended. Results vary.",
+        "price": 150,
+        "durationMin": 45,
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "brightening-inner-thighs",
+      "siteName": "Brightening · Inner Thighs",
+      "siteCategory": "brightening",
+      "siteCategoryLabel": "Intimate Brightening Treatment",
+      "price": 200,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Brightening · Inner Thighs",
+        "description": "Customized external skin care for inner thighs, focused on the appearance of uneven tone. Multiple sessions may be recommended. Results vary.",
+        "price": 200,
+        "durationMin": 45,
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "brightening-bikini",
+      "siteName": "Brightening · Bikini",
+      "siteCategory": "brightening",
+      "siteCategoryLabel": "Intimate Brightening Treatment",
+      "price": 185,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Brightening · Bikini",
+        "description": "Customized external skin care for bikini, focused on the appearance of uneven tone. Multiple sessions may be recommended. Results vary.",
+        "price": 185,
+        "durationMin": 45,
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "brightening-back",
+      "siteName": "Brightening · Back",
+      "siteCategory": "brightening",
+      "siteCategoryLabel": "Intimate Brightening Treatment",
+      "price": 350,
+      "durationMin": 60,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": true,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "starting price only"
+      ],
+      "square": {
+        "name": "Brightening · Back",
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "brightening-buttocks",
+      "siteName": "Brightening · Buttocks",
+      "siteCategory": "brightening",
+      "siteCategoryLabel": "Intimate Brightening Treatment",
+      "price": 320,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Brightening · Buttocks",
+        "description": "Customized external skin care for buttocks, focused on the appearance of uneven tone. Multiple sessions may be recommended. Results vary.",
+        "price": 320,
+        "durationMin": 45,
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "ionic-foot-detox",
+      "siteName": "Ionic Foot Detox · 1 Session",
+      "siteCategory": "foot-detox",
+      "siteCategoryLabel": "Foot Detox",
+      "price": 60,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Ionic Foot Detox · 1 Session",
+        "description": "An ionic foot-bath session for relaxation. This service is not a medical detoxification treatment.",
+        "price": 60,
+        "durationMin": 45,
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "ionic-foot-detox-2",
+      "siteName": "Ionic Foot Detox · 2 Sessions",
+      "siteCategory": "foot-detox",
+      "siteCategoryLabel": "Foot Detox",
+      "price": 110,
+      "durationMin": 45,
+      "sessions": 2,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "Ionic Foot Detox · 2 Sessions",
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "teeth-whitening",
+      "siteName": "Teeth Whitening",
+      "siteCategory": "teeth-whitening",
+      "siteCategoryLabel": "Teeth Whitening",
+      "price": 150,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Teeth Whitening",
+        "description": "A cosmetic whitening session. Confirm suitability and treatment details when booking; results vary.",
+        "price": 150,
+        "durationMin": 45,
+        "categoryName": "Teeth Whitening"
+      }
+    },
+    {
+      "siteSlug": "body-wrapping",
+      "siteName": "Body Wrapping",
+      "siteCategory": "body-wrapping",
+      "siteCategoryLabel": "Body Wrapping",
+      "price": 250,
+      "durationMin": null,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration"
+      ],
+      "square": {
+        "name": "Body Wrapping",
+        "categoryName": "Body Wrapping"
+      }
+    },
+    {
+      "siteSlug": "celebration-glow-experience",
+      "siteName": "The Celebration Glow Experience",
+      "siteCategory": "packages",
+      "siteCategoryLabel": "Packages & Programs",
+      "price": 300,
+      "durationMin": null,
+      "sessions": 1,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration",
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "The Celebration Glow Experience",
+        "categoryName": "Package"
+      }
+    },
+    {
+      "siteSlug": "clear-confidence-acne-bootcamp",
+      "siteName": "Clear Confidence Acne Bootcamp™",
+      "siteCategory": "packages",
+      "siteCategoryLabel": "Packages & Programs",
+      "price": 2500,
+      "durationMin": null,
+      "sessions": 10,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration",
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "Clear Confidence Acne Bootcamp™",
+        "categoryName": "Package"
+      }
+    },
+    {
+      "siteSlug": "radiance-renewal-pigment-program",
+      "siteName": "Radiance Renewal Pigment Correction Program™",
+      "siteCategory": "packages",
+      "siteCategoryLabel": "Packages & Programs",
+      "price": 2500,
+      "durationMin": null,
+      "sessions": 10,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration",
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "Radiance Renewal Pigment Correction Program™",
+        "categoryName": "Package"
+      }
+    },
+    {
+      "siteSlug": "collagen-renewal-elite-4",
+      "siteName": "Collagen Renewal Elite™ · 4 Sessions",
+      "siteCategory": "packages",
+      "siteCategoryLabel": "Packages & Programs",
+      "price": 1200,
+      "durationMin": null,
+      "sessions": 4,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration",
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "Collagen Renewal Elite™ · 4 Sessions",
+        "categoryName": "Package"
+      }
+    },
+    {
+      "siteSlug": "collagen-renewal-elite-6",
+      "siteName": "Collagen Renewal Elite™ · 6 Sessions",
+      "siteCategory": "packages",
+      "siteCategoryLabel": "Packages & Programs",
+      "price": 1700,
+      "durationMin": null,
+      "sessions": 6,
+      "isPackage": true,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing duration",
+        "package or multi-session needs a Square selling decision"
+      ],
+      "square": {
+        "name": "Collagen Renewal Elite™ · 6 Sessions",
+        "categoryName": "Package"
+      }
+    },
+    {
+      "siteSlug": "luxury-back-facial",
+      "siteName": "The ARC Luxury Back Facial",
+      "siteCategory": "signature",
+      "siteCategoryLabel": "Signature Facials",
+      "price": 185,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "The ARC Luxury Back Facial",
+        "description": "A back treatment combining deep cleansing, exfoliation, extractions as needed, organic clay masks and hydration for smoother-looking skin. Distinct from the Back HydraFacial. Reveal smoother, clearer-looking skin with The ARC luxury touch.",
+        "price": 185,
+        "durationMin": 45,
+        "categoryName": "Facial"
+      }
+    },
+    {
+      "siteSlug": "virtual-consultation",
+      "siteName": "Virtual Consultation",
+      "siteCategory": "consultation",
+      "siteCategoryLabel": "Consultation",
+      "price": null,
+      "durationMin": 30,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": true,
+      "action": "needs-info",
+      "reasons": [
+        "missing fixed price"
+      ],
+      "square": {
+        "name": "Virtual Consultation",
+        "categoryName": "Skin Care"
+      }
+    },
+    {
+      "siteSlug": "silver-facial",
+      "siteName": "Silver Facial",
+      "siteCategory": "signature",
+      "siteCategoryLabel": "Signature Facials",
+      "price": 125,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "SILVER FACIAL",
+        "itemId": "2GEUJFMRCFXJPKEXXACJWDN5",
+        "variationId": "H3THQ2LRN7KEJHYMYLRDPEB5",
+        "price": 125,
+        "durationMin": 45,
+        "categoryId": "XH7SEBRNXMOHC7LNYOAB6S3D"
+      }
+    },
+    {
+      "siteSlug": "gold-facial",
+      "siteName": "Gold Facial",
+      "siteCategory": "signature",
+      "siteCategoryLabel": "Signature Facials",
+      "price": 170,
+      "durationMin": 45,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "GOLD FACIAL",
+        "itemId": "YAXWEIDKYB54S5FWJWS4XXID",
+        "variationId": "2VH7QNL4ZJTLRHFPEZTOAVHA",
+        "price": 170,
+        "durationMin": 45,
+        "categoryId": "XH7SEBRNXMOHC7LNYOAB6S3D"
+      }
+    },
+    {
+      "siteSlug": "diamond-facial",
+      "siteName": "Diamond Facial",
+      "siteCategory": "signature",
+      "siteCategoryLabel": "Signature Facials",
+      "price": 240,
+      "durationMin": 75,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "DIAMOND FACIAL",
+        "itemId": "JD5U45EUXJ24IAWR2Q574UN4",
+        "variationId": "OJUEXMWNVUUZQ37DYGTKM4RI",
+        "price": 240,
+        "durationMin": 75,
+        "categoryId": "XH7SEBRNXMOHC7LNYOAB6S3D"
+      }
+    },
+    {
+      "siteSlug": "platinum-facial",
+      "siteName": "Platinum Facial",
+      "siteCategory": "signature",
+      "siteCategoryLabel": "Signature Facials",
+      "price": 350,
+      "durationMin": 90,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Platinum Facial",
+        "description": "Our Platinum Facial is the ultimate luxury corrective skincare experience. Designed for clients who want maximum results with complete relaxation, this premium treatment combines multiple advanced corrective techniques with intensive hydration and rejuvenation to restore healthier, firmer, and more radiant skin. Each Platinum Facial is fully customized using professional-grade products and advanced technologies based on your skin analysis.",
+        "price": 350,
+        "durationMin": 90,
+        "categoryName": "Facial"
+      }
+    },
+    {
+      "siteSlug": "luxury-microdermabrasion-facial",
+      "siteName": "Luxury Microdermabrasion Facial",
+      "siteCategory": "advanced",
+      "siteCategoryLabel": "Advanced Facials",
+      "price": 185,
+      "durationMin": 60,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Luxury Microdermabrasion Facial",
+        "description": "Reveal smoother, brighter, and healthier-looking skin with our Luxury Microdermabrasion Facial. This advanced resurfacing treatment uses diamond-tip microdermabrasion technology to gently remove dead skin cells, stimulate cellular renewal, and improve overall texture without downtime. Combined with professional corrective skincare, customized serums, and intensive hydration, it helps diminish the appearance of fine lines, acne scars, enlarged pores, and uneven pigmentation.",
+        "price": 185,
+        "durationMin": 60,
+        "categoryName": "Facial"
+      }
+    },
+    {
+      "siteSlug": "luxury-dermaplaning-treatment",
+      "siteName": "Luxury Dermaplaning Treatment",
+      "siteCategory": "advanced",
+      "siteCategoryLabel": "Advanced Facials",
+      "price": 185,
+      "durationMin": 60,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "DERMAPLANNING",
+        "itemId": "X46A7TEYNLL5FOTJKGWQEOW4",
+        "variationId": "XQGDF2UB22SRBL2D7FI4SNXJ",
+        "price": 185,
+        "durationMin": 60,
+        "categoryId": "XH7SEBRNXMOHC7LNYOAB6S3D"
+      }
+    },
+    {
+      "siteSlug": "nanoneedling-skin-infusion",
+      "siteName": "NanoNeedling Skin Infusion Therapy",
+      "siteCategory": "advanced",
+      "siteCategoryLabel": "Advanced Facials",
+      "price": 295,
+      "durationMin": 75,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "NanoNeedling Skin Infusion Therapy",
+        "description": "Our NanoNeedling Skin Infusion Therapy is an advanced, non-invasive treatment designed to deeply infuse professional corrective serums into the epidermis without needles penetrating the skin. This innovative technology enhances product absorption while improving hydration, elasticity, and overall radiance with no downtime. Each treatment is customized to address your unique skin concerns.",
+        "price": 295,
+        "durationMin": 75,
+        "categoryName": "Facial"
+      }
+    },
+    {
+      "siteSlug": "pdrn-skin-regeneration",
+      "siteName": "PDRN Skin Regeneration Therapy",
+      "siteCategory": "advanced",
+      "siteCategoryLabel": "Advanced Facials",
+      "price": 325,
+      "durationMin": 75,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "PDRN/SALMON DNA FACIAL",
+        "itemId": "TZZLLQKHXPKY35RJBYVIK35H",
+        "variationId": "7RGZNHR3Q3VRNXWQFXEA5NZJ",
+        "price": 325,
+        "durationMin": 75,
+        "categoryId": "XH7SEBRNXMOHC7LNYOAB6S3D"
+      }
+    },
+    {
+      "siteSlug": "collagen-booster-treatment",
+      "siteName": "Collagen Booster Treatment",
+      "siteCategory": "advanced",
+      "siteCategoryLabel": "Advanced Facials",
+      "price": 250,
+      "durationMin": 75,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "COLLAGEN BOOSTER",
+        "itemId": "N6GUQKFADGGAHEVBENYS7GRI",
+        "variationId": "2HRZGLVL2CFQ3NKJ5TPOILQ3",
+        "price": 250,
+        "durationMin": 75,
+        "categoryId": null
+      }
+    },
+    {
+      "siteSlug": "signature-hydrafacial",
+      "siteName": "Signature HydraFacial",
+      "siteCategory": "hydrafacial",
+      "siteCategoryLabel": "HydraFacial",
+      "price": 180,
+      "durationMin": 30,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "mapped",
+      "reasons": [],
+      "square": {
+        "name": "HYDROFACIAL",
+        "itemId": "NQTUUTBSKDKAGKKUKUQWHWT4",
+        "variationId": "QWYJCI2PXBNTPPWRNCDCYR73",
+        "price": 180,
+        "durationMin": 30,
+        "categoryId": "XH7SEBRNXMOHC7LNYOAB6S3D"
+      }
+    },
+    {
+      "siteSlug": "custom-hydrafacial",
+      "siteName": "Custom HydraFacial",
+      "siteCategory": "hydrafacial",
+      "siteCategoryLabel": "HydraFacial",
+      "price": 275,
+      "durationMin": 75,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Custom HydraFacial",
+        "description": "Our Custom HydraFacial is an elevated corrective treatment designed specifically for your skin's unique concerns. Following an in-depth analysis, your esthetician personalizes every step using targeted boosters and advanced technologies to address acne, hyperpigmentation, dehydration, sensitivity, fine lines, or loss of firmness, combining HydraFacial technology with professional corrective skincare for visible, long-lasting results.",
+        "price": 275,
+        "durationMin": 75,
+        "categoryName": "Facial"
+      }
+    },
+    {
+      "siteSlug": "back-hydrafacial",
+      "siteName": "Back HydraFacial",
+      "siteCategory": "hydrafacial",
+      "siteCategoryLabel": "HydraFacial",
+      "price": 250,
+      "durationMin": 60,
+      "sessions": 1,
+      "isPackage": false,
+      "priceFrom": false,
+      "bookingOnly": false,
+      "action": "create",
+      "reasons": [],
+      "square": {
+        "name": "Back HydraFacial",
+        "description": "Give your back the same level of professional care as your face with our Back HydraFacial. This advanced treatment deeply cleanses, exfoliates, extracts congested pores, and infuses the skin with hydrating and corrective serums to improve the appearance of acne, rough texture, dryness, and uneven tone. Ideal for back breakouts or preparing for vacations, weddings, and special occasions.",
+        "price": 250,
+        "durationMin": 60,
+        "categoryName": "Facial"
+      }
+    }
+  ]
+}

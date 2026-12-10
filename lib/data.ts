@@ -317,7 +317,7 @@ export const treatments: Treatment[] = [
       "Perfect for maintaining healthy skin, our Silver Facial is a refreshing treatment that deeply cleanses, gently exfoliates, and replenishes hydration while improving your skin's natural glow. Customized for your skin type, it helps remove impurities, restore balance, and leave your complexion feeling soft, smooth, and refreshed.",
     ),
     price: 125,
-    durationMin: 30,
+    durationMin: 45,
     category: "signature",
     includes: [
       bi("Skin Analysis"),
@@ -360,8 +360,8 @@ export const treatments: Treatment[] = [
     description: bi(
       "Experience advanced corrective skincare with our Diamond Facial. This results-driven treatment combines deep cleansing, dermaplaning, enzyme or chemical exfoliation (when appropriate), extractions, LED light therapy, customized corrective serums, and a luxury hydration mask to improve texture, brighten the complexion, and reduce the appearance of fine lines, acne, and hyperpigmentation.",
     ),
-    price: 250,
-    durationMin: 60,
+    price: 240,
+    durationMin: 75,
     category: "signature",
     includes: [
       bi("Comprehensive Skin Analysis"),
@@ -452,7 +452,7 @@ export const treatments: Treatment[] = [
     description: bi(
       "Experience instantly smoother, softer, and more radiant skin with our Luxury Dermaplaning Treatment. Using a sterile surgical blade, this advanced exfoliation procedure safely removes dead skin cells and fine vellus hair (peach fuzz), revealing a fresh, luminous complexion. It enhances the penetration of professional skincare products and creates the perfect canvas for flawless makeup application.",
     ),
-    price: 195,
+    price: 185,
     durationMin: 60,
     category: "advanced",
     includes: [
@@ -525,8 +525,8 @@ export const treatments: Treatment[] = [
     description: bi(
       "Experience the next generation of skin rejuvenation with our PDRN Skin Regeneration Therapy. This advanced regenerative treatment utilizes Polydeoxyribonucleotide (PDRN), a powerful skin-repairing ingredient known for supporting tissue regeneration, collagen production, and skin recovery. Combined with advanced delivery techniques and professional corrective skincare, it helps restore healthier, firmer, and more radiant skin while improving the appearance of fine lines, acne scars, redness, and uneven tone.",
     ),
-    price: 395,
-    durationMin: 90,
+    price: 325,
+    durationMin: 75,
     category: "advanced",
     includes: [
       bi("Comprehensive Skin Analysis"),
@@ -568,7 +568,7 @@ export const treatments: Treatment[] = [
     description: bi(
       "Restore your skin's youthful strength and radiance with our Collagen Booster Treatment, an advanced corrective facial designed to stimulate collagen production, improve elasticity, and visibly rejuvenate the complexion. It combines professional exfoliation, targeted collagen-boosting technology, and concentrated regenerative serums for firmer, smoother skin. For optimal results we recommend a series of 4–6 treatments with a customized home regimen.",
     ),
-    price: 325,
+    price: 250,
     durationMin: 75,
     category: "advanced",
     includes: [
@@ -612,8 +612,8 @@ export const treatments: Treatment[] = [
     description: bi(
       "Refresh, hydrate, and restore your skin with our Signature HydraFacial, a multi-step treatment that deeply cleanses, exfoliates, extracts impurities, and infuses the skin with nourishing, antioxidant-rich serums. Using advanced vortex technology, this non-invasive treatment delivers immediate hydration while leaving your complexion smoother, brighter, and healthier. Suitable for all skin types with no downtime.",
     ),
-    price: 225,
-    durationMin: 60,
+    price: 180,
+    durationMin: 30,
     category: "hydrafacial",
     includes: [
       bi("Personalized Skin Analysis"),

@@ -16,13 +16,13 @@ function load(file) {
 }
 const data = load('lib/data.ts');
 const expected = [
-  ['body-sculpting-one-area',160,60,'body-sculpting',1],
+  ['body-sculpting-one-area',180,60,'body-sculpting',1],
   ['body-sculpting-one-area-4',620,null,'body-sculpting',4],
   ['body-sculpting-one-area-8',1200,null,'body-sculpting',8],
   ['body-sculpting-multiple-areas',250,90,'body-sculpting',1],
   ['body-sculpting-multiple-areas-4',850,90,'body-sculpting',4],
   ['body-sculpting-multiple-areas-8',1500,90,'body-sculpting',8],
-  ['butt-hip-lifting-cupping',160,60,'body-sculpting',1],
+  ['butt-hip-lifting-cupping',150,45,'body-sculpting',1],
   ['waxing-arms',40,30,'waxing'], ['waxing-full-back',65,30,'waxing'],
   ['waxing-chest',35,20,'waxing'], ['waxing-underarms',30,20,'waxing'],
   ['waxing-chin',15,15,'waxing'], ['waxing-full-face',60,30,'waxing'],
@@ -36,7 +36,7 @@ const expected = [
   ['brightening-bikini',185,45,'brightening'], ['brightening-back',350,60,'brightening'],
   ['brightening-buttocks',320,45,'brightening'], ['virtual-consultation',null,30,'consultation'],
   ['ionic-foot-detox',60,45,'foot-detox',1], ['ionic-foot-detox-2',110,45,'foot-detox',2],
-  ['teeth-whitening',150,45,'teeth-whitening'], ['ear-candling',null,null,'ear-candling'],
+  ['teeth-whitening',150,45,'teeth-whitening'], ['ear-candling',50,30,'ear-candling'],
   ['body-wrapping',250,null,'body-wrapping'],
   ['celebration-glow-experience',300,null,'packages'],
   ['clear-confidence-acne-bootcamp',2500,null,'packages',10],
@@ -64,8 +64,8 @@ test('all unambiguous document entries have exact prices, times, categories and 
   assert.equal(data.treatments.filter(t => /lamination/i.test(t.name.en) && /tint/i.test(t.name.en)).length,1);
   assert.equal(data.getTreatment('waxing-vaginal').price, 150);
   assert.equal(data.getTreatment('waxing-vaginal').durationMin, 45);
-  assert.equal(data.getTreatment('ear-candling').price, null);
-  assert.equal(data.getTreatment('ear-candling').durationMin, null);
+  assert.equal(data.getTreatment('ear-candling').price, 50);
+  assert.equal(data.getTreatment('ear-candling').durationMin, 30);
   assert.match(data.getTreatment('ear-candling').description.en, /separate/i);
 });
 test('existing treatments remain byte-for-byte equivalent as data', () => {
@@ -84,7 +84,71 @@ test('existing treatments remain byte-for-byte equivalent as data', () => {
       return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, stripDash(item)]));
     return value;
   };
-  for (const old of module.exports.treatments) assert.deepEqual(data.getTreatment(old.slug),stripDash(old));
+  // Six pre-existing treatments were intentionally aligned to the prices and
+  // durations published in Square on 2026-12-09. Every other field, and every
+  // other treatment, must still match the original source.
+  const squareAligned = {
+    'silver-facial': { price: 125, durationMin: 45 },
+    'diamond-facial': { price: 240, durationMin: 75 },
+    'luxury-dermaplaning-treatment': { price: 185, durationMin: 60 },
+    'pdrn-skin-regeneration': { price: 325, durationMin: 75 },
+    'collagen-booster-treatment': { price: 250, durationMin: 75 },
+    'signature-hydrafacial': { price: 180, durationMin: 30 },
+  };
+  for (const old of module.exports.treatments) {
+    const expected = stripDash(old);
+    if (squareAligned[old.slug]) Object.assign(expected, squareAligned[old.slug]);
+    assert.deepEqual(data.getTreatment(old.slug), expected, old.slug);
+  }
+});
+test('every Square-mapped site treatment mirrors the Square catalog snapshot', () => {
+  const { SQUARE_SERVICES } = load('lib/square-catalog.ts');
+  const mapped = SQUARE_SERVICES.filter((service) => service.siteSlug);
+  assert.equal(mapped.length, 10, 'ten site treatments must be mapped to Square');
+  for (const service of mapped) {
+    const treatment = data.getTreatment(service.siteSlug);
+    assert.ok(treatment, `missing site treatment for ${service.name}`);
+    assert.deepEqual(
+      [treatment.price, treatment.durationMin],
+      [service.price, service.durationMin],
+      `${service.siteSlug} must match Square ${service.name}`,
+    );
+  }
+});
+test('the Square import plan accounts for every site treatment exactly once', () => {
+  const plan = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', 'docs/square-services-import.json'), 'utf8'),
+  );
+  assert.equal(plan.services.length, data.treatments.length);
+  assert.deepEqual(
+    plan.services.map((service) => service.siteSlug).sort(),
+    data.treatments.map((treatment) => treatment.slug).sort(),
+  );
+  assert.equal(
+    plan.counts.mapped + plan.counts.create + plan.counts.needsInfo,
+    data.treatments.length,
+  );
+  for (const service of plan.services) {
+    const treatment = data.getTreatment(service.siteSlug);
+    assert.ok(treatment, `unknown treatment in import plan: ${service.siteSlug}`);
+    assert.equal(service.siteName, treatment.name.en, service.siteSlug);
+    assert.equal(service.price, treatment.price, service.siteSlug);
+    assert.equal(service.durationMin, treatment.durationMin, service.siteSlug);
+    if (service.action === 'create') {
+      assert.notEqual(service.price, null, `${service.siteSlug} needs a fixed price`);
+      assert.notEqual(service.durationMin, null, `${service.siteSlug} needs a duration`);
+      assert.equal(service.isPackage, false, `${service.siteSlug} must not be a package`);
+      assert.equal(service.sessions, 1, `${service.siteSlug} must be a single session`);
+      assert.equal(service.priceFrom, false, `${service.siteSlug} must not be a starting price`);
+    }
+    if (service.action === 'mapped') {
+      assert.deepEqual(
+        [service.price, service.durationMin],
+        [service.square.price, service.square.durationMin],
+        `${service.siteSlug} must match its Square service`,
+      );
+    }
+  }
 });
 test('program inclusions are explicitly conditional in both languages', () => {
   for (const slug of ['clear-confidence-acne-bootcamp','radiance-renewal-pigment-program','collagen-renewal-elite-4','collagen-renewal-elite-6']) {

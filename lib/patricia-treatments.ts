@@ -89,18 +89,18 @@ const collagenIncludes = possible([
 ]);
 
 /** Source: PATRICIA-2.docx. Unknown amounts/times are deliberately null.
- * All additions require booking until Square mappings are verified. */
+ * Services stay booking-only until their Square mapping or catalog entry is verified. */
 export const patriciaTreatments: Treatment[] = [
   service("waxing-vaginal", "Waxing · Vaginal", "Depilación · Vaginal", 150, 45, "waxing", "Professional hair removal for the vaginal area, with attention to skin comfort. Brazilian and Bikini are listed separately.", "Depilación profesional de la zona vaginal, con atención a la comodidad de la piel. Brasileña y Bikini se ofrecen por separado."),
-  service("ear-candling", "Ear Candling", "Conos de cera para oídos", null, null, "ear-candling", "An ear candling service. Contact us to confirm suitability, pricing and appointment details. This is separate from the professional ear wax removal included in the Celebration Glow Experience.", "Un servicio de conos de cera para oídos. Contáctanos para confirmar la idoneidad, el precio y los detalles de la cita. Es distinto de la eliminación profesional de cerumen incluida en la Experiencia de luminosidad para celebraciones."),
-  service("body-sculpting-one-area", "Body Sculpting · One Area", "Modelado corporal · Una zona", 160, 60, "body-sculpting", sculptEn, sculptEs, { sessions: 1 }),
+  service("ear-candling", "Ear Candling", "Conos de cera para oídos", 50, 30, "ear-candling", "An ear candling service. Contact us to confirm suitability and appointment details. This is separate from the professional ear wax removal included in the Celebration Glow Experience.", "Un servicio de conos de cera para oídos. Contáctanos para confirmar la idoneidad y los detalles de la cita. Es distinto de la eliminación profesional de cerumen incluida en la Experiencia de luminosidad para celebraciones."),
+  service("body-sculpting-one-area", "Body Sculpting · One Area", "Modelado corporal · Una zona", 180, 60, "body-sculpting", sculptEn, sculptEs, { sessions: 1 }),
   // The document gives no duration for the single-area series; do not infer it.
   service("body-sculpting-one-area-4", "Body Sculpting · One Area · 4 Sessions", "Modelado corporal · Una zona · 4 sesiones", 620, null, "body-sculpting", sculptEn, sculptEs, { sessions: 4, isPackage: true }),
   service("body-sculpting-one-area-8", "Body Sculpting · One Area · 8 Sessions", "Modelado corporal · Una zona · 8 sesiones", 1200, null, "body-sculpting", sculptEn, sculptEs, { sessions: 8, isPackage: true }),
   service("body-sculpting-multiple-areas", "Body Sculpting · Multiple Areas", "Modelado corporal · Varias zonas", 250, 90, "body-sculpting", sculptEn, sculptEs, { sessions: 1 }),
   service("body-sculpting-multiple-areas-4", "Body Sculpting · Multiple Areas · 4 Sessions", "Modelado corporal · Varias zonas · 4 sesiones", 850, 90, "body-sculpting", `${sculptEn} Listed duration: 90 minutes per session.`, `${sculptEs} Duración indicada: 90 minutos por sesión.`, { sessions: 4, isPackage: true }),
   service("body-sculpting-multiple-areas-8", "Body Sculpting · Multiple Areas · 8 Sessions", "Modelado corporal · Varias zonas · 8 sesiones", 1500, 90, "body-sculpting", `${sculptEn} Listed duration: 90 minutes per session.`, `${sculptEs} Duración indicada: 90 minutos por sesión.`, { sessions: 8, isPackage: true }),
-  service("butt-hip-lifting-cupping", "Butt & Hip Lifting or Cupping", "Modelado de glúteos y caderas o ventosas", 160, 60, "body-sculpting", "A session focused on the buttocks and hips. Discuss the technique and suitability when booking.", "Una sesión enfocada en glúteos y caderas. Consulta la técnica y su idoneidad al reservar.", { sessions: 1 }),
+  service("butt-hip-lifting-cupping", "Butt & Hip Lifting or Cupping", "Modelado de glúteos y caderas o ventosas", 150, 45, "body-sculpting", "A session focused on the buttocks and hips. Discuss the technique and suitability when booking.", "Una sesión enfocada en glúteos y caderas. Consulta la técnica y su idoneidad al reservar.", { sessions: 1 }),
   ...([
     ["arms", "Arms", "Brazos", 40, 30],
     ["full-back", "Full Back", "Espalda completa", 65, 30],
