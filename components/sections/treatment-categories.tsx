@@ -38,8 +38,11 @@ export function TreatmentCategories({
     {
       key: "advanced",
       tone: "amber",
-      slug: "luxury-microdermabrasion-facial",
+      // Dermaplaning session photo, shared with its treatment page.
+      // Portrait source in a landscape tile: frame the blade on the cheek.
+      slug: "luxury-dermaplaning-treatment",
       desc: s.skincareDesc,
+      objectPosition: "center 50%",
     },
     {
       key: "hydrafacial",

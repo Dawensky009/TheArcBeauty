@@ -50,7 +50,7 @@ test('the home treatments area shows one photo per category, not one per treatme
  const {TreatmentCategories}=load(path.join(root,'components/sections/treatment-categories.tsx'));
  const {treatmentImage}=load(path.join(root,'lib/images.ts'));
  const {treatmentCategoryLabels}=load(path.join(root,'lib/data.ts'));
- const rows={signature:'platinum-facial',advanced:'luxury-microdermabrasion-facial',hydrafacial:'signature-hydrafacial'};
+ const rows={signature:'platinum-facial',advanced:'luxury-dermaplaning-treatment',hydrafacial:'signature-hydrafacial'};
  for(const locale of ['en','es']) {
   const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
   const html=renderToStaticMarkup(React.createElement(TreatmentCategories,{locale,dict}));
