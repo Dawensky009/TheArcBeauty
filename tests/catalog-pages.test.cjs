@@ -165,11 +165,27 @@ test('only Square-mapped treatments link to Square; the rest offer the phone', (
 test('unmapped treatment pages do not promise Square above the phone fallback', async () => {
  const Page=load(path.join(root,'app/[locale]/treatments/[slug]/page.tsx')).default;
  const dict=JSON.parse(fs.readFileSync(path.join(root,'lib/dictionaries/en.json'),'utf8'));
- const mapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'gold-facial'})}));
- assert.ok(mapped.includes(dict.treatment.bookSubtitle),'mapped treatment must keep the Square subtitle');
- const unmapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'platinum-facial'})}));
- assert.ok(!unmapped.includes(dict.treatment.bookSubtitle),'unmapped treatment must not promise Square');
- assert.ok(unmapped.includes(dict.booking.phoneOnlyTitle),'unmapped treatment must offer the phone');
+ process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL='https://book.squareup.com/appointments/test/location/test/services';
+ try {
+  const mapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'gold-facial'})}));
+  assert.ok(mapped.includes(dict.treatment.bookSubtitle),'mapped treatment must keep the Square subtitle when the URL is set');
+  const unmapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'platinum-facial'})}));
+  assert.ok(!unmapped.includes(dict.treatment.bookSubtitle),'unmapped treatment must not promise Square');
+  assert.ok(unmapped.includes(dict.booking.phoneOnlyTitle),'unmapped treatment must offer the phone');
+ } finally {
+  delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+ }
+ const withoutUrl=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'gold-facial'})}));
+ assert.ok(!withoutUrl.includes(dict.treatment.bookSubtitle),'mapped treatment must not promise Square without a URL');
+ assert.ok(withoutUrl.includes(dict.booking.unavailableTitle),'mapped treatment must explain that booking is being prepared');
+});
+test('the booking page does not promise Square when the booking URL is missing', async () => {
+ delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+ const Page=load(path.join(root,'app/[locale]/book/page.tsx')).default;
+ const dict=JSON.parse(fs.readFileSync(path.join(root,'lib/dictionaries/en.json'),'utf8'));
+ const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en'})}));
+ assert.ok(!html.includes(dict.treatment.bookSubtitle),'the booking page must not promise Square without a URL');
+ assert.ok(html.includes(dict.booking.unavailableTitle),'the booking page must explain that booking is being prepared');
 });
 test('the Maison route is a contact page with the client copy, not a story page', async () => {
  const Page=load(path.join(root,'app/[locale]/maison/page.tsx')).default;

@@ -18,6 +18,7 @@ export default async function BookPage({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const l = locale as Locale;
+  const bookingUrl = process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
   const popular = getPopularTreatments().slice(0, 4);
   const policy = bookingPolicies[locale];
   const keyRules = policy.rules.filter((rule) =>
@@ -30,7 +31,7 @@ export default async function BookPage({
         compact
         eyebrow={dict.popular.eyebrow}
         title={dict.treatment.bookTitle}
-        subtitle={dict.treatment.bookSubtitle}
+        subtitle={bookingUrl ? dict.treatment.bookSubtitle : dict.booking.unavailableBody}
       />
 
       <section className="mx-auto max-w-5xl px-5 pb-14 pt-8 lg:px-8 lg:pb-20 lg:pt-10">

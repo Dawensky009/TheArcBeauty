@@ -47,6 +47,8 @@ export default async function TreatmentDetail({
   const dict = getDictionary(locale);
   const l = locale as Locale;
   const isInSquare = Boolean(squareServiceFor(t.slug));
+  const bookingUrl = process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+  const canBookOnline = Boolean(bookingUrl) && isInSquare;
   const related = getTreatments()
     .filter((x) => x.category === t.category && x.slug !== t.slug)
     .slice(0, 4);
@@ -164,7 +166,7 @@ export default async function TreatmentDetail({
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <div className="mb-9 text-center">
             <h2 className="font-display text-3xl md:text-5xl">{dict.treatment.bookTitle}</h2>
-            {isInSquare && (
+            {canBookOnline && (
               <p className="mx-auto mt-4 max-w-lg text-stone">
                 {dict.treatment.bookSubtitle}
               </p>

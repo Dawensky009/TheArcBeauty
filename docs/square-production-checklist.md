@@ -76,3 +76,7 @@ Square ne fournit pas de carte de test en production. Le test réel doit donc ê
 - Coller la politique d'annulation dans Square.
 - Activer les emails si Patricia le souhaite.
 - Confirmer le traitement de la taxe.
+
+## Constat sur le site Vercel
+
+Le 2026-12-09, `https://the-arc-beauty.vercel.app/en` sert bien la dernière version du code : la fiche `platinum-facial` affiche le fallback téléphone. En revanche, `NEXT_PUBLIC_SQUARE_BOOKING_URL` n'est pas définie dans l'environnement de production. La page `/book` et les fiches mappées affichent donc encore « Online booking is being prepared » au lieu du bouton Square. C'est la seule variable à ajouter pour activer le flow hébergé sur cette URL.
