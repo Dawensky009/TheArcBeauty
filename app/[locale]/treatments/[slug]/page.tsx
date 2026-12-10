@@ -7,6 +7,7 @@ import { loc } from "@/lib/utils";
 import { treatmentPrice, treatmentDuration } from "@/lib/treatment-display";
 import { Placeholder } from "@/components/visual/placeholder";
 import { treatmentImage } from "@/lib/images";
+import { squareServiceFor } from "@/lib/square-catalog";
 import { ButtonLink } from "@/components/ui/button";
 import { BookingEmbed } from "@/components/commerce/booking-embed";
 import { BookingPolicy } from "@/components/commerce/booking-policy";
@@ -45,6 +46,7 @@ export default async function TreatmentDetail({
   if (!t) notFound();
   const dict = getDictionary(locale);
   const l = locale as Locale;
+  const isInSquare = Boolean(squareServiceFor(t.slug));
   const related = getTreatments()
     .filter((x) => x.category === t.category && x.slug !== t.slug)
     .slice(0, 4);
@@ -162,11 +164,13 @@ export default async function TreatmentDetail({
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <div className="mb-9 text-center">
             <h2 className="font-display text-3xl md:text-5xl">{dict.treatment.bookTitle}</h2>
-            <p className="mx-auto mt-4 max-w-lg text-stone">
-              {dict.treatment.bookSubtitle}
-            </p>
+            {isInSquare && (
+              <p className="mx-auto mt-4 max-w-lg text-stone">
+                {dict.treatment.bookSubtitle}
+              </p>
+            )}
           </div>
-          <div className="mb-8"><BookingEmbed dict={dict} /></div>
+          <div className="mb-8"><BookingEmbed dict={dict} treatmentSlug={t.slug} /></div>
           <details className="group rounded-card border border-line bg-cream">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-obsidian lg:px-7 [&::-webkit-details-marker]:hidden">
               {dict.booking.fullPolicy}

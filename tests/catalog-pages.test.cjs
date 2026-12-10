@@ -124,7 +124,7 @@ test('the booking panel hands off to Square instead of embedding it', () => {
  try {
   for(const locale of ['en','es']) {
    const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
-   for(const key of ['bookOnSquare','bookOnSquareBody','continueToSquare','secureNote']) {
+   for(const key of ['bookOnSquare','bookOnSquareBody','continueToSquare','secureNote','phoneOnlyTitle','phoneOnlyBody']) {
     assert.ok(dict.booking[key], `missing booking.${key} in ${locale}`);
    }
    const html=renderToStaticMarkup(React.createElement(BookingEmbed,{dict}));
@@ -136,6 +136,40 @@ test('the booking panel hands off to Square instead of embedding it', () => {
  } finally {
   delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
  }
+});
+test('only Square-mapped treatments link to Square; the rest offer the phone', () => {
+ const {BookingEmbed}=load(path.join(root,'components/commerce/booking-embed.tsx'));
+ const {getTreatments,getSettings}=load(path.join(root,'lib/data.ts'));
+ const {squareServiceFor}=load(path.join(root,'lib/square-catalog.ts'));
+ const url='https://book.squareup.com/appointments/test/location/test/services';
+ process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL=url;
+ try {
+  for(const locale of ['en','es']) {
+   const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+   for(const treatment of getTreatments()) {
+    const html=renderToStaticMarkup(React.createElement(BookingEmbed,{dict,treatmentSlug:treatment.slug}));
+    if(squareServiceFor(treatment.slug)) {
+     assert.ok(html.includes(url), `${treatment.slug} must link to Square in ${locale}`);
+    } else {
+     assert.ok(!html.includes(url), `${treatment.slug} must not link to Square in ${locale}`);
+     assert.ok(html.includes(dict.booking.phoneOnlyTitle), `${treatment.slug} must offer the phone in ${locale}`);
+     assert.ok(html.includes(dict.booking.phoneOnlyBody), `${treatment.slug} must explain the phone booking in ${locale}`);
+     assert.ok(html.includes(getSettings().phone), `${treatment.slug} must show the phone number in ${locale}`);
+    }
+   }
+  }
+ } finally {
+  delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+ }
+});
+test('unmapped treatment pages do not promise Square above the phone fallback', async () => {
+ const Page=load(path.join(root,'app/[locale]/treatments/[slug]/page.tsx')).default;
+ const dict=JSON.parse(fs.readFileSync(path.join(root,'lib/dictionaries/en.json'),'utf8'));
+ const mapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'gold-facial'})}));
+ assert.ok(mapped.includes(dict.treatment.bookSubtitle),'mapped treatment must keep the Square subtitle');
+ const unmapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'platinum-facial'})}));
+ assert.ok(!unmapped.includes(dict.treatment.bookSubtitle),'unmapped treatment must not promise Square');
+ assert.ok(unmapped.includes(dict.booking.phoneOnlyTitle),'unmapped treatment must offer the phone');
 });
 test('the Maison route is a contact page with the client copy, not a story page', async () => {
  const Page=load(path.join(root,'app/[locale]/maison/page.tsx')).default;

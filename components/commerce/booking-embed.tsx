@@ -1,5 +1,6 @@
 import { Phone, CalendarClock, ArrowUpRight, ShieldCheck, Mail } from "lucide-react";
 import { getSettings } from "@/lib/data";
+import { squareServiceFor } from "@/lib/square-catalog";
 import type { Dictionary } from "@/lib/i18n";
 
 /**
@@ -11,15 +12,27 @@ import type { Dictionary } from "@/lib/i18n";
  * this panel explains the hand-off and opens the published booking site there.
  * Service choice, payment and confirmation all stay inside Square.
  *
+ * Treatment pages pass their slug. When the treatment is not in the Square
+ * snapshot yet, the panel offers the phone instead of sending the client to a
+ * Square page where the service does not exist. The general /book page always
+ * shows the full Square catalog.
+ *
  * The URL comes from Square Dashboard, Appointments, Online Booking, Channels,
  * "Get URL". Prepayment, deposits and the cancellation policy are configured in
  * Square, not here.
  */
-export function BookingEmbed({ dict }: { dict: Dictionary }) {
+export function BookingEmbed({
+  dict,
+  treatmentSlug,
+}: {
+  dict: Dictionary;
+  treatmentSlug?: string;
+}) {
   const bookingUrl = process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
   const settings = getSettings();
+  const isInSquare = treatmentSlug ? Boolean(squareServiceFor(treatmentSlug)) : true;
 
-  if (bookingUrl) {
+  if (bookingUrl && isInSquare) {
     return (
       <div className="rounded-card border border-line bg-cream p-6 sm:p-9">
         <div className="flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
@@ -59,13 +72,17 @@ export function BookingEmbed({ dict }: { dict: Dictionary }) {
     );
   }
 
+  const phoneOnly = Boolean(treatmentSlug) && !isInSquare;
+
   return (
     <div className="rounded-card border border-line bg-cream p-8 lg:p-12">
       <CalendarClock className="text-gold-ink" size={28} />
       <h3 className="font-display mt-5 text-2xl text-obsidian">
-        {dict.booking.unavailableTitle}
+        {phoneOnly ? dict.booking.phoneOnlyTitle : dict.booking.unavailableTitle}
       </h3>
-      <p className="mt-3 max-w-md text-stone">{dict.booking.unavailableBody}</p>
+      <p className="mt-3 max-w-md text-stone">
+        {phoneOnly ? dict.booking.phoneOnlyBody : dict.booking.unavailableBody}
+      </p>
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <a
           href={settings.phoneHref}

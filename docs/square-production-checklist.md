@@ -6,6 +6,7 @@
 - Le compte Square de Patricia est réglé en **prépaiement obligatoire pour tous les clients**. Le client choisit son soin, son créneau, paie 100 % du prix, et le rendez-vous comme le paiement apparaissent dans Square.
 - Les 10 soins présents des deux côtés utilisent maintenant exactement le prix et la durée de Square.
 - Un plan d'import pour les 28 soins prêts a été généré. Un script permet de les créer dans Square dès qu'un token de production est disponible.
+- En attendant, les 43 soins qui ne sont pas encore dans Square affichent un bouton d'appel sur leur fiche. Le client n'est pas envoyé vers un catalogue Square où le soin est absent.
 
 ## 1. Accès développeur
 

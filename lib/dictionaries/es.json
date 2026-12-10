@@ -182,6 +182,8 @@
   "booking": {
     "unavailableTitle": "La reserva online se está preparando",
     "unavailableBody": "Llámanos y nuestro equipo organizará el momento perfecto para tu ritual.",
+    "phoneOnlyTitle": "Reserva este tratamiento por teléfono",
+    "phoneOnlyBody": "Este tratamiento aún no está disponible para reservar en línea. Llámanos y organizaremos tu cita.",
     "call": "Llamar para reservar",
     "beforeTitle": "Antes de reservar",
     "fullPolicy": "Leer la política de reserva completa",
