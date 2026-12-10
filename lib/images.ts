@@ -43,14 +43,14 @@ export const FOUNDER_IMAGE = "/patricia.png";
 export const HERO_VIDEO = "/media/hero.mp4";
 export const HERO_POSTER = "/media/hero-poster.jpg";
 
-// Happy clients: real photos + a testimonial clip.
+// Happy clients: real photos + a session still.
 export const HAPPY_IMAGES: string[] = [
   "/media/happy/1.jpg",
   "/media/happy/2.jpg",
   "/media/ba/after-1.jpg",
   "/media/happy/4.jpg",
 ];
-export const HAPPY_VIDEO = "/media/happy/testimonial.mp4";
+export const HAPPY_TESTIMONIAL = "/media/happy/testimonial.webp";
 
 // Before / after: same client, matched angles.
 export const BEFORE_AFTER: { before: string; after: string }[] = [

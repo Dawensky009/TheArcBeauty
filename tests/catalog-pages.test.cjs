@@ -96,6 +96,11 @@ test('the before and after pairs use real photos', () => {
 test('the happy clients section links to the verified Google listing', () => {
  const {HappyCustomers}=load(path.join(root,'components/sections/happy-customers.tsx'));
  const {getSettings}=load(path.join(root,'lib/data.ts'));
+ const {HAPPY_TESTIMONIAL}=load(path.join(root,'lib/images.ts'));
+ const code=fs.readFileSync(path.join(root,'components/sections/happy-customers.tsx'),'utf8');
+ assert.ok(!/<video/.test(code),'the testimonial video must be replaced by the session still');
+ assert.match(code,/HAPPY_TESTIMONIAL/,'the section must use the session still');
+ assert.ok(fs.existsSync(path.join(root,'public',HAPPY_TESTIMONIAL.slice(1))),'the session still must exist on disk');
  const mapsUrl=getSettings().mapsUrl;
  assert.ok(mapsUrl.includes('cid='), 'the Google link must be the studio listing, not a search');
  for (const locale of ['en','es']) {

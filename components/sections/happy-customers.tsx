@@ -2,13 +2,12 @@ import Image from "next/image";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Reveal } from "@/components/ui/reveal";
 import { GoogleReviewsButton } from "@/components/ui/google-reviews-button";
-import { HAPPY_IMAGES, HAPPY_VIDEO } from "@/lib/images";
+import { HAPPY_IMAGES, HAPPY_TESTIMONIAL } from "@/lib/images";
 import { getSettings } from "@/lib/data";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 /**
- * Happy clients: real photos and a testimonial clip from the studio.
- * The video is click-to-play (poster + controls) so nothing autoplays.
+ * Happy clients: real photos and a session still from the studio.
  */
 export function HappyCustomers({ dict }: { locale: Locale; dict: Dictionary }) {
   const h = dict.happy;
@@ -20,18 +19,18 @@ export function HappyCustomers({ dict }: { locale: Locale; dict: Dictionary }) {
         <SectionHeader eyebrow={h.eyebrow} title={h.title} subtitle={h.subtitle} />
 
         <div className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-[0.72fr_1.28fr] lg:gap-6">
-          {/* testimonial clip */}
+          {/* session still */}
           <Reveal>
             <figure className="overflow-hidden rounded-card bg-ivory shadow-soft ring-1 ring-inset ring-line">
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster="/media/happy/testimonial-poster.jpg"
-                className="aspect-[9/16] w-full bg-obsidian/5 object-cover"
-              >
-                <source src={HAPPY_VIDEO} type="video/mp4" />
-              </video>
+              <div className="relative aspect-[9/16] w-full bg-obsidian/5">
+                <Image
+                  src={HAPPY_TESTIMONIAL}
+                  alt={h.videoCaption}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 30vw"
+                  className="object-cover"
+                />
+              </div>
               <figcaption className="flex items-center justify-between gap-3 px-5 py-4">
                 <span className="text-sm text-stone">{h.videoCaption}</span>
               </figcaption>

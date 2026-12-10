@@ -57,7 +57,7 @@ Les ajouts sont centralisés dans `lib/patricia-treatments.ts`, importés par `l
 ## Avis Google
 
 - Le mur d'avis statique a été retiré : il affichait des avis et des notes codés en dur sous l'étiquette Google, sans lien avec la fiche réelle.
-- `components/ui/google-reviews-button.tsx` conserve le bouton pilule d'origine et pointe vers la fiche Google de l'établissement (`settings.mapsUrl`, CID 16562646255384912103). Il est placé dans `components/sections/happy-customers.tsx`, sous les photos réelles et la vidéo témoignage.
+- `components/ui/google-reviews-button.tsx` conserve le bouton pilule d'origine et pointe vers la fiche Google de l'établissement (`settings.mapsUrl`, CID 16562646255384912103). Il est placé dans `components/sections/happy-customers.tsx`, sous les photos réelles et la photo de séance.
 - Aucune note, aucun nombre d'avis et aucun texte d'avis n'est affiché tant qu'un widget Google conforme n'est pas branché. La preuve sociale visible reste les photos et la vidéo du studio.
 
 ## Headline retrouvé dans l'image intégrée
