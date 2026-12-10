@@ -278,6 +278,38 @@ test('the treatments listing exposes every catalog entry and category',async()=>
   for(const label of Object.values(treatmentCategoryLabels)) assert.ok(html.includes(label[locale].replaceAll('&','&amp;')),`missing category ${label[locale]}`);
  }
 });
+test('the treatments listing offers search and category filters',async()=>{
+ const {getTreatments,treatmentCategoryLabels}=load(path.join(root,'lib/data.ts'));
+ const {TreatmentsBrowser}=load(path.join(root,'components/commerce/treatments-browser.tsx'));
+ for(const locale of ['en','es']) {
+  const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+  const groups=Object.entries(treatmentCategoryLabels).map(([key,label])=>({key,label:label[locale],intro:null}));
+  const html=renderToStaticMarkup(React.createElement(TreatmentsBrowser,{treatments:getTreatments(),groups,locale,dict}));
+  assert.match(html,/type="search"/,'the catalog must expose a search field');
+  assert.ok(html.includes(dict.catalog.searchPlaceholder),`missing search placeholder in ${locale}`);
+  assert.ok(html.includes(dict.catalog.filterLabel),`missing filter label in ${locale}`);
+  assert.ok(html.includes(dict.catalog.all),`missing all-treatments chip in ${locale}`);
+  for(const [key,label] of Object.entries(treatmentCategoryLabels)) {
+   assert.ok(html.includes(`aria-pressed="false"`),'the chips must expose their pressed state');
+   assert.ok(html.includes(label[locale].replaceAll('&','&amp;')),`missing ${key} chip in ${locale}`);
+  }
+  for(const t of getTreatments()) assert.ok(html.includes(`/${locale}/treatments/${t.slug}`),`missing ${t.slug} in ${locale}`);
+ }
+});
+test('catalog search ignores accents and matches categories',()=>{
+ const {getTreatments}=load(path.join(root,'lib/data.ts'));
+ const {filterTreatments,normalizeSearch}=load(path.join(root,'lib/treatment-search.ts'));
+ const treatments=getTreatments();
+ assert.equal(normalizeSearch('  Microdermabrasión  '),'microdermabrasion');
+ const es=filterTreatments(treatments,'microdermabrasion','es');
+ assert.ok(es.some((t)=>t.slug==='luxury-microdermabrasion-facial'),'accent-insensitive search must find the Spanish name');
+ const en=filterTreatments(treatments,'hydra','en');
+ assert.ok(en.length>0,'searching hydra must return the HydraFacial treatments');
+ const byLabel=filterTreatments(treatments,'programs','en',(cat)=>cat==='packages'?'Packages & Programs':'');
+ assert.ok(byLabel.length>0,'searching a category label must return its treatments');
+ assert.ok(byLabel.every((t)=>t.category==='packages'),'category matches must stay inside that category');
+ assert.deepEqual(filterTreatments(treatments,'zzzx','en'),[],'an unknown word must return no treatment');
+});
 test('the memberships page exposes both tiers and prices in both languages',async()=>{
  const Page=load(path.join(root,'app/[locale]/memberships/page.tsx')).default;
  for(const locale of ['en','es']) {

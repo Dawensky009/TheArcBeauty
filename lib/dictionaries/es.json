@@ -56,6 +56,18 @@
     "advanced": "Avanzado",
     "hydrafacial": "HydraFacial"
   },
+  "catalog": {
+    "searchLabel": "Buscar tratamientos",
+    "searchPlaceholder": "Busca un tratamiento o una necesidad",
+    "filterLabel": "Filtrar por categoría",
+    "all": "Todos los tratamientos",
+    "count": "{count} tratamientos",
+    "countOne": "1 tratamiento",
+    "clear": "Borrar la búsqueda",
+    "reset": "Ver todos los tratamientos",
+    "noResultsTitle": "Ningún tratamiento encontrado",
+    "noResultsBody": "Prueba otra palabra o consulta todos los tratamientos."
+  },
   "services": {
     "eyebrow": "Servicios del salón",
     "title": "Tratamientos, a mano",
