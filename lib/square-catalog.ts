@@ -295,3 +295,14 @@ export const SQUARE_SERVICES: SquareService[] = [
 
 export const squareServiceFor = (slug: string) =>
   SQUARE_SERVICES.find((service) => service.siteSlug === slug);
+
+/**
+ * Deep link that opens one service directly in Square, with the service
+ * already selected, instead of the general catalog. Returns null when the
+ * treatment has no Square service yet.
+ */
+export function squareServiceBookingUrl(slug: string): string | null {
+  const service = squareServiceFor(slug);
+  if (!service) return null;
+  return `${squareBookingUrl().replace(/\/+$/, "")}/${service.id}`;
+}

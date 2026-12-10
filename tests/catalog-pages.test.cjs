@@ -150,8 +150,9 @@ test('only Square-mapped treatments link to Square; the rest offer the phone', (
    const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
    for(const treatment of getTreatments()) {
     const html=renderToStaticMarkup(React.createElement(BookingEmbed,{dict,treatmentSlug:treatment.slug}));
-    if(squareServiceFor(treatment.slug)) {
-     assert.ok(html.includes(url), `${treatment.slug} must link to Square in ${locale}`);
+    const service=squareServiceFor(treatment.slug);
+    if(service) {
+     assert.ok(html.includes(`${url}/${service.id}`), `${treatment.slug} must open its Square service in ${locale}`);
     } else {
      assert.ok(!html.includes(url), `${treatment.slug} must not link to Square in ${locale}`);
      assert.ok(html.includes(dict.booking.phoneOnlyTitle), `${treatment.slug} must offer the phone in ${locale}`);
@@ -180,6 +181,19 @@ test('unmapped treatment pages do not promise Square above the phone fallback', 
  const withoutUrl=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'gold-facial'})}));
  assert.ok(withoutUrl.includes(dict.treatment.bookSubtitle),'mapped treatment must keep the Square subtitle with the default URL');
  assert.ok(withoutUrl.includes('https://book.squareup.com/appointments/ezfrmsggmr9a1z/location/LDWWEDG3VRVH3/services'),'mapped treatment must link to the public Square page by default');
+});
+test('the treatment hero button opens Square directly for mapped services', async () => {
+ delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+ const Page=load(path.join(root,'app/[locale]/treatments/[slug]/page.tsx')).default;
+ const {squareServiceBookingUrl}=load(path.join(root,'lib/square-catalog.ts'));
+ const url=squareServiceBookingUrl('gold-facial');
+ assert.ok(url,'gold-facial must have a Square deep link');
+ const mapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'gold-facial'})}));
+ assert.ok(mapped.includes(`href="${url}"`),'the hero button must open the Gold Facial Square service');
+ assert.ok(mapped.includes('target="_blank"'),'the Square deep link must open in a new tab');
+ const unmapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'waxing-vaginal'})}));
+ assert.ok(unmapped.includes('href="#book"'),'a treatment outside Square must keep the on-page booking section');
+ assert.ok(!unmapped.includes('squareup.com'),'a treatment outside Square must not link to Square');
 });
 test('the booking page uses the public Square link when the environment variable is missing', async () => {
  delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;

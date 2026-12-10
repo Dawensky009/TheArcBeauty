@@ -7,7 +7,7 @@ import { loc } from "@/lib/utils";
 import { treatmentPrice, treatmentDuration } from "@/lib/treatment-display";
 import { Placeholder } from "@/components/visual/placeholder";
 import { treatmentImage } from "@/lib/images";
-import { squareBookingUrl, squareServiceFor } from "@/lib/square-catalog";
+import { squareBookingUrl, squareServiceBookingUrl, squareServiceFor } from "@/lib/square-catalog";
 import { ButtonLink } from "@/components/ui/button";
 import { BookingEmbed } from "@/components/commerce/booking-embed";
 import { BookingPolicy } from "@/components/commerce/booking-policy";
@@ -49,6 +49,7 @@ export default async function TreatmentDetail({
   const isInSquare = Boolean(squareServiceFor(t.slug));
   const bookingUrl = squareBookingUrl();
   const canBookOnline = Boolean(bookingUrl) && isInSquare;
+  const serviceBookingUrl = squareServiceBookingUrl(t.slug);
   const related = getTreatments()
     .filter((x) => x.category === t.category && x.slug !== t.slug)
     .slice(0, 4);
@@ -153,9 +154,21 @@ export default async function TreatmentDetail({
                 </div>
               )}
 
-              <ButtonLink href="#book" size="lg" className="mt-9">
-                {dict.treatment.book}
-              </ButtonLink>
+              {serviceBookingUrl ? (
+                <ButtonLink
+                  href={serviceBookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  size="lg"
+                  className="mt-9"
+                >
+                  {dict.treatment.book}
+                </ButtonLink>
+              ) : (
+                <ButtonLink href="#book" size="lg" className="mt-9">
+                  {dict.treatment.book}
+                </ButtonLink>
+              )}
             </div>
           </div>
         </div>

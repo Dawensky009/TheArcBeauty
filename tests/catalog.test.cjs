@@ -115,6 +115,26 @@ test('every Square-mapped site treatment mirrors the Square catalog snapshot', (
     );
   }
 });
+test('mapped treatments deep-link to their exact Square service', () => {
+  delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+  const {
+    SQUARE_SERVICES,
+    DEFAULT_SQUARE_BOOKING_URL,
+    squareServiceBookingUrl,
+  } = load('lib/square-catalog.ts');
+  for (const service of SQUARE_SERVICES.filter((item) => item.siteSlug)) {
+    assert.equal(
+      squareServiceBookingUrl(service.siteSlug),
+      `${DEFAULT_SQUARE_BOOKING_URL}/${service.id}`,
+      `${service.siteSlug} must open its own Square service`,
+    );
+  }
+  assert.equal(
+    squareServiceBookingUrl('waxing-vaginal'),
+    null,
+    'a treatment that is not in Square must not get a Square link',
+  );
+});
 test('the Square import plan accounts for every site treatment exactly once', () => {
   const plan = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'docs/square-services-import.json'), 'utf8'),

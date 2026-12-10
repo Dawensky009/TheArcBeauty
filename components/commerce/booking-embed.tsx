@@ -1,6 +1,6 @@
 import { Phone, CalendarClock, ArrowUpRight, ShieldCheck, Mail } from "lucide-react";
 import { getSettings } from "@/lib/data";
-import { squareBookingUrl, squareServiceFor } from "@/lib/square-catalog";
+import { squareBookingUrl, squareServiceBookingUrl, squareServiceFor } from "@/lib/square-catalog";
 import type { Dictionary } from "@/lib/i18n";
 
 /**
@@ -29,7 +29,9 @@ export function BookingEmbed({
   dict: Dictionary;
   treatmentSlug?: string;
 }) {
-  const bookingUrl = squareBookingUrl();
+  const bookingUrl = treatmentSlug
+    ? squareServiceBookingUrl(treatmentSlug)
+    : squareBookingUrl();
   const settings = getSettings();
   const isInSquare = treatmentSlug ? Boolean(squareServiceFor(treatmentSlug)) : true;
 
