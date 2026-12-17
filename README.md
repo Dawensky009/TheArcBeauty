@@ -6,7 +6,7 @@ A bespoke, light editorial e-commerce & salon-booking website for **The Arc Beau
 
 - **Cinematic hero slideshow**: vivid, full-colour beauty imagery, crossfade + Ken-Burns, autoplay, arrows & dots.
 - **E-commerce**: product grid with hover-to-zoom and glassmorphism "Key Ingredients" panels, cart drawer, checkout (Square-ready).
-- **Salon services & booking**: services showcase, treatment pages with a booking hand-off to Square's hosted flow (prepayment and calendar stay in Square), plus a phone fallback.
+- **Salon services & booking**: services showcase, treatment pages with a booking hand-off to Booksy (service choice, calendar, account and any payment stay in Booksy), plus a phone fallback for treatments not yet in Booksy.
 - **Bespoke Google Reviews**: elegant 5★ social proof (no generic widget).
 - **Bilingual**: English / Spanish (`/en`, `/es`) with locale routing.
 - **Fully responsive**: phone, tablet & desktop; swipe carousels and adaptive layouts on mobile.
@@ -17,7 +17,7 @@ A bespoke, light editorial e-commerce & salon-booking website for **The Arc Beau
 - **Next.js 16** (App Router, RSC) · **React 19** · **TypeScript**
 - **Tailwind CSS v4** (design tokens via `@theme`)
 - **Motion** (animation) · **Lenis** (smooth scroll) · **Vaul** (drawer) · **Sonner** (toasts) · **Lucide** (icons)
-- **Square** (payments + Appointments booking, ready to wire) · imagery placeholders via Unsplash CDN
+- **Booksy** (appointments booking hand-off) · **Square** (product & gift-card checkout) · imagery placeholders via Unsplash CDN
 
 ## Getting started
 
@@ -36,11 +36,12 @@ Copy `.env.example` to `.env.local` and fill in as services are connected:
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL (metadata, redirects) |
 | `NEXT_PUBLIC_HERO_VIDEO` | Optional MP4 for a video hero |
-| `NEXT_PUBLIC_SQUARE_BOOKING_URL` | Square Appointments booking site (embedded) |
 | `SQUARE_ACCESS_TOKEN` / `SQUARE_LOCATION_ID` / `SQUARE_ENVIRONMENT` | Payments & checkout (Square Online Checkout) |
 | `GOOGLE_PLACES_API_KEY` | Live Google rating / reviews |
 
-The app runs fully without any keys: booking, checkout and reviews show graceful, on-brand fallbacks.
+Appointment booking needs no environment variable: Booksy profile and per-treatment deep links are configured in `lib/booksy-catalog.ts` (see `docs/booksy-catalog-import.md` for the mapping and `docs/booksy-assessment.md` for account limitations).
+
+The app runs fully without any keys: checkout and reviews show graceful, on-brand fallbacks.
 
 ## Project structure
 

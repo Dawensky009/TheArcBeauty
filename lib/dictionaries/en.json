@@ -181,7 +181,7 @@
     "benefits": "Benefits",
     "bookTitle": "Reserve your appointment",
     "package": "Package",
-    "bookSubtitle": "Choose your service and time on Square. Payment is taken when you confirm."
+    "bookSubtitle": "Choose your service, date and time on Booksy to reserve your appointment."
   },
   "giftCards": {
     "eyebrow": "The gift of glow",
@@ -199,10 +199,10 @@
     "call": "Call to book",
     "beforeTitle": "Before you book",
     "fullPolicy": "Read the full booking policy",
-    "bookOnSquare": "Book on Square",
-    "bookOnSquareBody": "Pick your service, date and time in our secure Square calendar. You will finish your booking and payment on Square.",
-    "continueToSquare": "Continue to Square",
-    "secureNote": "Secure booking and payment handled by Square"
+    "bookOnBooksy": "Book on Booksy",
+    "bookOnBooksyBody": "Pick your service, date and time in our secure Booksy calendar. You will finish your booking on Booksy.",
+    "continueToBooksy": "Continue to Booksy",
+    "secureNote": "Secure booking handled by Booksy"
   },
   "checkout": {
     "title": "Checkout",

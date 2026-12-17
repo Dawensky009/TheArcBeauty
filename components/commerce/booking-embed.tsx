@@ -1,51 +1,54 @@
 import { Phone, CalendarClock, ArrowUpRight, ShieldCheck, Mail } from "lucide-react";
 import { getSettings } from "@/lib/data";
-import { squareBookingUrl, squareServiceBookingUrl, squareServiceFor } from "@/lib/square-catalog";
+import {
+  booksyBookingUrl,
+  booksyServiceBookingUrl,
+  booksyServiceFor,
+  type BooksyLocale,
+} from "@/lib/booksy-catalog";
 import type { Dictionary } from "@/lib/i18n";
 
 /**
- * Booking: Square Appointments, hosted by Square.
+ * Booking: Booksy, hosted by Booksy.
  *
- * The Square flow cannot be embedded reliably: Safari blocks the third-party
- * storage it needs, and our own iframe and official-widget tests both stayed
- * on a loading spinner. Square's guidance is to open the flow in a new tab, so
- * this panel explains the hand-off and opens the published booking site there.
- * Service choice, payment and confirmation all stay inside Square.
+ * Service choice, calendar, confirmation and any payment stay inside Booksy.
+ * The hand-off opens in a new tab so the website stays in the background and
+ * the client can return to it. Treatment pages pass their slug so the widget
+ * opens with that exact Booksy service preselected. When a treatment is not
+ * in Booksy yet (still awaiting Patricia's details), the panel offers the
+ * phone instead of sending the client to a catalog where the service does
+ * not exist. The general /book page opens the full Booksy profile/widget.
  *
- * Treatment pages pass their slug. When the treatment is not in the Square
- * snapshot yet, the panel offers the phone instead of sending the client to a
- * Square page where the service does not exist. The general /book page always
- * shows the full Square catalog.
- *
- * The URL comes from Square Dashboard, Appointments, Online Booking, Channels,
- * "Get URL". It lives in lib/square-catalog.ts, with an environment override.
- * Prepayment, deposits and the cancellation policy are configured in Square,
- * not here.
+ * The mapping lives in lib/booksy-catalog.ts. Prepayment, deposits,
+ * cancellation rules and payment methods are configured in Booksy Biz, not
+ * in this component.
  */
 export function BookingEmbed({
   dict,
+  locale,
   treatmentSlug,
 }: {
   dict: Dictionary;
+  locale: BooksyLocale;
   treatmentSlug?: string;
 }) {
   const bookingUrl = treatmentSlug
-    ? squareServiceBookingUrl(treatmentSlug)
-    : squareBookingUrl();
+    ? booksyServiceBookingUrl(treatmentSlug, locale)
+    : booksyBookingUrl(locale);
   const settings = getSettings();
-  const isInSquare = treatmentSlug ? Boolean(squareServiceFor(treatmentSlug)) : true;
+  const isInBooksy = treatmentSlug ? Boolean(booksyServiceFor(treatmentSlug)) : true;
 
-  if (bookingUrl && isInSquare) {
+  if (bookingUrl && isInBooksy) {
     return (
       <div className="rounded-card border border-line bg-cream p-6 sm:p-9">
         <div className="flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-md">
-            <p className="eyebrow">{dict.booking.bookOnSquare}</p>
+            <p className="eyebrow">{dict.booking.bookOnBooksy}</p>
             <h3 className="font-display mt-3 text-2xl text-obsidian">
               {dict.treatment.bookTitle}
             </h3>
             <p className="mt-3 text-base leading-relaxed text-stone">
-              {dict.booking.bookOnSquareBody}
+              {dict.booking.bookOnBooksyBody}
             </p>
           </div>
           <a
@@ -54,7 +57,7 @@ export function BookingEmbed({
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-pill bg-gold px-7 py-4 text-xs font-medium uppercase tracking-[0.14em] text-obsidian transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-gold-bright active:scale-[0.97]"
           >
-            {dict.booking.continueToSquare}
+            {dict.booking.continueToBooksy}
             <ArrowUpRight size={15} />
           </a>
         </div>
@@ -75,7 +78,7 @@ export function BookingEmbed({
     );
   }
 
-  const phoneOnly = Boolean(treatmentSlug) && !isInSquare;
+  const phoneOnly = Boolean(treatmentSlug) && !isInBooksy;
 
   return (
     <div className="rounded-card border border-line bg-cream p-8 lg:p-12">

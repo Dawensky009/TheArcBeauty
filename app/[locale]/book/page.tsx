@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { getPopularTreatments } from "@/lib/data";
-import { squareBookingUrl } from "@/lib/square-catalog";
+import { booksyBookingUrl } from "@/lib/booksy-catalog";
 import { bookingPolicies } from "@/lib/client-policies";
 import { PageHero } from "@/components/ui/page-hero";
 import { BookingEmbed } from "@/components/commerce/booking-embed";
@@ -19,7 +19,7 @@ export default async function BookPage({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const l = locale as Locale;
-  const bookingUrl = squareBookingUrl();
+  const bookingUrl = booksyBookingUrl(l);
   const popular = getPopularTreatments().slice(0, 4);
   const policy = bookingPolicies[locale];
   const keyRules = policy.rules.filter((rule) =>
@@ -36,7 +36,7 @@ export default async function BookPage({
       />
 
       <section className="mx-auto max-w-5xl px-5 pb-14 pt-8 lg:px-8 lg:pb-20 lg:pt-10">
-        <BookingEmbed dict={dict} />
+        <BookingEmbed dict={dict} locale={l} />
 
         <div className="mt-10">
           <p className="eyebrow">{dict.booking.beforeTitle}</p>

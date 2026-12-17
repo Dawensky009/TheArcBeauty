@@ -111,103 +111,125 @@ test('the happy clients section links to the verified Google listing', () => {
   assert.ok(html.includes(dict.happy.googleCta), `missing Google button label in ${locale}`);
  }
 });
-test('the booking page puts the Square hand-off before the full policy', () => {
+test('the booking page puts the Booksy hand-off before the full policy', () => {
  const code=fs.readFileSync(path.join(root,'app/[locale]/book/page.tsx'),'utf8');
  const embed=code.indexOf('<BookingEmbed');
  const policy=code.indexOf('<BookingPolicy');
  assert.ok(embed!==-1 && policy!==-1);
  assert.ok(embed<policy, 'the booking hand-off must come before the full policy');
 });
-test('the booking panel hands off to Square instead of embedding it', () => {
+test('the booking panel hands off to Booksy instead of embedding it', () => {
  const {BookingEmbed}=load(path.join(root,'components/commerce/booking-embed.tsx'));
  const code=fs.readFileSync(path.join(root,'components/commerce/booking-embed.tsx'),'utf8');
- const catalog=fs.readFileSync(path.join(root,'lib/square-catalog.ts'),'utf8');
- assert.ok(!/<iframe/.test(code), 'Square must not be embedded in an iframe');
- assert.match(code,/squareBookingUrl\(\)/);
- assert.match(catalog,/NEXT_PUBLIC_SQUARE_BOOKING_URL/);
+ const catalog=fs.readFileSync(path.join(root,'lib/booksy-catalog.ts'),'utf8');
+ assert.ok(!/<iframe/.test(code), 'Booksy must not be embedded in an iframe');
+ assert.match(code,/booksyBookingUrl\(locale\)/);
+ assert.match(catalog,/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton/);
+ assert.match(catalog,/do=open-widget&variantId=/);
  assert.match(code,/rel="noopener noreferrer"/);
- const url='https://book.squareup.com/appointments/test/location/test/services';
- process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL=url;
- try {
-  for(const locale of ['en','es']) {
-   const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
-   for(const key of ['bookOnSquare','bookOnSquareBody','continueToSquare','secureNote','phoneOnlyTitle','phoneOnlyBody']) {
-    assert.ok(dict.booking[key], `missing booking.${key} in ${locale}`);
-   }
-   const html=renderToStaticMarkup(React.createElement(BookingEmbed,{dict}));
-   assert.ok(html.includes(url), `missing Square booking URL in ${locale}`);
-   assert.ok(html.includes('target="_blank"'), `Square must open in a new tab in ${locale}`);
-   assert.ok(html.includes('rel="noopener noreferrer"'), `missing rel guard in ${locale}`);
-   assert.ok(html.includes(dict.booking.continueToSquare), `missing button label in ${locale}`);
+ for(const locale of ['en','es']) {
+  const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+  for(const key of ['bookOnBooksy','bookOnBooksyBody','continueToBooksy','secureNote','phoneOnlyTitle','phoneOnlyBody']) {
+   assert.ok(dict.booking[key], `missing booking.${key} in ${locale}`);
   }
- } finally {
-  delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+  assert.ok(!('bookOnSquare' in dict.booking), `stale Square booking copy in ${locale}`);
+  const html=renderToStaticMarkup(React.createElement(BookingEmbed,{dict,locale}));
+  assert.ok(html.includes(`https://booksy.com/${locale}-us/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton?do=open-widget`), `missing Booksy booking URL in ${locale}`);
+  assert.ok(html.includes('target="_blank"'), `Booksy must open in a new tab in ${locale}`);
+  assert.ok(html.includes('rel="noopener noreferrer"'), `missing rel guard in ${locale}`);
+  assert.ok(html.includes(dict.booking.continueToBooksy), `missing button label in ${locale}`);
+  assert.ok(!html.includes('squareup.com'), `booking panel must not link to Square in ${locale}`);
  }
 });
-test('only Square-mapped treatments link to Square; the rest offer the phone', () => {
+test('only treatments present in Booksy link to Booksy; the rest offer the phone', () => {
  const {BookingEmbed}=load(path.join(root,'components/commerce/booking-embed.tsx'));
  const {getTreatments,getSettings}=load(path.join(root,'lib/data.ts'));
- const {squareServiceFor}=load(path.join(root,'lib/square-catalog.ts'));
- const url='https://book.squareup.com/appointments/test/location/test/services';
- process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL=url;
- try {
-  for(const locale of ['en','es']) {
-   const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
-   for(const treatment of getTreatments()) {
-    const html=renderToStaticMarkup(React.createElement(BookingEmbed,{dict,treatmentSlug:treatment.slug}));
-    const service=squareServiceFor(treatment.slug);
-    if(service) {
-     assert.ok(html.includes(`${url}/${service.id}`), `${treatment.slug} must open its Square service in ${locale}`);
-    } else {
-     assert.ok(!html.includes(url), `${treatment.slug} must not link to Square in ${locale}`);
-     assert.ok(html.includes(dict.booking.phoneOnlyTitle), `${treatment.slug} must offer the phone in ${locale}`);
-     assert.ok(html.includes(dict.booking.phoneOnlyBody), `${treatment.slug} must explain the phone booking in ${locale}`);
-     assert.ok(html.includes(getSettings().phone), `${treatment.slug} must show the phone number in ${locale}`);
-    }
+ const {booksyServiceFor,booksyProfileUrl}=load(path.join(root,'lib/booksy-catalog.ts'));
+ const escapeAttr=(url)=>url.replaceAll('&','&amp;');
+ for(const locale of ['en','es']) {
+  const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+  for(const treatment of getTreatments()) {
+   const html=renderToStaticMarkup(React.createElement(BookingEmbed,{dict,locale,treatmentSlug:treatment.slug}));
+   const service=booksyServiceFor(treatment.slug);
+   if(service) {
+    const url=`${booksyProfileUrl(locale)}?do=open-widget&variantId=${service.variantId}#ba_s=jld_1`;
+    assert.ok(html.includes(escapeAttr(url)), `${treatment.slug} must open its Booksy service in ${locale}`);
+    assert.ok(!html.includes(dict.booking.phoneOnlyTitle), `${treatment.slug} must not show the phone fallback in ${locale}`);
+   } else {
+    assert.ok(!html.includes('booksy.com'), `${treatment.slug} must not link to Booksy in ${locale}`);
+    assert.ok(html.includes(dict.booking.phoneOnlyTitle), `${treatment.slug} must offer the phone in ${locale}`);
+    assert.ok(html.includes(dict.booking.phoneOnlyBody), `${treatment.slug} must explain the phone booking in ${locale}`);
+    assert.ok(html.includes(getSettings().phone), `${treatment.slug} must show the phone number in ${locale}`);
    }
   }
- } finally {
-  delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
  }
 });
-test('unmapped treatment pages do not promise Square above the phone fallback', async () => {
+test('unmapped treatment pages do not promise Booksy above the phone fallback', async () => {
  const Page=load(path.join(root,'app/[locale]/treatments/[slug]/page.tsx')).default;
- const dict=JSON.parse(fs.readFileSync(path.join(root,'lib/dictionaries/en.json'),'utf8'));
- process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL='https://book.squareup.com/appointments/test/location/test/services';
- try {
-  const mapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'gold-facial'})}));
-  assert.ok(mapped.includes(dict.treatment.bookSubtitle),'mapped treatment must keep the Square subtitle when the URL is set');
-  const unmapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'platinum-facial'})}));
-  assert.ok(!unmapped.includes(dict.treatment.bookSubtitle),'unmapped treatment must not promise Square');
-  assert.ok(unmapped.includes(dict.booking.phoneOnlyTitle),'unmapped treatment must offer the phone');
- } finally {
-  delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+ const {booksyServiceBookingUrl}=load(path.join(root,'lib/booksy-catalog.ts'));
+ const escapeAttr=(url)=>url.replaceAll('&','&amp;');
+ for(const locale of ['en','es']) {
+  const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+  const mapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale,slug:'gold-facial'})}));
+  assert.ok(mapped.includes(dict.treatment.bookSubtitle), `mapped treatment must keep the Booksy subtitle in ${locale}`);
+  assert.ok(mapped.includes(escapeAttr(booksyServiceBookingUrl('gold-facial',locale))), `mapped treatment must open its Booksy service in ${locale}`);
+  const unmapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale,slug:'waxing-brazilian'})}));
+  assert.ok(!unmapped.includes(dict.treatment.bookSubtitle), `unmapped treatment must not promise Booksy in ${locale}`);
+  assert.ok(unmapped.includes(dict.booking.phoneOnlyTitle), `unmapped treatment must offer the phone in ${locale}`);
+  assert.ok(!unmapped.includes('booksy.com'), `unmapped treatment must not send the client to Booksy in ${locale}`);
  }
- const withoutUrl=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'gold-facial'})}));
- assert.ok(withoutUrl.includes(dict.treatment.bookSubtitle),'mapped treatment must keep the Square subtitle with the default URL');
- assert.ok(withoutUrl.includes('https://book.squareup.com/appointments/ezfrmsggmr9a1z/location/LDWWEDG3VRVH3/services'),'mapped treatment must link to the public Square page by default');
 });
-test('the treatment hero button opens Square directly for mapped services', async () => {
- delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+test('the treatment hero button opens Booksy directly for mapped services', async () => {
  const Page=load(path.join(root,'app/[locale]/treatments/[slug]/page.tsx')).default;
- const {squareServiceBookingUrl}=load(path.join(root,'lib/square-catalog.ts'));
- const url=squareServiceBookingUrl('gold-facial');
- assert.ok(url,'gold-facial must have a Square deep link');
- const mapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'gold-facial'})}));
- assert.ok(mapped.includes(`href="${url}"`),'the hero button must open the Gold Facial Square service');
- assert.ok(mapped.includes('target="_blank"'),'the Square deep link must open in a new tab');
- const unmapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en',slug:'waxing-vaginal'})}));
- assert.ok(unmapped.includes('href="#book"'),'a treatment outside Square must keep the on-page booking section');
- assert.ok(!unmapped.includes('squareup.com'),'a treatment outside Square must not link to Square');
+ const {booksyServiceBookingUrl}=load(path.join(root,'lib/booksy-catalog.ts'));
+ const escapeAttr=(url)=>url.replaceAll('&','&amp;');
+ for(const locale of ['en','es']) {
+  const url=booksyServiceBookingUrl('gold-facial',locale);
+  assert.ok(url && url.includes(`https://booksy.com/${locale}-us/`), `gold-facial must have a ${locale} Booksy deep link`);
+  const mapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale,slug:'gold-facial'})}));
+  assert.ok(mapped.includes(`href="${escapeAttr(url)}"`), `the hero button must open the Gold Facial Booksy service in ${locale}`);
+  assert.ok(mapped.includes('target="_blank"'), `the Booksy deep link must open in a new tab in ${locale}`);
+  const unmapped=renderToStaticMarkup(await Page({params:Promise.resolve({locale,slug:'waxing-brazilian'})}));
+  assert.ok(unmapped.includes('href="#book"'), `a treatment outside Booksy must keep the on-page booking section in ${locale}`);
+  assert.ok(!unmapped.includes('booksy.com'), `a treatment outside Booksy must not link to Booksy in ${locale}`);
+ }
 });
-test('the booking page uses the public Square link when the environment variable is missing', async () => {
- delete process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL;
+test('the booking page uses the public Booksy link in both languages', async () => {
  const Page=load(path.join(root,'app/[locale]/book/page.tsx')).default;
- const dict=JSON.parse(fs.readFileSync(path.join(root,'lib/dictionaries/en.json'),'utf8'));
- const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale:'en'})}));
- assert.ok(html.includes(dict.treatment.bookSubtitle),'the booking page must offer Square with the default URL');
- assert.ok(html.includes('https://book.squareup.com/appointments/ezfrmsggmr9a1z/location/LDWWEDG3VRVH3/services'),'the booking page must link to the public Square page by default');
- assert.ok(!html.includes(dict.booking.unavailableTitle),'the booking page must not say booking is being prepared');
+ const {booksyBookingUrl}=load(path.join(root,'lib/booksy-catalog.ts'));
+ for(const locale of ['en','es']) {
+  const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+  const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale})}));
+  assert.ok(html.includes(dict.treatment.bookSubtitle), `the booking page must offer Booksy in ${locale}`);
+  assert.ok(html.includes(booksyBookingUrl(locale)), `the booking page must link to the public Booksy profile in ${locale}`);
+  assert.ok(!html.includes(dict.booking.unavailableTitle), `the booking page must not say booking is being prepared in ${locale}`);
+  assert.ok(!html.includes('squareup.com'), `the booking page must not send clients to Square in ${locale}`);
+ }
+});
+test('the Booksy snapshot maps the imported services plus Diamond and leaves blocked treatments unlinked', () => {
+ const {BOOKSY_SERVICES,booksyServiceFor,booksyServiceBookingUrl}=load(path.join(root,'lib/booksy-catalog.ts'));
+ const {getTreatments}=load(path.join(root,'lib/data.ts'));
+ const slugs=getTreatments().map((t)=>t.slug);
+ assert.equal(BOOKSY_SERVICES.length,40,'39 imported services plus the existing Diamond facial');
+ for(const service of BOOKSY_SERVICES) {
+  assert.ok(slugs.includes(service.slug), `unknown site slug ${service.slug}`);
+  assert.ok(service.serviceId>0 && service.variantId>0, `invalid Booksy ids for ${service.slug}`);
+ }
+ assert.equal(new Set(BOOKSY_SERVICES.map((s)=>s.slug)).size,40,'duplicate Booksy slug');
+ assert.equal(new Set(BOOKSY_SERVICES.map((s)=>s.variantId)).size,40,'duplicate Booksy variant');
+ assert.equal(booksyServiceBookingUrl('gold-facial','en'),'https://booksy.com/en-us/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton?do=open-widget&variantId=22956233#ba_s=jld_1');
+ assert.equal(booksyServiceBookingUrl('gold-facial','es'),'https://booksy.com/es-us/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton?do=open-widget&variantId=22956233#ba_s=jld_1');
+ assert.equal(booksyServiceBookingUrl('diamond-facial','en'),'https://booksy.com/en-us/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton?do=open-widget&variantId=22895725#ba_s=jld_1');
+ assert.equal(booksyServiceBookingUrl('waxing-brazilian','en'),null);
+ for(const slug of [
+  'body-sculpting-one-area-4','body-sculpting-one-area-8',
+  'body-sculpting-multiple-areas-4','body-sculpting-multiple-areas-8',
+  'waxing-brazilian','waxing-bikini','ionic-foot-detox-2','body-wrapping',
+  'celebration-glow-experience','clear-confidence-acne-bootcamp',
+  'radiance-renewal-pigment-program','collagen-renewal-elite-4','collagen-renewal-elite-6',
+ ]) {
+  assert.equal(booksyServiceFor(slug),undefined,`${slug} is blocked and must keep the phone fallback`);
+ }
 });
 test('the Maison route is a contact page with the client copy, not a story page', async () => {
  const Page=load(path.join(root,'app/[locale]/maison/page.tsx')).default;

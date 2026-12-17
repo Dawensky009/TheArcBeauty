@@ -86,6 +86,8 @@ La narrative inventée (« founded on a simple belief », « Every ritual is per
 
 ## Réservation
 
+> **Mise à jour du 2026-12-16 :** la réservation en ligne passe désormais par **Booksy** (`lib/booksy-catalog.ts`, `components/commerce/booking-embed.tsx`). Square est conservé uniquement pour le paiement des produits et cartes cadeaux. La section ci-dessous décrit l'ancien branchement Square et n'est plus le comportement actif du site ; voir `docs/booksy-catalog-import.md` et `docs/booksy-assessment.md` pour l'état Booksy (39 soins ajoutés, 13 en repli téléphone, prépaiement Booksy indisponible tant que le compte n'est pas vérifié).
+
 - La réservation se fait dans le **flow Square hébergé**. L'iframe et le widget officiel ne s'affichent pas de façon fiable : écran de chargement bloqué en test, stockage tiers bloqué sur Safari, et Square recommande lui-même d'ouvrir le flow dans un nouvel onglet. La page `/book` et les fiches de soin affichent donc un panneau avec un bouton « Continue to Square / Continuar en Square » qui ouvre le site de réservation publié dans un nouvel onglet.
 - Le prépaiement est configuré dans Square, pas dans le site : le compte de Patricia est en `all_clients_required` (100 % du soin à la réservation), avec Apple Pay et Google Pay. Square gère le paiement, la confirmation et le calendrier. Aucun montant n'est saisi ni recalculé côté site.
 - Les trois règles essentielles (annulation 24 h, absence, tolérance 10 min) restent affichées sous le panneau, avec le texte exact de Patricia. La politique complète reste sur la page, dans un bloc repliable, et sur `/terms`.

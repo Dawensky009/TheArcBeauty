@@ -1,5 +1,7 @@
 # Square : checklist de mise en production
 
+> **Mise à jour du 2026-12-16 :** le site ne remet plus les réservations à Square. La prise de rendez-vous se fait sur **Booksy** ; Square reste utilisé pour le paiement des produits et des cartes cadeaux. Ce document est conservé comme archive de la configuration Square Appointments ; ne pas suivre ses étapes de test de réservation Square. Voir `docs/booksy-catalog-import.md` et `docs/booksy-assessment.md`.
+
 ## Ce qui fonctionne déjà
 
 - Le site n'intègre plus l'iframe Square (écran de chargement bloqué). `/book` et chaque fiche de soin ouvrent le site de réservation Square dans un nouvel onglet.

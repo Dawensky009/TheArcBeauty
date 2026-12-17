@@ -7,7 +7,7 @@ import { loc } from "@/lib/utils";
 import { treatmentPrice, treatmentDuration } from "@/lib/treatment-display";
 import { Placeholder } from "@/components/visual/placeholder";
 import { treatmentImage } from "@/lib/images";
-import { squareBookingUrl, squareServiceBookingUrl, squareServiceFor } from "@/lib/square-catalog";
+import { booksyServiceBookingUrl } from "@/lib/booksy-catalog";
 import { ButtonLink } from "@/components/ui/button";
 import { BookingEmbed } from "@/components/commerce/booking-embed";
 import { BookingPolicy } from "@/components/commerce/booking-policy";
@@ -46,10 +46,8 @@ export default async function TreatmentDetail({
   if (!t) notFound();
   const dict = getDictionary(locale);
   const l = locale as Locale;
-  const isInSquare = Boolean(squareServiceFor(t.slug));
-  const bookingUrl = squareBookingUrl();
-  const canBookOnline = Boolean(bookingUrl) && isInSquare;
-  const serviceBookingUrl = squareServiceBookingUrl(t.slug);
+  const serviceBookingUrl = booksyServiceBookingUrl(t.slug, l);
+  const canBookOnline = Boolean(serviceBookingUrl);
   const related = getTreatments()
     .filter((x) => x.category === t.category && x.slug !== t.slug)
     .slice(0, 4);
@@ -185,7 +183,7 @@ export default async function TreatmentDetail({
               </p>
             )}
           </div>
-          <div className="mb-8"><BookingEmbed dict={dict} treatmentSlug={t.slug} /></div>
+          <div className="mb-8"><BookingEmbed dict={dict} locale={l} treatmentSlug={t.slug} /></div>
           <details className="group rounded-card border border-line bg-cream">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-obsidian lg:px-7 [&::-webkit-details-marker]:hidden">
               {dict.booking.fullPolicy}

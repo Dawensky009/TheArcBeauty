@@ -181,7 +181,7 @@
     "benefits": "Beneficios",
     "bookTitle": "Reserva tu cita",
     "package": "Paquete",
-    "bookSubtitle": "Elige tu servicio y tu hora en Square. El pago se realiza al confirmar."
+    "bookSubtitle": "Elige tu servicio, fecha y hora en Booksy para reservar tu cita."
   },
   "giftCards": {
     "eyebrow": "El regalo del glow",
@@ -199,10 +199,10 @@
     "call": "Llamar para reservar",
     "beforeTitle": "Antes de reservar",
     "fullPolicy": "Leer la política de reserva completa",
-    "bookOnSquare": "Reserva en Square",
-    "bookOnSquareBody": "Elige tu servicio, fecha y hora en nuestro calendario seguro de Square. Terminarás tu reserva y tu pago en Square.",
-    "continueToSquare": "Continuar en Square",
-    "secureNote": "Reserva y pago seguros gestionados por Square"
+    "bookOnBooksy": "Reserva en Booksy",
+    "bookOnBooksyBody": "Elige tu servicio, fecha y hora en nuestro calendario seguro de Booksy. Terminarás tu reserva en Booksy.",
+    "continueToBooksy": "Continuar en Booksy",
+    "secureNote": "Reserva segura gestionada por Booksy"
   },
   "checkout": {
     "title": "Pago",
