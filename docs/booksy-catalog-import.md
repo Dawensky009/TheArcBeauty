@@ -128,7 +128,53 @@ Local verification results:
 Remaining before launch:
 
 - Deploy the site change (the current Vercel deployment still hands off to Square).
-- Patricia's Booksy verification, paid plan and Mobile Payments/Deposits setup.
+- Patricia's Booksy verification and Mobile Payments/Deposits setup (subscription paid and active since 2026-12-19; payment card on file expires 12/26).
 - Decision on Diamond Facial (`$240 / 75 min` site vs `$250 / 1h30` Booksy; the site currently links to the existing Booksy service with the mismatch still visible).
 - Copy of Patricia's cancellation/no-show policy into Booksy and confirmation of service tax treatment.
 - Confirmation on adding the 13 blocked treatments once their prices, durations and package structure are confirmed.
+
+## Website copy update: Booksy account requirement (2026-12-23)
+
+- A signed-out live test confirmed that every online booking needs a Booksy client account: after choosing the Gold Facial slot and pressing Continue, Booksy shows "Get started" with email, Google, Facebook and Apple options and no guest option.
+- `/book`, mapped treatment pages and the shared booking panel now state that booking opens on Booksy in a new tab and requires a free Booksy account to confirm. A "Prefer to book by phone?" link with the studio number sits next to the booking note.
+- The site still promises no prepayment or deposit; the subscription is active (paid 2026-12-19) but the account is still not verified for payments.
+- No account, booking or payment was created during the test.
+
+## New services: Botanical Foot Wellness, packages and Men's Services (2026-12-25)
+
+Patricia supplied a new catalog: two botanical foot treatments, three packages and three Men's Services. They were added to Booksy Biz (business `1923370`) and to the website on 2026-12-25. The Booksy account now lists 50 services (42 before + 8).
+
+### Categories
+
+- Created two Booksy service categories: `Botanical Foot Wellness & Revitalization` (ID `691996`) and `Men's Services` (ID `691997`).
+- The three packages went into the existing `Packages & Programs` category (ID `688742`), which was empty until now.
+- The website adds the same two category labels after the existing 12 (14 categories total), plus the foot category tagline `Holistic Care • Organic Herbs • Deep Hydration` and its intro paragraph from the supplied catalog. `Men's Services` has no supplied intro.
+- ES pages mirror the English copy for the new categories, services and details until Patricia supplies translations. Existing UI labels (Precio, Duración, Qué incluye, Ideal para, Nota profesional) stay in Spanish.
+
+### Added services
+
+| Website treatment | Booksy category (ID) | Booksy price | Website duration | Booksy duration | Booksy service type | Booksy service ID | Booksy variant ID |
+| --- | --- | ---: | --- | --- | --- | ---: | ---: |
+| Botanical Foot Revival | Botanical Foot Wellness & Revitalization (`691996`) | $85.00 | 45 min | 45 min | Unassigned | 13837422 | 23014453 |
+| The Arc Signature Foot Revitalization | Botanical Foot Wellness & Revitalization (`691996`) | $165.00 | 75 min | 75 min | Unassigned | 13837458 | 23014492 |
+| The Head-to-Toe Reset | Packages & Programs (`688742`) | $350.00 | 120 min | 120 min | Unassigned | 13837459 | 23014493 |
+| The Sculpt & Silky Ritual | Packages & Programs (`688742`) | $449.00 | 120 min | 120 min | Unassigned | 13837486 | 23014522 |
+| The Beauty & Brightness Duo | Packages & Programs (`688742`) | $259.00 | 90 min | 90 min | Unassigned | 13837487 | 23014523 |
+| The Gentleman's VIP Skin & Scalp Reset | Men's Services (`691997`) | $650.00 | 180 min | 180 min | Unassigned | 13837488 | 23014524 |
+| Beard Revival | Men's Services (`691997`) | $195.00 | 60–75 min | 75 min | Beard Grooming | 13837490 | 23014526 |
+| The Crown Experience | Men's Services (`691997`) | $350.00 | 60 min | 60 min | Scalp Treatment | 13837513 | 23014549 |
+
+### Choices for this batch
+
+- Every new service has a fixed price and uses the `$50` fixed prepayment under No-Show Protection (`{"type":"PP","payment_amount":50}`), selected in the service form. No other deposit rule was created or edited. After the batch, the No-Show Protection page lists `Deposit · 50 USD — 37 Services` (29 before + 8), alongside the two pre-existing rules (`Deposit · 100 USD — 1 Service`, `Deposit · 100% — 11 Services`).
+- They are standard services, not Combo Services. Each package is its own Booksy service, and its description lists the component services.
+- `Beard Revival`: the website displays the supplied `60–75 min` range (`durationMin: 60`, `durationMaxMin: 75`); Booksy uses the fixed 75-minute duration, still at `$195`.
+- `The Crown Experience`: the supplied "Ideal for" text and "Professional note" are kept verbatim. The website shows the former under `Best for` / `Ideal para` and the latter in a separate `Professional note` / `Nota profesional` block.
+- Booksy descriptions: main paragraph, then `Includes:` with `•` bullet lines, then `Perfect for:` / `Ideal for:` / `Professional note:` lines where supplied. All prices are `Fixed`, staff is Patricia (`1893274`), online self-booking is on, the booking interval is `0h / 15min`, and the account default tax rate was left untouched (the form showed `7%`).
+- The three packages are bundled single appointments, not multi-session programs: the website sets `isPackage: true` without a `sessions` count, so prices and durations show without a `/ session` suffix. The Men's Services are not packages.
+
+### Verification
+
+- Booksy Biz service list: all 8 services appear with their descriptions. The create responses confirmed name, category ID, price, duration, 15-minute interval, staff Patricia and the `$50` no-show protection.
+- Public profile (`https://booksy.com/en-us/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton`): renders the `Packages & Programs` (3 services), `Botanical Foot Wellness & Revitalization` (2 services) and `Men's Services` (3 services) groups with the prices and durations above; the JSON-LD offers and `variantId` deep links match the table.
+- Website: `lib/booksy-catalog.ts` now maps 48 treatments (40 before + 8). `lib/data.ts` and `lib/patricia-treatments.ts` hold the 8 new entries (61 treatments, 14 categories). `lib/treatment-display.ts` displays a `durationMaxMin` range. `npm test` (39/39), `npx tsc --noEmit` and `npm run build` pass locally; `npm run lint` still reports only pre-existing errors in untouched files (`nav.tsx`, `cart.tsx`, `count-up.tsx`, `scripts/build-square-import.mjs`). Local `next start` checks returned 200 for the 16 new treatment pages and both catalog pages, with the exact Booksy deep links and English copy mirrored on ES. No commit or deploy was made.

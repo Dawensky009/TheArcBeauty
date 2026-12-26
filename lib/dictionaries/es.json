@@ -179,9 +179,10 @@
     "includes": "Qué incluye",
     "bestFor": "Ideal para",
     "benefits": "Beneficios",
+    "professionalNote": "Nota profesional",
     "bookTitle": "Reserva tu cita",
     "package": "Paquete",
-    "bookSubtitle": "Elige tu servicio, fecha y hora en Booksy para reservar tu cita."
+    "bookSubtitle": "Elige tu servicio, fecha y hora en Booksy. La reserva se abre en una pestaña nueva y requiere una cuenta gratuita de Booksy para confirmar."
   },
   "giftCards": {
     "eyebrow": "El regalo del glow",
@@ -200,9 +201,11 @@
     "beforeTitle": "Antes de reservar",
     "fullPolicy": "Leer la política de reserva completa",
     "bookOnBooksy": "Reserva en Booksy",
-    "bookOnBooksyBody": "Elige tu servicio, fecha y hora en nuestro calendario seguro de Booksy. Terminarás tu reserva en Booksy.",
+    "bookOnBooksyBody": "Elige tu servicio, fecha y hora en nuestro calendario de Booksy. Terminarás tu reserva en Booksy.",
+    "accountNote": "Se abre Booksy en una pestaña nueva. Necesitas una cuenta gratuita de Booksy (correo, Google, Apple o Facebook) para confirmar tu cita.",
     "continueToBooksy": "Continuar en Booksy",
-    "secureNote": "Reserva segura gestionada por Booksy"
+    "secureNote": "Reserva segura gestionada por Booksy",
+    "preferPhone": "¿Prefieres reservar por teléfono?"
   },
   "checkout": {
     "title": "Pago",

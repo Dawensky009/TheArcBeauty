@@ -2,7 +2,9 @@
  * Booksy catalog snapshot for booking hand-off.
  *
  * Source of truth: Booksy Biz account 1923370 (The Arc Beauty Services),
- * read on 2026-12-16 after importing the website catalog. The public profile
+ * read on 2026-12-16 after importing the website catalog, and extended on
+ * 2026-12-25 with the Botanical Foot Wellness & Revitalization, package and
+ * Men's Services entries. The public profile
  * and widget are hosted by Booksy; this file only maps one website treatment
  * slug to the Booksy variant that the widget should open. Keep it in sync
  * when Patricia changes prices, durations or services in Booksy.
@@ -75,6 +77,17 @@ export const BOOKSY_SERVICES: BooksyService[] = [
   { slug: "back-hydrafacial", name: "Back HydraFacial", serviceId: 13785241, variantId: 22956382 },
   // Pre-existing Booksy service. Website price/duration still differ (see header).
   { slug: "diamond-facial", name: "Diamond facial", serviceId: 13731067, variantId: 22895725 },
+  // Added to Booksy on 2026-12-25 (Botanical Foot Wellness & Revitalization,
+  // Packages & Programs and Men's Services). Fixed site prices, $50 deposit,
+  // staff Patricia. Beard Revival is 60–75 min on the site and 75 min in Booksy.
+  { slug: "botanical-foot-revival", name: "Botanical Foot Revival", serviceId: 13837422, variantId: 23014453 },
+  { slug: "arc-signature-foot-revitalization", name: "The Arc Signature Foot Revitalization", serviceId: 13837458, variantId: 23014492 },
+  { slug: "head-to-toe-reset", name: "The Head-to-Toe Reset", serviceId: 13837459, variantId: 23014493 },
+  { slug: "sculpt-silky-ritual", name: "The Sculpt & Silky Ritual", serviceId: 13837486, variantId: 23014522 },
+  { slug: "beauty-brightness-duo", name: "The Beauty & Brightness Duo", serviceId: 13837487, variantId: 23014523 },
+  { slug: "gentlemans-vip-skin-scalp-reset", name: "The Gentleman's VIP Skin & Scalp Reset", serviceId: 13837488, variantId: 23014524 },
+  { slug: "beard-revival", name: "Beard Revival", serviceId: 13837490, variantId: 23014526 },
+  { slug: "crown-experience", name: "The Crown Experience", serviceId: 13837513, variantId: 23014549 },
 ];
 
 export const booksyServiceFor = (slug: string) =>

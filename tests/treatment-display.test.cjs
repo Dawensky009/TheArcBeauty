@@ -20,3 +20,10 @@ test('unknown duration is not invented and package duration is per session', () 
   assert.equal(treatmentDuration({ price: 850, durationMin: 90, sessions: 4 }, 'es'), '90 min / sesión');
   assert.equal(treatmentDuration({ price: 160, durationMin: 60 }, 'en'), '60 min');
 });
+test('a listed duration range shows both bounds and ignores an invalid upper bound', () => {
+  assert.equal(treatmentDuration({ price: 195, durationMin: 60, durationMaxMin: 75 }, 'en'), '60–75 min');
+  assert.equal(treatmentDuration({ price: 195, durationMin: 60, durationMaxMin: 75 }, 'es'), '60–75 min');
+  assert.equal(treatmentDuration({ price: 195, durationMin: 60, durationMaxMin: 60 }, 'en'), '60 min');
+  assert.equal(treatmentDuration({ price: 195, durationMin: 60, durationMaxMin: null }, 'en'), '60 min');
+  assert.equal(treatmentDuration({ price: 195, durationMin: 60, durationMaxMin: 45 }, 'en'), '60 min');
+});

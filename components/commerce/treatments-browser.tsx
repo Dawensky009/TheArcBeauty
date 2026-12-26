@@ -13,6 +13,8 @@ export interface TreatmentGroup {
   key: string;
   label: string;
   intro: string | null;
+  /** Optional one-line category tagline, shown above the heading. */
+  tagline?: string | null;
 }
 
 /**
@@ -217,6 +219,9 @@ export function TreatmentsBrowser({
               return (
                 <section key={group.key} className="scroll-mt-64">
                   <div className="mb-10 border-b border-line pb-5">
+                    {group.tagline && (
+                      <p className="eyebrow mb-3 text-gold-ink">{group.tagline}</p>
+                    )}
                     <div className="flex items-end justify-between">
                       <h2 className="font-display text-3xl md:text-4xl">
                         {group.label}
@@ -257,6 +262,9 @@ export function TreatmentsBrowser({
 
             {activeGroup && !searching && (
               <div className="mb-8">
+                {activeGroup.tagline && (
+                  <p className="eyebrow mb-3 text-gold-ink">{activeGroup.tagline}</p>
+                )}
                 <h2 className="font-display text-3xl md:text-4xl">
                   {activeGroup.label}
                 </h2>

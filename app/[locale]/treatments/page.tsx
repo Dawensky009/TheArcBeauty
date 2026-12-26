@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
-import { getTreatments, treatmentCategoryLabels, treatmentCategoryIntros } from "@/lib/data";
+import { getTreatments, treatmentCategoryLabels, treatmentCategoryIntros, treatmentCategoryTaglines } from "@/lib/data";
 import { loc } from "@/lib/utils";
 import { PageHero } from "@/components/ui/page-hero";
 import { TreatmentsBrowser } from "@/components/commerce/treatments-browser";
@@ -16,13 +16,15 @@ export default async function TreatmentsPage({
   const l = locale as Locale;
   const all = getTreatments();
 
-  const groups = Object.entries(treatmentCategoryLabels).map(([key, label]) => ({
-    key,
-    label: loc(label, l),
-    intro: treatmentCategoryIntros[key as keyof typeof treatmentCategoryIntros]
-      ? loc(treatmentCategoryIntros[key as keyof typeof treatmentCategoryIntros]!, l)
-      : null,
-  }));
+  const groups = Object.entries(treatmentCategoryLabels).map(([key, label]) => {
+    const kind = key as keyof typeof treatmentCategoryLabels;
+    return {
+      key,
+      label: loc(label, l),
+      intro: treatmentCategoryIntros[kind] ? loc(treatmentCategoryIntros[kind]!, l) : null,
+      tagline: treatmentCategoryTaglines[kind] ? loc(treatmentCategoryTaglines[kind]!, l) : null,
+    };
+  });
 
   return (
     <>

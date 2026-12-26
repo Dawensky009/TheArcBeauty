@@ -119,9 +119,23 @@ Booksy is a booking, payments and client-management platform, not a website buil
 5. Are services taxable in Florida? Booksy currently has them as Tax Free while the old Square setup applied 7%.
 6. Is she comfortable that clients must create or sign in to a Booksy account before booking?
 
+## Addendum: subscription paid, account requirement and embed test (2026-12-19 to 2026-12-23)
+
+- Subscription verified 2026-12-19: Booksy Biz shows `Active`; invoice `1923370/2026/12` PAID $34.99 by credit card, issued Dec 19, 2026 for Dec 19 to Jan 19; next payment Jan 19, 2027; no overdue payments. Card on file `**** 9290` expires 12/2026, so it needs updating before the January renewal.
+- Payments & Checkout still shows `Not Verified`: Stripe onboarding (identity and bank) has not been started; Mobile Payments, No-Show Protection/Deposits and Card Reader remain unavailable.
+- Live booking test (2026-12-22) from the Gold Facial deep link in a fresh signed-out browser: selected 12:15 PM, clicked Continue, and reached "Get started - Create an account or log in to book and manage your appointments" with email, Google, Facebook and Apple options. No guest or skip option appeared. Stopped before entering an email or confirming; no account, booking or payment was created.
+- Official Booksy widget script test (2026-12-23): `mode=dialog` only renders a "BOOK NOW" badge that redirects to the public profile; `mode=inline` embeds the older `widget-2021` iframe. Inline works in EN/ES and on mobile with CSS overrides, but needs an undocumented `variantId` append for service preselection, shows the old "Powered by Booksy" bar, keeps the same account wall and is not the maintained widget. Decision: keep the official deep-link hand-off in a new tab.
+- Site copy now states that booking opens on Booksy in a new tab and requires a free Booksy account (email, Google, Apple or Facebook) to confirm, with a "Prefer to book by phone?" link next to the phone number. It still makes no prepayment or deposit promise.
+
 ## Evidence and limits
 
 - All Booksy Biz observations come from pages rendered in Patricia's logged-in session on 2026-12-16. Settings were not modified.
 - The widget test stopped at the account login wall; no client account was created and no appointment was booked. Deposit and prepayment behavior inside the client checkout is therefore based on Booksy documentation plus the account's unverified payments state, not on a completed booking.
 - Fees and plan prices come from Booksy public pages and the in-account checkout; final amounts may vary with tax or plan changes.
 - No credentials are stored in this repository.
+
+## Addendum: new foot, package and men's services (2026-12-25)
+
+- Eight new services from Patricia's new catalog were added to Booksy (two Botanical Foot Wellness & Revitalization treatments, three Packages & Programs, three Men's Services), each mapped on the website. The full table, Booksy service/variant IDs and settings are in `docs/booksy-catalog-import.md`.
+- Each new service uses the `$50` fixed no-show deposit rule chosen for this batch; the No-Show Protection page now lists `Deposit · 50 USD — 37 Services`.
+- The Booksy account is now verified for payments: Mobile Payments, the `$50` / `$100` / `100%` deposit rules and the aligned cancellation policy are active. The earlier "not verified" notes above describe the account state on 2026-12-16 to 2026-12-23 and are kept as history.

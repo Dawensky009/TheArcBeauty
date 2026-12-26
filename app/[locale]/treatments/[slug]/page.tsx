@@ -152,6 +152,15 @@ export default async function TreatmentDetail({
                 </div>
               )}
 
+              {t.professionalNote && (
+                <div className="mt-7 rounded-card border border-line bg-silk/50 p-5">
+                  <p className="eyebrow text-stone">{dict.treatment.professionalNote}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-obsidian/85">
+                    {loc(t.professionalNote, l)}
+                  </p>
+                </div>
+              )}
+
               {serviceBookingUrl ? (
                 <ButtonLink
                   href={serviceBookingUrl}

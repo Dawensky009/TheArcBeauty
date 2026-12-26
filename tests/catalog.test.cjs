@@ -45,6 +45,19 @@ const expected = [
   ['collagen-renewal-elite-6',1700,null,'packages',6],
   ['luxury-back-facial',185,45,'signature'],
 ];
+// Botanical Foot Wellness & Revitalization, packages and Men's Services added
+// 2026-12-25. ES pages mirror the English copy until Patricia translates.
+const newCatalog = [
+  // slug, price, durationMin, durationMaxMin, category, includes count
+  ['botanical-foot-revival',85,45,null,'foot-wellness',6],
+  ['arc-signature-foot-revitalization',165,75,null,'foot-wellness',11],
+  ['head-to-toe-reset',350,120,null,'packages',3],
+  ['sculpt-silky-ritual',449,120,null,'packages',2],
+  ['beauty-brightness-duo',259,90,null,'packages',2],
+  ['gentlemans-vip-skin-scalp-reset',650,180,null,'mens-services',3],
+  ['beard-revival',195,60,75,'mens-services',2],
+  ['crown-experience',350,60,null,'mens-services',2],
+];
 test('all unambiguous document entries have exact prices, times, categories and sessions', () => {
   for (const [slug, price, durationMin, category, sessions] of expected) {
     const item = data.getTreatment(slug);
@@ -58,7 +71,7 @@ test('all unambiguous document entries have exact prices, times, categories and 
     assert.ok(data.treatmentCategoryLabels[category]);
     if (sessions > 1 || category === 'packages') assert.equal(item.isPackage,true,slug);
   }
-  assert.equal(data.treatments.length, 12 + expected.length);
+  assert.equal(data.treatments.length, 12 + expected.length + newCatalog.length);
   assert.equal(new Set(data.treatments.map(t => t.slug)).size, data.treatments.length);
   assert.equal(data.getTreatment('brightening-back').priceFrom, true);
   assert.equal(data.treatments.filter(t => /lamination/i.test(t.name.en) && /tint/i.test(t.name.en)).length,1);
@@ -101,6 +114,60 @@ test('existing treatments remain byte-for-byte equivalent as data', () => {
     assert.deepEqual(data.getTreatment(old.slug), expected, old.slug);
   }
 });
+test("the Botanical Foot, package and Men's Services catalog matches the supplied list", () => {
+  for (const [slug, price, durationMin, durationMaxMin, category, includesCount] of newCatalog) {
+    const item = data.getTreatment(slug);
+    assert.ok(item, `missing ${slug}`);
+    assert.deepEqual(
+      [item.price, item.durationMin, item.durationMaxMin ?? null, item.category, item.includes?.length],
+      [price, durationMin, durationMaxMin, category, includesCount],
+      slug,
+    );
+    assert.equal(item.bookingOnly, true, slug);
+    assert.equal(item.isPackage === true, category === 'packages', `${slug} package flag`);
+    assert.ok(data.treatmentCategoryLabels[category], `${slug} category label`);
+    // Untranslated new copy stays in English on ES pages until Patricia translates.
+    for (const field of ['name', 'tagline', 'description']) {
+      assert.ok(item[field].en && item[field].es, `${slug} ${field}`);
+      assert.equal(item[field].en, item[field].es, `${slug} ${field} must mirror English until translated`);
+    }
+    for (const entry of [...item.includes, ...(item.bestFor ?? [])]) {
+      assert.ok(entry.en && entry.es, `${slug} detail entry`);
+      assert.equal(entry.en, entry.es, `${slug} detail entry must mirror English until translated`);
+    }
+  }
+  assert.deepEqual(data.treatmentCategoryLabels['foot-wellness'], {
+    en: 'Botanical Foot Wellness & Revitalization',
+    es: 'Botanical Foot Wellness & Revitalization',
+  });
+  assert.deepEqual(data.treatmentCategoryLabels['mens-services'], {
+    en: "Men's Services",
+    es: "Men's Services",
+  });
+  assert.equal(data.treatmentCategoryTaglines['foot-wellness'].en, 'Holistic Care • Organic Herbs • Deep Hydration');
+  assert.equal(
+    data.treatmentCategoryIntros['foot-wellness'].en,
+    'Give your feet the attention they deserve. Our botanical wellness treatments combine freshly steeped organic herbs, soothing warmth, and nourishing skincare to refresh tired feet and restore softness.',
+  );
+  assert.equal(data.treatmentCategoryIntros['mens-services'], undefined);
+  const revival = data.getTreatment('botanical-foot-revival');
+  assert.equal(revival.tagline.en, 'Refresh. Hydrate. Revive.');
+  assert.deepEqual(revival.bestFor.map((b) => b.en), ['Tired feet, dry skin, and everyday self-care.']);
+  const signature = data.getTreatment('arc-signature-foot-revitalization');
+  assert.equal(signature.tagline.en, 'Our Ultimate Luxury Foot Wellness Experience');
+  assert.ok(signature.includes.some((inc) => inc.en === 'A cup of organic herbal tea'));
+  const beard = data.getTreatment('beard-revival');
+  assert.deepEqual([beard.durationMin, beard.durationMaxMin], [60, 75]);
+  const crown = data.getTreatment('crown-experience');
+  assert.deepEqual(crown.bestFor.map((b) => b.en), [
+    'Men and women experiencing dry or flaky scalp, excess oil, product buildup, razor bumps, or ingrown hairs from head shaving.',
+  ]);
+  assert.equal(
+    crown.professionalNote.en,
+    'This treatment is best for intact, non-inflamed skin. Active infections, open sores, severe scalp irritation, or suspected inflammatory scalp conditions should be evaluated before exfoliation. The service removes buildup but does not medically detoxify follicles or cure hair loss, dandruff, or folliculitis.',
+  );
+  assert.equal(crown.professionalNote.es, crown.professionalNote.en);
+});
 test('every Square-mapped site treatment mirrors the Square catalog snapshot', () => {
   const { SQUARE_SERVICES } = load('lib/square-catalog.ts');
   const mapped = SQUARE_SERVICES.filter((service) => service.siteSlug);
@@ -135,18 +202,24 @@ test('mapped treatments deep-link to their exact Square service', () => {
     'a treatment that is not in Square must not get a Square link',
   );
 });
-test('the Square import plan accounts for every site treatment exactly once', () => {
+test('the Square import plan accounts for every original catalog treatment exactly once', () => {
   const plan = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'docs/square-services-import.json'), 'utf8'),
   );
-  assert.equal(plan.services.length, data.treatments.length);
+  // The plan was generated on 2026-12-09 for the 53 treatments of that catalog.
+  // Booking moved to Booksy on 2026-12-16; the eight foot, package and men's
+  // services added on 2026-12-25 are Booksy-only (Square stays for products
+  // and gift cards), so they are not part of this historic import plan.
+  const booksyOnly = new Set(newCatalog.map(([slug]) => slug));
+  const planned = data.treatments.filter((treatment) => !booksyOnly.has(treatment.slug));
+  assert.equal(plan.services.length, planned.length);
   assert.deepEqual(
     plan.services.map((service) => service.siteSlug).sort(),
-    data.treatments.map((treatment) => treatment.slug).sort(),
+    planned.map((treatment) => treatment.slug).sort(),
   );
   assert.equal(
     plan.counts.mapped + plan.counts.create + plan.counts.needsInfo,
-    data.treatments.length,
+    planned.length,
   );
   for (const service of plan.services) {
     const treatment = data.getTreatment(service.siteSlug);

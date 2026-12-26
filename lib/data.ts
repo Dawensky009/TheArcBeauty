@@ -38,13 +38,17 @@ export interface Treatment {
   description: Localized;
   price: number | null;
   durationMin: number | null;
+  /** Upper bound when a service is listed as a range (e.g. 60–75 min). */
+  durationMaxMin?: number | null;
   priceFrom?: boolean;
   sessions?: number;
   bookingOnly?: boolean;
-  category: "signature" | "advanced" | "hydrafacial" | "body-sculpting" | "waxing" | "brightening" | "consultation" | "foot-detox" | "ear-candling" | "teeth-whitening" | "body-wrapping" | "packages";
+  category: "signature" | "advanced" | "hydrafacial" | "body-sculpting" | "waxing" | "brightening" | "consultation" | "foot-detox" | "ear-candling" | "teeth-whitening" | "body-wrapping" | "packages" | "foot-wellness" | "mens-services";
   includes?: Localized[];
   bestFor?: Localized[];
   benefits?: Localized[];
+  /** Suitability or safety note shown separately from the sales copy. */
+  professionalNote?: Localized;
   depositPct?: number;
   tone: Tone;
   isPackage?: boolean;
@@ -284,6 +288,14 @@ export const treatmentCategoryLabels: Record<Treatment['category'], { en: string
   packages: { en: "Packages & Programs", es: "Paquetes y programas" },
   consultation: { en: "Consultation", es: "Consulta" },
   "ear-candling": { en: "Ear Candling", es: "Conos de cera para oídos" },
+  // New services stay in English on the ES pages until Patricia supplies translations.
+  "foot-wellness": { en: "Botanical Foot Wellness & Revitalization", es: "Botanical Foot Wellness & Revitalization" },
+  "mens-services": { en: "Men's Services", es: "Men's Services" },
+};
+
+/* Optional one-line category taglines, shown above the category heading. */
+export const treatmentCategoryTaglines: Partial<Record<Treatment['category'], Localized>> = {
+  "foot-wellness": { en: "Holistic Care • Organic Herbs • Deep Hydration", es: "Holistic Care • Organic Herbs • Deep Hydration" },
 };
 
 /* Category introductions from PATRICIA-2.docx, translated. */
@@ -303,6 +315,10 @@ export const treatmentCategoryIntros: Partial<Record<Treatment['category'], Loca
   packages: {
     en: "At The Arc Beauty Services, we believe healthy skin is achieved through consistency, not one-time treatments. Our corrective programs are designed to deliver progressive, long-term improvements using professional treatments, customized home care recommendations, and ongoing skin evaluations.",
     es: "En The Arc Beauty Services creemos que una piel sana se consigue con constancia, no con tratamientos aislados. Nuestros programas correctivos están diseñados para lograr mejoras progresivas y duraderas mediante tratamientos profesionales, recomendaciones personalizadas de cuidado en casa y evaluaciones continuas de la piel.",
+  },
+  "foot-wellness": {
+    en: "Give your feet the attention they deserve. Our botanical wellness treatments combine freshly steeped organic herbs, soothing warmth, and nourishing skincare to refresh tired feet and restore softness.",
+    es: "Give your feet the attention they deserve. Our botanical wellness treatments combine freshly steeped organic herbs, soothing warmth, and nourishing skincare to refresh tired feet and restore softness.",
   },
 };
 

@@ -64,11 +64,24 @@ const programDetails: Partial<Record<string, Pick<Treatment, "bestFor" | "benefi
     bestFor: [text("Men and women with back breakouts, congestion, dryness or rough skin", "Hombres y mujeres con brotes en la espalda, congestión, sequedad o piel áspera")],
   },
 };
+type ServiceExtra = Partial<
+  Pick<
+    Treatment,
+    | "sessions"
+    | "isPackage"
+    | "priceFrom"
+    | "includes"
+    | "tagline"
+    | "durationMaxMin"
+    | "bestFor"
+    | "professionalNote"
+  >
+>;
 const service = (
   slug: string, nameEn: string, nameEs: string, price: number | null,
   durationMin: number | null, category: Treatment["category"],
   descriptionEn: string, descriptionEs: string,
-  extra: Partial<Pick<Treatment, "sessions" | "isPackage" | "priceFrom" | "includes">> = {},
+  extra: ServiceExtra = {},
 ): Treatment => ({
   slug, name: text(nameEn, nameEs), tagline: text(nameEn, nameEs),
   description: text(descriptionEn, descriptionEs), price, durationMin,
@@ -178,4 +191,108 @@ export const patriciaTreatments: Treatment[] = [
     description: { en: "Discuss your skin concerns, goals, suitable treatments and home-care routine from home. Contact us to confirm the consultation price.", es: "Desde casa, conversa sobre tus inquietudes, objetivos, tratamientos adecuados y rutina de cuidado de la piel. Contáctanos para confirmar el precio de la consulta." },
     price: null, durationMin: 30, category: "consultation", tone: "sage", bookingOnly: true,
   },
+  /* -------- Botanical Foot Wellness & Revitalization (2026-12-25) -------- *
+   * Source: new catalog supplied by Patricia. The Spanish pages mirror the
+   * English copy until Patricia supplies translations. */
+  service(
+    "botanical-foot-revival", "Botanical Foot Revival", "Botanical Foot Revival", 85, 45, "foot-wellness",
+    "A soothing herbal experience created for tired feet and dry skin. Enjoy a relaxing botanical soak followed by gentle skin conditioning and deep hydration.",
+    "A soothing herbal experience created for tired feet and dry skin. Enjoy a relaxing botanical soak followed by gentle skin conditioning and deep hydration.",
+    {
+      tagline: text("Refresh. Hydrate. Revive.", "Refresh. Hydrate. Revive."),
+      includes: [
+        "20-minute organic herbal foot soak",
+        "Choice of peppermint & chamomile or rosemary & lavender",
+        "Gentle botanical foot cleansing",
+        "Hydrating foot and lower-leg mask",
+        "Warm steamed towel compress",
+        "Rich botanical moisturizing balm",
+      ].map((line) => text(line, line)),
+      bestFor: [text("Tired feet, dry skin, and everyday self-care.", "Tired feet, dry skin, and everyday self-care.")],
+    },
+  ),
+  service(
+    "arc-signature-foot-revitalization", "The Arc Signature Foot Revitalization", "The Arc Signature Foot Revitalization", 165, 75, "foot-wellness",
+    "Indulge in a premium botanical ritual designed to comfort tired feet, replenish moisture, and leave your skin feeling exceptionally soft and renewed.",
+    "Indulge in a premium botanical ritual designed to comfort tired feet, replenish moisture, and leave your skin feeling exceptionally soft and renewed.",
+    {
+      tagline: text("Our Ultimate Luxury Foot Wellness Experience", "Our Ultimate Luxury Foot Wellness Experience"),
+      includes: [
+        "20-minute customized organic herbal foot soak",
+        "Botanical foot and lower-leg cleansing",
+        "Gentle organic sugar exfoliation",
+        "Intensive botanical hydration mask",
+        "Warm paraffin foot cocoon",
+        "Collagen face mask",
+        "Botanical clays mask",
+        "LED light therapy",
+        "Steamed towel treatment",
+        "Rich botanical finishing balm",
+        "A cup of organic herbal tea",
+      ].map((line) => text(line, line)),
+      bestFor: [text("Deep hydration, tired feet, special occasions, and a luxurious wellness escape.", "Deep hydration, tired feet, special occasions, and a luxurious wellness escape.")],
+    },
+  ),
+  /* ---------------------- Packages (2026-12-25) ---------------------- *
+   * Bundled single appointments (not multi-session programs): no `sessions`
+   * count, so prices and durations show without a per-session suffix. */
+  service(
+    "head-to-toe-reset", "The Head-to-Toe Reset", "The Head-to-Toe Reset", 350, 120, "packages",
+    "Refresh your skin and unwind from head to toe with this relaxing self-care experience.",
+    "Refresh your skin and unwind from head to toe with this relaxing self-care experience.",
+    {
+      isPackage: true,
+      includes: ["Customized Facial", "Back Detox Treatment", "Ionic Foot Soak"].map((line) => text(line, line)),
+    },
+  ),
+  service(
+    "sculpt-silky-ritual", "The Sculpt & Silky Ritual", "The Sculpt & Silky Ritual", 449, 120, "packages",
+    "Combine targeted contouring with skin-smoothing body care for a luxurious finish.",
+    "Combine targeted contouring with skin-smoothing body care for a luxurious finish.",
+    {
+      isPackage: true,
+      includes: ["Non-Invasive Body Sculpting", "Full-Body Exfoliation & Hydrating Wrap"].map((line) => text(line, line)),
+    },
+  ),
+  service(
+    "beauty-brightness-duo", "The Beauty & Brightness Duo", "The Beauty & Brightness Duo", 259, 90, "packages",
+    "The perfect beauty refresh before weddings, vacations, birthdays, and special occasions.",
+    "The perfect beauty refresh before weddings, vacations, birthdays, and special occasions.",
+    {
+      isPackage: true,
+      includes: ["Silver Facial", "Professional Teeth Whitening"].map((line) => text(line, line)),
+    },
+  ),
+  /* ---------------------- Men's Services (2026-12-25) ---------------------- */
+  service(
+    "gentlemans-vip-skin-scalp-reset", "The Gentleman's VIP Skin & Scalp Reset", "The Gentleman's VIP Skin & Scalp Reset", 650, 180, "mens-services",
+    "A complete grooming and skincare experience designed for men who appreciate premium self-care.",
+    "A complete grooming and skincare experience designed for men who appreciate premium self-care.",
+    {
+      includes: ["Men's Scalp Detox", "Advanced Facial", "Back Detox Treatment"].map((line) => text(line, line)),
+    },
+  ),
+  // Website shows the range 60–75 min; Booksy is set to the 75-minute maximum.
+  service(
+    "beard-revival", "Beard Revival", "Beard Revival", 195, 60, "mens-services",
+    "A refined treatment that addresses razor bumps, ingrown hairs, and congested pores while promoting smoother, healthier-looking skin.",
+    "A refined treatment that addresses razor bumps, ingrown hairs, and congested pores while promoting smoother, healthier-looking skin.",
+    {
+      durationMaxMin: 75,
+      includes: ["Beard & Ingrown Hair Treatment", "Customized Gentleman's Facial"].map((line) => text(line, line)),
+    },
+  ),
+  service(
+    "crown-experience", "The Crown Experience", "The Crown Experience", 350, 60, "mens-services",
+    "Revitalize your scalp with our luxurious treatment featuring deep cleansing, organic detoxifying clays, gentle mechanical exfoliation, and moisture restoration. Designed to remove excess oil, dead skin cells, and product buildup while leaving the scalp feeling clean, refreshed, and hydrated.",
+    "Revitalize your scalp with our luxurious treatment featuring deep cleansing, organic detoxifying clays, gentle mechanical exfoliation, and moisture restoration. Designed to remove excess oil, dead skin cells, and product buildup while leaving the scalp feeling clean, refreshed, and hydrated.",
+    {
+      includes: ["Men's Scalp Detox", "LED Light Therapy"].map((line) => text(line, line)),
+      bestFor: [text("Men and women experiencing dry or flaky scalp, excess oil, product buildup, razor bumps, or ingrown hairs from head shaving.", "Men and women experiencing dry or flaky scalp, excess oil, product buildup, razor bumps, or ingrown hairs from head shaving.")],
+      professionalNote: text(
+        "This treatment is best for intact, non-inflamed skin. Active infections, open sores, severe scalp irritation, or suspected inflammatory scalp conditions should be evaluated before exfoliation. The service removes buildup but does not medically detoxify follicles or cure hair loss, dandruff, or folliculitis.",
+        "This treatment is best for intact, non-inflamed skin. Active infections, open sores, severe scalp irritation, or suspected inflammatory scalp conditions should be evaluated before exfoliation. The service removes buildup but does not medically detoxify follicles or cure hair loss, dandruff, or folliculitis.",
+      ),
+    },
+  ),
 ];

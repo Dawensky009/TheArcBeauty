@@ -129,7 +129,7 @@ test('the booking panel hands off to Booksy instead of embedding it', () => {
  assert.match(code,/rel="noopener noreferrer"/);
  for(const locale of ['en','es']) {
   const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
-  for(const key of ['bookOnBooksy','bookOnBooksyBody','continueToBooksy','secureNote','phoneOnlyTitle','phoneOnlyBody']) {
+  for(const key of ['bookOnBooksy','bookOnBooksyBody','accountNote','continueToBooksy','secureNote','preferPhone','phoneOnlyTitle','phoneOnlyBody']) {
    assert.ok(dict.booking[key], `missing booking.${key} in ${locale}`);
   }
   assert.ok(!('bookOnSquare' in dict.booking), `stale Square booking copy in ${locale}`);
@@ -138,6 +138,10 @@ test('the booking panel hands off to Booksy instead of embedding it', () => {
   assert.ok(html.includes('target="_blank"'), `Booksy must open in a new tab in ${locale}`);
   assert.ok(html.includes('rel="noopener noreferrer"'), `missing rel guard in ${locale}`);
   assert.ok(html.includes(dict.booking.continueToBooksy), `missing button label in ${locale}`);
+  assert.ok(html.includes(dict.booking.accountNote), `missing Booksy account note in ${locale}`);
+  assert.ok(html.includes(dict.booking.preferPhone), `missing phone alternative in ${locale}`);
+  assert.ok(html.includes('href="tel:+15615775953"'), `missing phone link in ${locale}`);
+  assert.ok(!/deposit|prepay|prepayment|depósito|pago por adelantado/i.test(html), `booking panel must not promise prepayment in ${locale}`);
   assert.ok(!html.includes('squareup.com'), `booking panel must not link to Square in ${locale}`);
  }
 });
@@ -210,13 +214,27 @@ test('the Booksy snapshot maps the imported services plus Diamond and leaves blo
  const {BOOKSY_SERVICES,booksyServiceFor,booksyServiceBookingUrl}=load(path.join(root,'lib/booksy-catalog.ts'));
  const {getTreatments}=load(path.join(root,'lib/data.ts'));
  const slugs=getTreatments().map((t)=>t.slug);
- assert.equal(BOOKSY_SERVICES.length,40,'39 imported services plus the existing Diamond facial');
+ assert.equal(BOOKSY_SERVICES.length,48,'39 imported services, the existing Diamond facial, and the 8 foot, package and mens services added 2026-12-25');
  for(const service of BOOKSY_SERVICES) {
   assert.ok(slugs.includes(service.slug), `unknown site slug ${service.slug}`);
   assert.ok(service.serviceId>0 && service.variantId>0, `invalid Booksy ids for ${service.slug}`);
  }
- assert.equal(new Set(BOOKSY_SERVICES.map((s)=>s.slug)).size,40,'duplicate Booksy slug');
- assert.equal(new Set(BOOKSY_SERVICES.map((s)=>s.variantId)).size,40,'duplicate Booksy variant');
+ assert.equal(new Set(BOOKSY_SERVICES.map((s)=>s.slug)).size,48,'duplicate Booksy slug');
+ assert.equal(new Set(BOOKSY_SERVICES.map((s)=>s.variantId)).size,48,'duplicate Booksy variant');
+ for(const [slug,serviceId,variantId] of [
+  ['botanical-foot-revival',13837422,23014453],
+  ['arc-signature-foot-revitalization',13837458,23014492],
+  ['head-to-toe-reset',13837459,23014493],
+  ['sculpt-silky-ritual',13837486,23014522],
+  ['beauty-brightness-duo',13837487,23014523],
+  ['gentlemans-vip-skin-scalp-reset',13837488,23014524],
+  ['beard-revival',13837490,23014526],
+  ['crown-experience',13837513,23014549],
+ ]) {
+  const service=booksyServiceFor(slug);
+  assert.ok(service,`${slug} must be mapped to Booksy`);
+  assert.deepEqual([service.serviceId,service.variantId],[serviceId,variantId],`${slug} Booksy ids`);
+ }
  assert.equal(booksyServiceBookingUrl('gold-facial','en'),'https://booksy.com/en-us/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton?do=open-widget&variantId=22956233#ba_s=jld_1');
  assert.equal(booksyServiceBookingUrl('gold-facial','es'),'https://booksy.com/es-us/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton?do=open-widget&variantId=22956233#ba_s=jld_1');
  assert.equal(booksyServiceBookingUrl('diamond-facial','en'),'https://booksy.com/en-us/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton?do=open-widget&variantId=22895725#ba_s=jld_1');
@@ -283,7 +301,7 @@ test('the treatments menu groups every treatment under its category', () => {
  const expected=getTreatments().map((t)=>t.slug).sort();
  for(const locale of ['en','es']){
   const groups=getTreatmentGroups(locale);
-  assert.equal(groups.length,12,`expected 12 categories in ${locale}`);
+  assert.equal(groups.length,14,`expected 14 categories in ${locale}`);
   assert.deepEqual(groups.flatMap((g)=>g.treatments.map((t)=>t.slug)).sort(),expected,`menu must list every treatment in ${locale}`);
   for(const group of groups){
    assert.ok(group.label.length>0,`missing category label in ${locale}`);
@@ -297,7 +315,7 @@ test('the treatments listing exposes every catalog entry and category',async()=>
  for(const locale of ['en','es']) {
   const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale})}));
   for(const t of getTreatments()) assert.ok(html.includes(`/${locale}/treatments/${t.slug}`),`missing ${t.slug} in ${locale}`);
-  for(const label of Object.values(treatmentCategoryLabels)) assert.ok(html.includes(label[locale].replaceAll('&','&amp;')),`missing category ${label[locale]}`);
+  for(const label of Object.values(treatmentCategoryLabels)) assert.ok(html.includes(label[locale].replaceAll('&','&amp;').replaceAll("'",'&#x27;')),`missing category ${label[locale]}`);
  }
 });
 test('the treatments listing offers search and category filters',async()=>{
@@ -313,7 +331,7 @@ test('the treatments listing offers search and category filters',async()=>{
   assert.ok(html.includes(dict.catalog.all),`missing all-treatments chip in ${locale}`);
   for(const [key,label] of Object.entries(treatmentCategoryLabels)) {
    assert.ok(html.includes(`aria-pressed="false"`),'the chips must expose their pressed state');
-   assert.ok(html.includes(label[locale].replaceAll('&','&amp;')),`missing ${key} chip in ${locale}`);
+   assert.ok(html.includes(label[locale].replaceAll('&','&amp;').replaceAll("'",'&#x27;')),`missing ${key} chip in ${locale}`);
   }
   for(const t of getTreatments()) assert.ok(html.includes(`/${locale}/treatments/${t.slug}`),`missing ${t.slug} in ${locale}`);
  }
@@ -338,6 +356,31 @@ test('the memberships page exposes both tiers and prices in both languages',asyn
   const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale})}));
   for(const value of ['Essential Glow','Prestige VIP','$99','$199']) assert.ok(html.includes(value),`missing ${value} in ${locale}`);
   assert.ok(html.includes(`href="/${locale}/maison#contact"`),'membership enquiry must target the contact form');
+ }
+});
+test('new foot, package and mens treatments render their details and Booksy link in both locales',async()=>{
+ const Page=load(path.join(root,'app/[locale]/treatments/[slug]/page.tsx')).default;
+ const {booksyServiceFor}=load(path.join(root,'lib/booksy-catalog.ts'));
+ const escapeAttr=(url)=>url.replaceAll('&','&amp;');
+ for(const locale of ['en','es']) {
+  const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
+  const beard=renderToStaticMarkup(await Page({params:Promise.resolve({locale,slug:'beard-revival'})}));
+  assert.ok(beard.includes('60–75 min'),`Beard Revival range must show in ${locale}`);
+  assert.ok(beard.includes('Beard &amp; Ingrown Hair Treatment'),`Beard Revival includes must show in ${locale}`);
+  const beardChecksum=escapeAttr(`https://booksy.com/${locale}-us/1923370_the-arc-beauty-services_wellness-day-spa_15945_boca-raton?do=open-widget&variantId=${booksyServiceFor('beard-revival').variantId}#ba_s=jld_1`);
+  assert.ok(beard.includes(`href="${beardChecksum}"`),`Beard Revival must deep-link to Booksy in ${locale}`);
+  const crown=renderToStaticMarkup(await Page({params:Promise.resolve({locale,slug:'crown-experience'})}));
+  assert.ok(crown.includes(dict.treatment.professionalNote),`Crown must show the professional note heading in ${locale}`);
+  assert.ok(crown.includes('This treatment is best for intact, non-inflamed skin.'),`Crown must show the professional note text in ${locale}`);
+  assert.ok(crown.includes('Men and women experiencing dry or flaky scalp'),`Crown must show who it is ideal for in ${locale}`);
+  assert.ok(crown.includes('Men&#x27;s Scalp Detox')||crown.includes("Men's Scalp Detox"),`Crown must show its inclusions in ${locale}`);
+  const pkg=renderToStaticMarkup(await Page({params:Promise.resolve({locale,slug:'head-to-toe-reset'})}));
+  assert.ok(pkg.includes(locale==='en'?'Packages &amp; Programs':'Paquetes y programas'),`Package eyebrow must show in ${locale}`);
+  assert.ok(pkg.includes('$350'),`Package price must show in ${locale}`);
+  assert.ok(pkg.includes('120 min'),`Package duration must show in ${locale}`);
+  assert.ok(!pkg.includes('120 min /'),`Bundled packages are not multi-session programs in ${locale}`);
+  const gent=renderToStaticMarkup(await Page({params:Promise.resolve({locale,slug:'gentlemans-vip-skin-scalp-reset'})}));
+  assert.ok(!gent.includes(locale==='en'?'Packages &amp; Programs':'Paquetes y programas'),`Mens services must not be flagged as packages in ${locale}`);
  }
 });
 test('program details do not invent a limited-time promotion', async () => {

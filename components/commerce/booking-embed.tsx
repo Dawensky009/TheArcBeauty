@@ -1,4 +1,4 @@
-import { Phone, CalendarClock, ArrowUpRight, ShieldCheck, Mail } from "lucide-react";
+import { Phone, CalendarClock, ArrowUpRight, ShieldCheck, Mail, Info } from "lucide-react";
 import { getSettings } from "@/lib/data";
 import {
   booksyBookingUrl,
@@ -50,6 +50,10 @@ export function BookingEmbed({
             <p className="mt-3 text-base leading-relaxed text-stone">
               {dict.booking.bookOnBooksyBody}
             </p>
+            <p className="mt-2.5 flex items-start gap-2 text-sm leading-relaxed text-stone">
+              <Info size={15} className="mt-0.5 shrink-0 text-gold-ink" />
+              <span>{dict.booking.accountNote}</span>
+            </p>
           </div>
           <a
             href={bookingUrl}
@@ -69,9 +73,10 @@ export function BookingEmbed({
           </span>
           <a
             href={settings.phoneHref}
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-obsidian"
+            className="flex flex-wrap items-center gap-x-1.5 transition-colors hover:text-obsidian"
           >
-            <Phone size={14} /> {settings.phone}
+            <Phone size={14} /> {dict.booking.preferPhone}{" "}
+            <span className="font-medium text-obsidian">{settings.phone}</span>
           </a>
         </div>
       </div>

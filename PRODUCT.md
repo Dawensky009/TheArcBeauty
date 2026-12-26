@@ -25,18 +25,18 @@ Clinical results, luxury delivery. Patricia's corrective protocols and personali
 ## Operating Context
 
 - Studio: 166 W Yamato Rd, Boca Raton, FL 33431. Phone +1 561 577 5953. Email hello@thearcbeautyservice.com.
-- Booking runs through Square Appointments' hosted flow, opened in a new tab from `/book` and every treatment page. Square handles availability, prepayment and confirmation.
-- Services are organized into Signature, Advanced, HydraFacial, Waxing, Brightening, Foot Detox, Teeth Whitening, Body Sculpting, Body Wrapping, Packages and Consultation.
+- Booking runs through Booksy, opened in a new tab from `/book` and mapped treatment pages with the service preselected. Booksy handles availability, confirmation, client account, deposits and payment. Clients need a free Booksy account to confirm an online booking. Product and gift-card checkout remain on Square.
+- Services are organized into Signature, Advanced, HydraFacial, Waxing, Brightening, Foot Detox, Teeth Whitening, Body Sculpting, Body Wrapping, Packages, Consultation, Botanical Foot Wellness & Revitalization and Men's Services.
 - Revenue includes single treatments, multi-session programs (for example 4 and 8 session body sculpting, 10-session corrective programs), two monthly memberships, retail products and gift cards.
 - The studio is bilingual; every surface exists in English and Spanish.
 - Patricia Dumeus is a licensed esthetician and the owner. She is the named authority on the site.
 
 ## Capabilities and Constraints
 
-- 53 treatments live with prices and durations, plus memberships, policies, shop, gift cards and booking. Ten already mirror Square exactly; 28 more are ready to create in Square, and 15 need client-supplied values before they can be created.
-- Prices and durations must match the live Square menu. Where they disagree, Square is the booking source of truth and the site must be reconciled to it.
-- Undecided, do not invent: vaginal waxing ($150 / 45 min in the client file), ear candling (named only), and a scalp treatment (description fragment only). They stay omitted until the client supplies full data.
-- The booking embed receives no treatment slug today; per-service deep linking is reserved but not implemented.
+- 61 treatments live with prices and durations, plus memberships, policies, shop, gift cards and booking. Booksy holds 50 services: 48 site treatments are linked (39 imported services, the existing Diamond facial, and 8 foot, package and men's services added 2026-12-25) and 13 site treatments stay phone-only until their prices, durations and package structure are confirmed.
+- Prices and durations must match the live Booksy menu for booking. The Diamond Facial mismatch ($240 / 75 min on the site vs $250 / 1h30 in Booksy) stays open until Patricia confirms the current price and duration.
+- Values are never invented: the 13 phone-only treatments keep their missing duration or package structure unconfirmed until Patricia supplies it.
+- The booking embed receives the treatment slug and deep-links to the matching Booksy variant via `lib/booksy-catalog.ts`; the 13 unmapped treatments keep the phone fallback.
 
 ## Brand Commitments
 
@@ -61,4 +61,4 @@ Clinical results, luxury delivery. Patricia's corrective protocols and personali
 2. Patricia is the authority. Her expertise and personalized plans lead the story; the brand is not an anonymous spa.
 3. Luxury is delivered, not claimed. Calm, generous, precise. Never flashy, never clinical-cold.
 4. Never fabricate proof. Real work or no image. No stock face next to a real name.
-5. One honest price and one clear next step. The catalog, the booking flow and Square must agree, and every page should make booking obvious.
+5. One honest price and one clear next step. The catalog, the booking flow and Booksy must agree, and every page should make booking obvious.

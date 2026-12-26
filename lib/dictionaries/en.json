@@ -179,9 +179,10 @@
     "includes": "What's included",
     "bestFor": "Best for",
     "benefits": "Benefits",
+    "professionalNote": "Professional note",
     "bookTitle": "Reserve your appointment",
     "package": "Package",
-    "bookSubtitle": "Choose your service, date and time on Booksy to reserve your appointment."
+    "bookSubtitle": "Choose your service, date and time on Booksy. Booking opens in a new tab and requires a free Booksy account to confirm."
   },
   "giftCards": {
     "eyebrow": "The gift of glow",
@@ -200,9 +201,11 @@
     "beforeTitle": "Before you book",
     "fullPolicy": "Read the full booking policy",
     "bookOnBooksy": "Book on Booksy",
-    "bookOnBooksyBody": "Pick your service, date and time in our secure Booksy calendar. You will finish your booking on Booksy.",
+    "bookOnBooksyBody": "Pick your service, date and time in our Booksy calendar. You will finish your booking on Booksy.",
+    "accountNote": "Opens Booksy in a new tab. A free Booksy account (email, Google, Apple or Facebook) is required to confirm your booking.",
     "continueToBooksy": "Continue to Booksy",
-    "secureNote": "Secure booking handled by Booksy"
+    "secureNote": "Secure booking handled by Booksy",
+    "preferPhone": "Prefer to book by phone?"
   },
   "checkout": {
     "title": "Checkout",
