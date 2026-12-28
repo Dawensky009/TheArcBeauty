@@ -28,9 +28,6 @@ export const SERVICE_IMAGES: Record<string, string> = {
   body: "/media/treatments/facial-1.png",
 };
 
-// Maison / about: real studio interior from the client's footage
-export const MAISON_IMAGE = "/media/hero-poster.jpg";
-
 // Founder: Patricia, owner. Warm professional portrait (Unsplash, verified 200).
 // Founder portrait: Patricia Dumeus (local asset in /public)
 export const FOUNDER_IMAGE = "/patricia.png";

@@ -106,17 +106,9 @@
         "displayName": "Body Large",
         "purpose": "The hero subtitle from 640px up."
       },
-      "small": {
-        "displayName": "Small",
-        "purpose": "Index card descriptions from 1024px up."
-      },
-      "card-label": {
-        "displayName": "Card Label",
-        "purpose": "The three index card names in compact caps."
-      },
       "label": {
         "displayName": "Label",
-        "purpose": "Book and Explore labels, and card descriptions on phones."
+        "purpose": "Book and Explore labels."
       },
       "eyebrow": {
         "displayName": "Film Credit",
@@ -136,11 +128,6 @@
         "name": "primary pill",
         "value": "0 18px 46px -18px rgba(20, 12, 6, 0.7)",
         "purpose": "The Book pill at rest; deeper on hover."
-      },
-      {
-        "name": "glass card",
-        "value": "0 20px 44px -26px rgba(20, 12, 6, 0.6)",
-        "purpose": "Index cards on hover only."
       },
       {
         "name": "legacy soft",
@@ -165,11 +152,6 @@
         "purpose": "The hero copy enters once on load. Removed under prefers-reduced-motion."
       },
       {
-        "name": "reveal-up",
-        "value": "opacity 0 to 1, translate3d(0, 18px, 0) to none, 0.7s cubic-bezier(0.23, 1, 0.32, 1), 0.45s delay",
-        "purpose": "The three index cards enter after the copy."
-      },
-      {
         "name": "state-transition",
         "value": "200ms ease",
         "purpose": "Hover and colour changes on controls."
@@ -179,7 +161,7 @@
       { "name": "xs", "value": "360px", "note": "Smallest tested viewport; Book must be above the fold." },
       { "name": "sm", "value": "640px", "note": "Actions move side by side and the subtitle grows." },
       { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px", "note": "The index becomes three across and gutters reach 56px." },
+      { "name": "lg", "value": "1024px", "note": "Gutters reach 56px." },
       { "name": "xl", "value": "1280px" }
     ]
   },
@@ -206,25 +188,17 @@
       "description": "The client's footage full frame behind the hero, with warm scrims, a poster fallback and a 44px square pause control.",
       "html": "<div class=\"ds-film\"><video muted loop playsinline poster=\"/media/hero-poster.jpg\" aria-label=\"The studio\"></video><div class=\"ds-film__scrim\"></div><button class=\"ds-film__control\" type=\"button\" aria-label=\"Pause the studio video\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M9 5v14\"/><path d=\"M15 5v14\"/></svg></button></div>",
       "css": ".ds-film{position:relative;min-height:100svh;overflow:hidden;background:var(--color-obsidian,#2c1b10)}.ds-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.ds-film__scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,25,13,0.88),rgba(40,25,13,0.45) 55%,rgba(40,25,13,0.1))}.ds-film__control{position:absolute;top:96px;right:20px;z-index:10;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:var(--color-gold,#df8e07);color:var(--color-obsidian,#2c1b10);cursor:pointer;transition:background-color 200ms ease}.ds-film__control:hover{background:var(--color-gold-bright,#f2a32a)}.ds-film__control:focus-visible{outline:2px solid var(--color-cream,#fffaf2);outline-offset:3px}"
-    },
-    {
-      "name": "Index Cards",
-      "kind": "card",
-      "refersTo": "index-card",
-      "description": "Three glass cards pinned to the bottom of the film: Shop, Treatments and Our Story.",
-      "html": "<div class=\"ds-index\"><a class=\"ds-index__card\" href=\"#\"><img alt=\"\" src=\"/media/shop.jpg\"/><span><strong>SHOP</strong><span>Curated essentials</span></span></a><a class=\"ds-index__card\" href=\"#\"><img alt=\"\" src=\"/media/treatments.jpg\"/><span><strong>TREATMENTS</strong><span>Facials &amp; rituals</span></span></a><a class=\"ds-index__card\" href=\"#\"><img alt=\"\" src=\"/media/story.jpg\"/><span><strong>OUR STORY</strong><span>Visit us</span></span></a></div>",
-      "css": ".ds-index{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ds-index__card{display:flex;align-items:center;gap:12px;padding:10px;border-radius:1.5rem;background:rgba(255,250,242,0.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.4);backdrop-filter:blur(12px);text-decoration:none;color:var(--color-obsidian,#2c1b10);transition:transform 200ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,box-shadow 200ms ease}.ds-index__card:hover{transform:translateY(-2px);background:var(--color-cream,#fffaf2);box-shadow:0 20px 44px -26px rgba(20,12,6,0.6)}.ds-index__card img{width:48px;height:48px;flex:none;border-radius:0.75rem;object-fit:cover}.ds-index__card strong{display:block;font-size:0.8rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase}.ds-index__card span span{display:block;margin-top:2px;color:var(--color-stone,#7c5b40);font-size:0.75rem;line-height:1.35}@media (min-width:1024px){.ds-index{grid-template-columns:repeat(3,1fr);gap:16px}.ds-index__card{padding:14px;gap:16px}.ds-index__card img{width:72px;height:72px}.ds-index__card span span{font-size:0.875rem}}"
     }
   ],
   "narrative": {
     "northStar": "The Studio Screen",
-    "overview": "The Arc opens on its own film. The studio footage fills the frame, warm scrims carry the contrast, and the exact client headline sits in it in cream at poster scale. A mustard pill books the visit, a second pill opens the treatment catalog, and a short glass index of the site rests along the bottom edge.\n\nThis is the first hero, restored. It is a film credit rather than a brochure cover: the practice name is a tracked-caps kicker with a gold rule, the headline is the only large object, and the video is never replaced by a still except the reduced-motion poster. The interface stays quiet so the room can be seen.",
+    "overview": "The Arc opens on its own film. The studio footage fills the frame, warm scrims carry the contrast, and the exact client headline sits in it in cream at poster scale. A mustard pill books the visit, a quiet ringed pill opens the treatment catalog, and the copy floats centred over the film with nothing pinned to the bottom edge.\n\nThis is the first hero, restored. It is a film credit rather than a brochure cover: the practice name is a tracked-caps kicker with a gold rule, the headline is the only large object, and the video is never replaced by a still except the reduced-motion poster. The interface stays quiet so the room can be seen.",
     "keyCharacteristics": [
       "The client's own studio film, full-bleed and looping.",
       "Cream type over warm espresso scrims, never flat white on raw video.",
       "One accent, mustard, carried by the Book pill and the media control.",
       "A single grotesk voice; no serif.",
-      "Pill actions, glass index cards and soft shadows, matching the sections below.",
+      "Pill actions and soft shadows, matching the sections below.",
       "The exact client headline, Book first, Explore second.",
       "No red, no brown section grounds, no em dashes."
     ],
@@ -261,7 +235,7 @@
       },
       {
         "name": "The Book-Above-The-Fold Rule",
-        "body": "On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, the index cards move below the fold, never the booking.",
+        "body": "On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, spacing and padding tighten first, never the booking.",
         "section": "layout"
       },
       {

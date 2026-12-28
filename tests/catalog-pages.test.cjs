@@ -44,6 +44,8 @@ test('homepage uses the headline and calls to action in the embedded source imag
   // promotes booking first, so this checks the destinations, not their order.
   assert.ok(html.includes(`href="/${locale}/treatments"`), 'missing treatments CTA');
   assert.ok(html.includes(`href="/${locale}/book"`), 'missing booking CTA');
+  assert.ok(!html.includes(`href="/${locale}/shop"`), 'hero must not repeat the shop link');
+  assert.ok(!html.includes(`href="/${locale}/maison"`), 'hero must not repeat the contact link');
  }
 });
 test('the home treatments area shows one photo per category, not one per treatment', () => {
@@ -271,12 +273,8 @@ test('the Maison route is a contact page with the client copy, not a story page'
  const es=JSON.parse(fs.readFileSync(path.join(root,'lib/dictionaries/es.json'),'utf8'));
  assert.equal(en.nav.maison, 'Contact');
  assert.equal(es.nav.maison, 'Contacto');
- assert.equal(en.hero.cardMaison, 'Contact');
- assert.equal(es.hero.cardMaison, 'Contacto');
  assert.ok(en.maison.visitBody.includes('see us in person'));
  assert.ok(es.maison.visitBody.includes('visítanos en persona'));
- const images=fs.readFileSync(path.join(root,'lib/images.ts'),'utf8');
- assert.match(images,/MAISON_IMAGE = "\/media\/hero-poster\.jpg"/, 'the contact card must use a real studio image');
 });
 test('every supplied treatment photo is mapped and exists on disk', () => {
  const {getTreatments}=load(path.join(root,'lib/data.ts'));

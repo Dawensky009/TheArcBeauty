@@ -39,17 +39,6 @@ typography:
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.625
-  small:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: 1.35
-  card-label:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.8rem"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "0.06em"
   label:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.75rem"
@@ -73,8 +62,6 @@ typography:
     letterSpacing: "0.2em"
 rounded:
   pill: "999px"
-  card: "1.5rem"
-  thumb: "0.75rem"
   control: "0"
   focus: "2px"
 spacing:
@@ -99,11 +86,6 @@ components:
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
     padding: "16px 32px"
-  index-card:
-    backgroundColor: "rgba(255, 250, 242, 0.8)"
-    textColor: "{colors.obsidian}"
-    rounded: "{rounded.card}"
-    padding: "10px"
   media-control:
     backgroundColor: "{colors.gold}"
     textColor: "{colors.obsidian}"
@@ -117,7 +99,7 @@ components:
 
 **Creative North Star: "The Studio Screen"**
 
-The Arc opens on its own film. The studio footage fills the frame, warm scrims carry the contrast, and the exact client headline sits in it in cream at poster scale. A mustard pill books the visit, a second pill opens the treatment catalog, and a short glass index of the site rests along the bottom edge.
+The Arc opens on its own film. The studio footage fills the frame, warm scrims carry the contrast, and the exact client headline sits in it in cream at poster scale. A mustard pill books the visit, a quiet ringed pill opens the treatment catalog, and nothing sits between the copy and the footage: the film owns the whole viewport.
 
 This is the first hero, restored. It is a film credit rather than a brochure cover: the practice name is a tracked-caps kicker with a gold rule, the headline is the only large object, and the video is never replaced by a still except the reduced-motion poster. The interface stays quiet so the room can be seen.
 
@@ -127,7 +109,7 @@ This is the first hero, restored. It is a film credit rather than a brochure cov
 - Cream type over warm espresso scrims, never flat white on raw video.
 - One accent, mustard, carried by the Book pill and the media control.
 - A single grotesk voice; no serif.
-- Pill actions, glass index cards and soft shadows, matching the sections below.
+- Pill actions and soft shadows, matching the sections below.
 - The exact client headline, Book first, Explore second.
 - No red, no brown section grounds, no em dashes.
 
@@ -149,14 +131,15 @@ A warm room filmed in low light, with one amber signal and cream type.
 - **Cream Deep** (#f8f2e5): quiet section fills and inset media ground.
 - **Silk** (#f3ead6) / **Silk Deep** (#e9dcc2): secondary surfaces and tonal layering.
 - **Espresso Obsidian** (#2c1b10): primary text on light surfaces and the Book label. Never pure black.
-- **Studio Taupe** (#7c5b40): supporting copy, card descriptions and meta.
+- **Studio Taupe** (#7c5b40): supporting copy and meta.
 - **Cream Type** (#fffaf2 at 85 to 100%): headline and body over the film.
 - **Hairline** (rgba(44, 27, 16, 0.12)): card rings, rules and nav border.
 
 ### Scrims
 
-- **Left wash** (#28190d at 88% to 10%): carries headline contrast on desktop.
-- **Top and bottom falloff** (#1b1108 at 60% and 82%): protects the nav and the index cards.
+- **Left wash** (#28190d at 88% to 8%): carries headline contrast on desktop.
+- **Top falloff** (#1b1108 at 75% to transparent): protects the nav.
+- **Bottom falloff** (#1b1108 at 55% to transparent): grounds the film and protects the copy on short screens.
 
 Scrims are lighting, not a background color. They are never used as a flat section field.
 
@@ -171,7 +154,7 @@ Scrims are lighting, not a background color. They are never used as a flat secti
 **Display Font:** Schibsted Grotesk (with Helvetica Neue, Arial)
 **Body Font:** Schibsted Grotesk (with Helvetica Neue, Arial)
 
-**Character:** One precise, slightly wide grotesk does all the talking. The headline carries the film; the eyebrow is a small tracked credit; the index cards use compact caps and a quiet line of taupe. There is no serif and no second family.
+**Character:** One precise, slightly wide grotesk does all the talking. The headline carries the film; the eyebrow is a small tracked credit and the values line reads as three quiet marks under the actions. There is no serif and no second family.
 
 ### Hierarchy
 
@@ -179,12 +162,10 @@ Scrims are lighting, not a background color. They are never used as a flat secti
 - **Display ES** (600, clamp 2.2rem to 3.6rem, line-height 0.94): the longer Spanish headline, set one step smaller so it holds the same block.
 - **Body** (400, 1rem, line-height 1.6): the subtitle on phones.
 - **Body Large** (400, 1.125rem, line-height 1.625): the subtitle from 640px up.
-- **Small** (400, 0.875rem, line-height 1.35): card descriptions from 1024px up.
-- **Card Label** (600, 0.8rem, uppercase, 0.06em): the three index card names.
-- **Label** (600, 0.75rem, uppercase, 0.18em): Book and Explore labels, card descriptions on phones.
+- **Label** (600, 0.75rem, uppercase, 0.18em): Book and Explore labels.
 - **Eyebrow** (600, 0.72rem, uppercase, 0.34em): the practice credit above the headline, with a 36px gold rule.
 - **Micro** (600, 0.7rem, uppercase, 0.18em to 0.22em): the sitewide eyebrow utility and nav meta. Never below 11px.
-- **Values** (600, 0.7rem mobile / 0.75rem desktop, uppercase, 0.2em to 0.24em, cream at 80%): the three client values under the CTA pair, from the embedded headline panel.
+- **Values** (600, 0.65rem mobile / 0.7rem desktop, uppercase, 0.2em to 0.24em, cream at 80%): the three client values under the CTA pair as separate marks with small mustard dots between them.
 
 ### Named Rules
 
@@ -196,28 +177,27 @@ Scrims are lighting, not a background color. They are never used as a flat secti
 
 ## Layout
 
-The hero is one full-bleed film behind a 100rem content frame, with 20px gutters on phones, 32px at 640px and 56px from 1024px. The copy block is capped at 48rem and starts 7vh below the 80px fixed header. The headline is followed by the subtitle at 28px, the two pills at 40px, then the values line at 32px.
+The hero is one full-bleed film behind a 100rem content frame, with 20px gutters on phones, 32px at 640px and 56px from 1024px. The copy block is capped at 48rem and sits optically centred in the viewport between the 80px fixed header and the bottom edge. The headline is followed by the subtitle at 20 to 28px, the two pills at 32 to 40px, then the values line at 24 to 32px.
 
-A flexible spacer with a 7vh minimum (6vh on desktop) separates the copy from a three-card index pinned to the bottom edge. The cards are two across on phones and three across from 1024px, on a 95% cream surface so the taupe descriptions keep contrast over the film. The hero is at least one viewport tall (`100svh`), with 80 to 128px of top padding to clear the header.
+The copy block uses auto vertical margins inside a full-height flex column: it centres when there is room and rests against the header when there is not, so nothing is ever clipped. The hero is at least one viewport tall (`100svh`), with 96 to 128px of top padding to clear the header and 24 to 40px of bottom padding.
 
-On mobile the order is: eyebrow, headline, subtitle, Book, Explore, values, then the index cards. Book is fully visible from 360x640 up. On screens under 700px tall the copy block starts at 3vh instead of 7vh, so the values line stays whole from 360x640 up. The cards may fall below the first viewport on short phones; the booking and values may not.
+On mobile the order is: eyebrow, headline, subtitle, Book, Explore, values. Book is fully visible from 360x640 up. On screens under 700px tall the block's vertical padding tightens to 8px and the copy spacing closes up so the values line stays whole from 360x640 up. The film owns the bottom edge; there are no cards, widgets or links pinned over it.
 
 Rhythm: 4, 8, 12, 16, 24, 32 and 56px steps. The film bleeds to every edge; the content never does.
 
 **The Full-Frame Rule.** The studio film always fills the viewport. Do not inset it, frame it, arch it or turn it into a card.
 
-**The Book-Above-The-Fold Rule.** On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, the index cards move below the fold, never the booking.
+**The Book-Above-The-Fold Rule.** On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, spacing and padding tighten first, never the booking.
 
 ## Elevation & Depth
 
-Depth comes from the film and its scrims, not from stacked panels. The copy sits directly on the footage. The index cards are the one raised surface: a translucent cream glass with a 1px white ring, a backdrop blur and a soft shadow on hover. The pills carry a soft cast shadow to separate them from the film.
+Depth comes from the film and its scrims, not from stacked panels. The copy sits directly on the footage. The pills carry a soft cast shadow to separate them from the film; nothing else floats over the hero.
 
-Legacy `shadow-soft` and `shadow-lift` tokens remain in use below the hero. The hero uses its own two shadows only.
+Legacy `shadow-soft` and `shadow-lift` tokens remain in use below the hero. The hero uses its own pill shadow only.
 
 ### Shadow Vocabulary
 
 - **Primary pill** (`0 18px 46px -18px rgba(20, 12, 6, 0.7)`): the Book pill at rest; deeper on hover.
-- **Glass card** (`0 20px 44px -26px rgba(20, 12, 6, 0.6)`): index cards on hover only.
 - **Legacy soft** / **Legacy lift**: existing sections below the hero, pending migration.
 
 ### Named Rules
@@ -226,7 +206,7 @@ Legacy `shadow-soft` and `shadow-lift` tokens remain in use below the hero. The 
 
 ## Shapes
 
-The hero is soft: pills for both actions, 1.5rem index cards, 0.75rem thumbnails. The pause control is the one square, a 44px mustard block, because it is a media control rather than a brand surface. Focus rings are 2px with a 3px offset.
+The hero is soft: pills for both actions. The pause control is the one square, a 44px mustard block, because it is a media control rather than a brand surface. Focus rings are 2px with a 3px offset.
 
 This soft vocabulary matches the sections below the hero. The earlier square poster experiment is retired.
 
@@ -244,13 +224,9 @@ This soft vocabulary matches the sections below the hero. The earlier square pos
 ### Studio Film
 
 - **Media:** the client's own video, muted, looping, started only when a quarter in view.
-- **Scrims:** a left wash for the headline, a top falloff for the nav and a bottom falloff for the index.
-- **Control:** a 44px square mustard pause/play button at the top right, clear of the copy and the cards. Labels swap with state.
+- **Scrims:** a left wash for the headline, a top falloff for the nav and a soft bottom falloff that grounds the film.
+- **Control:** a 44px square mustard pause/play button at the top right, below the nav and clear of the copy. Labels swap with state.
 - **Reduced motion:** the video is hidden, the poster is shown, playback is paused and the control is hidden.
-
-### Index Cards
-
-Three glass cards pinned to the bottom edge: Shop, Treatments and Contact. Each carries a 72px thumbnail, a tracked-caps name and one line of taupe description. Two across on phones, three across from 1024px. The card lifts 2px and clears to solid cream on hover.
 
 ### Navigation
 
@@ -258,7 +234,7 @@ At the top of the home page the nav is transparent with cream links and the crea
 
 ## Motion
 
-The copy enters as a short stagger (`stagger`, 0.6s, 60ms steps) and the index cards reveal at 0.45s with `reveal-up`. Hover transitions run at 200 to 300ms on `cubic-bezier(0.23, 1, 0.32, 1)`.
+The copy enters as a short stagger (`stagger`, 0.6s, 60ms steps). Hover transitions run at 200 to 300ms on `cubic-bezier(0.23, 1, 0.32, 1)`.
 
 The film plays when a quarter of it is in view and pauses when it leaves. Under `prefers-reduced-motion: reduce` the poster is shown, the video never starts and the reveal is removed. A visible pause control is always available while the film plays.
 
