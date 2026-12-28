@@ -91,7 +91,7 @@ export function HeroMedia({
         aria-label={alt}
         onError={() => setFailed(true)}
         className={cn(
-          "absolute inset-0 h-full w-full object-cover object-center motion-reduce:hidden",
+          "absolute inset-0 h-full w-full object-cover object-center brightness-[0.86] contrast-[1.06] saturate-[0.82] sepia-[0.12] motion-reduce:hidden",
           failed && "hidden",
         )}
       >
@@ -104,7 +104,7 @@ export function HeroMedia({
         fill
         sizes="100vw"
         className={cn(
-          "hidden object-cover object-center motion-reduce:block",
+          "hidden object-cover object-center brightness-[0.86] contrast-[1.06] saturate-[0.82] sepia-[0.12] motion-reduce:block",
           failed && "block",
         )}
       />
@@ -115,7 +115,7 @@ export function HeroMedia({
           onClick={toggle}
           aria-label={playing ? pauseLabel : playLabel}
           className={cn(
-            "absolute z-10 grid h-11 w-11 place-items-center bg-gold text-obsidian transition-colors duration-200 hover:bg-gold-bright focus-visible:outline-cream motion-reduce:hidden",
+            "absolute z-10 grid h-11 w-11 place-items-center rounded-full bg-[#1b1108]/70 text-cream ring-1 ring-inset ring-cream/35 transition-colors duration-200 hover:bg-[#1b1108]/90 hover:ring-cream/70 focus-visible:outline-cream motion-reduce:hidden",
             controlClassName ?? "bottom-2 right-2",
           )}
         >

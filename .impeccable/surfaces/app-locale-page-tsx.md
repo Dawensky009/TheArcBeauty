@@ -29,7 +29,7 @@ Logo frozen. Ivory and mustard palette, no red, no brown section ground. The vid
 
 ## Chosen direction
 
-The Studio Screen. The first hero, restored, with the bottom index removed: the client's studio film fills the frame, warm scrims carry the contrast, cream type sits directly on the film, and the copy block is optically centred so the room is visible edge to edge. Signature: the film runs full frame and the interface stays quiet enough to see the room.
+The Studio Screen. The client's studio film fills the frame, graded warm so the white-walled studio reads like the room at dusk, and warm scrims carry the contrast. Cream type sits directly on the film and the copy block is optically centred so the room stays visible edge to edge. The copy is plain: the exact headline opens the block, then the subtitle naming Patricia Dumeus, licensed esthetician, then Book and Explore in sentence case, then the values as a normal-case sentence. No kicker, icons, glass, cast shadows or entrance motion. Signature: the film runs full frame and the interface stays quiet enough to see the room.
 
 ## Unresolved
 
@@ -39,14 +39,14 @@ None blocking. The sections below the hero keep their existing soft vocabulary a
 
 THESIS: The studio is shown, not described. The client's own film is the hero; the copy is a film credit laid over it, not a panel placed beside it.
 
-OWN-WORLD: Full-bleed warm footage, espresso scrims, cream grotesk at poster scale, one mustard pill for booking and a clear ringed pill for the catalog; the copy block floats centred over the film and nothing sits at the bottom edge. No serif, no frame, no arch, no poster grid.
+OWN-WORLD: Full-bleed warm-graded footage, espresso scrims, cream grotesk at poster scale, one mustard pill for booking and a clear ringed pill for the catalog; sentence-case actions, a plain values sentence and a quiet circular film control. No kicker, no icons, no glass or shadow, no serif, no frame, no arch, no poster grid. The copy floats centred over the film and the only thing at the bottom edge is the film control, in its own lane.
 
-STORY: This is the room where the work happens, and the practitioner is confident enough to show it plainly. The next step is a consultation.
+STORY: This is the room where the work happens, led by Patricia Dumeus, licensed esthetician, and the practitioner is confident enough to show it plainly. The next step is a consultation.
 
-FIRST VIEWPORT: The practice name as a tracked credit with a gold rule, the exact headline at 2.35 to 4.6rem in cream, the subtitle, the mustard Book pill and the ringed Explore pill, then the values line as separate marks. The film bleeds to every viewport edge. Book is fully visible at 1440x900 and from 360x640 up.
+FIRST VIEWPORT: The exact headline at 2.35 to 5rem in cream opens the copy block, then the subtitle, the mustard Book pill and the ringed Explore pill, then the three client values as one plain sentence. The film bleeds to every viewport edge. Book and the values are fully visible at 1440x900 and from 360x640 up in both languages, with no practice-name kicker above the headline.
 
-MOBILE: One reading order: eyebrow, headline, subtitle, Book, Explore, then the values line. The copy fits inside the first viewport at 390x844 and 360x640; the film remains uncovered below it.
+MOBILE: One reading order: headline, subtitle, Book, Explore, values. A 72px bottom lane reserves the film control so the values never run into it, spacing tightens under 700px tall, and the copy fits inside the first viewport at 390x844 and 360x640; the film remains uncovered below it.
 
-FORM: The Studio Screen. The original full-bleed video hero, with the current client copy, Book-first action and a keyboard-accessible pause control. The film supplies the image; the scrims supply the contrast.
+FORM: The Studio Screen. The original full-bleed video hero, graded warm, with the current client copy, Book-first action and a keyboard-accessible pause control. The film supplies the image; the grade and scrims supply the palette and contrast.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

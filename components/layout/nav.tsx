@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ShoppingBag, Phone, MapPin, ArrowUpRight, ChevronDown } from "lucide-react";
-import { useCart } from "@/components/providers/cart";
+import { Phone, MapPin, ArrowUpRight, ChevronDown } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { LocaleSwitch } from "./locale-switch";
 import { ButtonLink } from "@/components/ui/button";
@@ -48,7 +47,6 @@ export function Nav({
   phoneHref: string;
   treatmentGroups: NavTreatmentGroup[];
 }) {
-  const { count, setOpen: setCartOpen } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [treatmentsOpen, setTreatmentsOpen] = useState(false);
@@ -76,6 +74,8 @@ export function Nav({
   }, []);
 
   useEffect(() => {
+    // Close the treatments dropdown after a route change (e.g. browser back/forward).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTreatmentsOpen(false);
   }, [pathname]);
 
@@ -104,7 +104,6 @@ export function Nav({
   const links = [
     { href: `/${locale}/treatments`, label: dict.nav.treatments },
     { href: `/${locale}/memberships`, label: dict.nav.memberships },
-    { href: `/${locale}/shop`, label: dict.nav.shop },
     { href: `/${locale}/maison`, label: dict.nav.maison },
   ];
 
@@ -210,21 +209,6 @@ export function Nav({
             >
               <Phone size={17} />
             </a>
-            <button
-              onClick={() => setCartOpen(true)}
-              aria-label={`${dict.nav.cart} (${count})`}
-              className={cn(
-                "relative grid h-11 w-11 place-items-center transition-colors",
-                onDark ? "text-cream hover:text-cream/70" : "text-obsidian hover:text-gold-ink",
-              )}
-            >
-              <ShoppingBag size={18} />
-              {count > 0 && (
-                <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[0.6rem] font-semibold text-obsidian">
-                  {count}
-                </span>
-              )}
-            </button>
             <ButtonLink
               href={`/${locale}/book`}
               size="md"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T00:40:00Z",
+  "generatedAt": "2026-12-28T00:00:00Z",
   "title": "Design System: The Arc Beauty Services",
   "extensions": {
     "colorMeta": {
@@ -100,35 +100,26 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "The hero subtitle on phones."
+        "purpose": "The hero subtitle on phones, naming Patricia Dumeus, licensed esthetician, in Boca Raton."
       },
       "body-large": {
         "displayName": "Body Large",
         "purpose": "The hero subtitle from 640px up."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Book and Explore labels."
-      },
-      "eyebrow": {
-        "displayName": "Film Credit",
-        "purpose": "The practice name above the headline, with a gold rule."
+      "action": {
+        "displayName": "Action",
+        "purpose": "Book and Explore labels in sentence case as supplied in the dictionary, never uppercased or tracked."
       },
       "micro": {
         "displayName": "Micro",
-        "purpose": "The sitewide eyebrow utility and nav meta. Never below 11px."
+        "purpose": "Sitewide section eyebrows and nav meta below or outside the hero. Never in the hero; never below 11px."
       },
       "values": {
         "displayName": "Values",
-        "purpose": "The three client values under the CTA pair, from the embedded headline panel."
+        "purpose": "The client values as one plain normal-case sentence at 0.9375rem cream 80% under the actions, grouped so lines break only after a separator."
       }
     },
     "shadows": [
-      {
-        "name": "primary pill",
-        "value": "0 18px 46px -18px rgba(20, 12, 6, 0.7)",
-        "purpose": "The Book pill at rest; deeper on hover."
-      },
       {
         "name": "legacy soft",
         "value": "0 1px 2px rgba(44, 27, 16, 0.04), 0 8px 24px -12px rgba(44, 27, 16, 0.14), 0 24px 60px -34px rgba(44, 27, 16, 0.22)",
@@ -144,17 +135,12 @@
       {
         "name": "ease-out-strong",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Default easing for the hero reveal, arrows and state transitions."
-      },
-      {
-        "name": "stagger",
-        "value": "reveal-up 0.6s cubic-bezier(0.23, 1, 0.32, 1), 60ms steps",
-        "purpose": "The hero copy enters once on load. Removed under prefers-reduced-motion."
+        "purpose": "Default easing for reveals and state transitions outside the hero."
       },
       {
         "name": "state-transition",
         "value": "200ms ease",
-        "purpose": "Hover and colour changes on controls."
+        "purpose": "Hover and colour changes on the hero pills and the film control."
       }
     ],
     "breakpoints": [
@@ -170,36 +156,36 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The booking action. A mustard pill with the label at the left and the arrow 10px after it.",
-      "html": "<a class=\"ds-book\" href=\"#\">BOOK YOUR EXPERIENCE<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
-      "css": ".ds-book{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 36px;border-radius:999px;background:var(--color-gold,#df8e07);color:var(--color-obsidian,#2c1b10);font:600 0.75rem/1 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 18px 46px -18px rgba(20,12,6,0.7);transition:transform 300ms cubic-bezier(0.23,1,0.32,1),background-color 300ms ease,box-shadow 300ms ease}.ds-book:hover{transform:translateY(-2px);background:var(--color-gold-bright,#f2a32a);box-shadow:0 28px 64px -22px rgba(20,12,6,0.85)}.ds-book:active{transform:translateY(0) scale(0.98)}.ds-book:focus-visible{outline:2px solid var(--color-gold-ink,#8a5a00);outline-offset:3px}.ds-book svg{flex:none;transition:transform 300ms cubic-bezier(0.23,1,0.32,1)}.ds-book:hover svg{transform:translateX(4px)}@media (max-width:639px){.ds-book{display:flex;width:100%}}"
+      "description": "The booking action. A flat mustard pill with a 0.95rem sentence-case label and no icon or cast shadow.",
+      "html": "<a class=\"ds-book\" href=\"#\">Book your experience</a>",
+      "css": ".ds-book{display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;border-radius:999px;background:var(--color-gold,#df8e07);color:var(--color-obsidian,#2c1b10);font:600 0.95rem/1.5 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0;text-decoration:none;transition:background-color 200ms ease}.ds-book:hover{background:var(--color-gold-bright,#f2a32a)}.ds-book:active{background:var(--color-gold,#df8e07)}.ds-book:focus-visible{outline:2px solid var(--color-cream,#fffaf2);outline-offset:3px}@media (min-width:640px){.ds-book{padding:16px 32px}}@media (max-width:639px){.ds-book{display:flex;width:100%}}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "The quieter path to the treatment catalog. A clear pill with a cream ring over the film.",
-      "html": "<a class=\"ds-explore\" href=\"#\">EXPLORE TREATMENTS<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></a>",
-      "css": ".ds-explore{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 32px;border-radius:999px;color:var(--color-cream,#fffaf2);box-shadow:inset 0 0 0 1px rgba(255,250,242,0.4);backdrop-filter:blur(4px);font:600 0.75rem/1 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:background-color 300ms ease,box-shadow 300ms ease;background:transparent}.ds-explore:hover{background:rgba(255,250,242,0.1);box-shadow:inset 0 0 0 1px rgba(255,250,242,0.75)}.ds-explore:focus-visible{outline:2px solid var(--color-cream,#fffaf2);outline-offset:3px}@media (max-width:639px){.ds-explore{display:flex;width:100%}}"
+      "description": "The quieter path to the treatment catalog. A flat transparent pill with a thin cream ring, sentence-case label, no blur and no icon.",
+      "html": "<a class=\"ds-explore\" href=\"#\">Explore treatments</a>",
+      "css": ".ds-explore{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:999px;background:transparent;color:var(--color-cream,#fffaf2);box-shadow:inset 0 0 0 1px rgba(255,250,242,0.45);font:600 0.95rem/1.5 \"Schibsted Grotesk\",Helvetica,Arial,sans-serif;letter-spacing:0;text-decoration:none;transition:background-color 200ms ease,box-shadow 200ms ease}.ds-explore:hover{background:rgba(255,250,242,0.1);box-shadow:inset 0 0 0 1px rgba(255,250,242,0.75)}.ds-explore:active{background:rgba(255,250,242,0.15)}.ds-explore:focus-visible{outline:2px solid var(--color-cream,#fffaf2);outline-offset:3px}@media (min-width:640px){.ds-explore{padding:16px 28px}}@media (max-width:639px){.ds-explore{display:flex;width:100%}}"
     },
     {
       "name": "Studio Film",
       "kind": "custom",
-      "description": "The client's footage full frame behind the hero, with warm scrims, a poster fallback and a 44px square pause control.",
+      "description": "The client's footage full frame behind the hero, graded warm, with a warm copy wash, a quiet 44px circular film control bottom-right and a poster fallback.",
       "html": "<div class=\"ds-film\"><video muted loop playsinline poster=\"/media/hero-poster.jpg\" aria-label=\"The studio\"></video><div class=\"ds-film__scrim\"></div><button class=\"ds-film__control\" type=\"button\" aria-label=\"Pause the studio video\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M9 5v14\"/><path d=\"M15 5v14\"/></svg></button></div>",
-      "css": ".ds-film{position:relative;min-height:100svh;overflow:hidden;background:var(--color-obsidian,#2c1b10)}.ds-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.ds-film__scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,25,13,0.88),rgba(40,25,13,0.45) 55%,rgba(40,25,13,0.1))}.ds-film__control{position:absolute;top:96px;right:20px;z-index:10;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:var(--color-gold,#df8e07);color:var(--color-obsidian,#2c1b10);cursor:pointer;transition:background-color 200ms ease}.ds-film__control:hover{background:var(--color-gold-bright,#f2a32a)}.ds-film__control:focus-visible{outline:2px solid var(--color-cream,#fffaf2);outline-offset:3px}"
+      "css": ".ds-film{position:relative;min-height:100svh;overflow:hidden;background:var(--color-obsidian,#2c1b10)}.ds-film video,.ds-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(0.86) contrast(1.06) saturate(0.82) sepia(0.12)}.ds-film__scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,17,8,0.82),rgba(27,17,8,0.58) 50%,rgba(27,17,8,0.78))}@media (min-width:640px){.ds-film__scrim{background:linear-gradient(90deg,rgba(27,17,8,0.92),rgba(27,17,8,0.62) 50%,rgba(27,17,8,0.4))}}.ds-film__control{position:absolute;right:20px;bottom:20px;z-index:10;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:rgba(27,17,8,0.7);color:var(--color-cream,#fffaf2);box-shadow:inset 0 0 0 1px rgba(255,250,242,0.35);cursor:pointer;transition:background-color 200ms ease,box-shadow 200ms ease}.ds-film__control:hover{background:rgba(27,17,8,0.9);box-shadow:inset 0 0 0 1px rgba(255,250,242,0.7)}.ds-film__control:focus-visible{outline:2px solid var(--color-cream,#fffaf2);outline-offset:3px}@media (min-width:640px){.ds-film__control{right:32px;bottom:28px}}@media (min-width:1024px){.ds-film__control{right:40px;bottom:32px}}"
     }
   ],
   "narrative": {
     "northStar": "The Studio Screen",
-    "overview": "The Arc opens on its own film. The studio footage fills the frame, warm scrims carry the contrast, and the exact client headline sits in it in cream at poster scale. A mustard pill books the visit, a quiet ringed pill opens the treatment catalog, and the copy floats centred over the film with nothing pinned to the bottom edge.\n\nThis is the first hero, restored. It is a film credit rather than a brochure cover: the practice name is a tracked-caps kicker with a gold rule, the headline is the only large object, and the video is never replaced by a still except the reduced-motion poster. The interface stays quiet so the room can be seen.",
+    "overview": "The Arc opens on its own film, graded warm so the white-walled studio reads like the room at dusk. The studio footage fills the frame, warm scrims carry the contrast, and the exact client headline sits in it in cream at poster scale. A mustard pill books the visit, a quiet ringed pill opens the treatment catalog, and the copy floats centred over the film with nothing pinned to the bottom edge.\n\nThe hero is a plain film credit, not a campaign layout: the headline is the first line of the copy with no kicker, badge, rule, icon or glass. The subtitle names Patricia Dumeus, licensed esthetician, in Boca Raton; the two pills are flat and sentence-case; and the client's values close the block as one plain sentence. The video is never replaced by a still except the reduced-motion poster. The interface stays quiet so the room can be seen.",
     "keyCharacteristics": [
-      "The client's own studio film, full-bleed and looping.",
+      "The client's own studio film, full-bleed, looping and graded warm.",
       "Cream type over warm espresso scrims, never flat white on raw video.",
-      "One accent, mustard, carried by the Book pill and the media control.",
+      "One accent, mustard, carried by the Book pill alone.",
       "A single grotesk voice; no serif.",
-      "Pill actions and soft shadows, matching the sections below.",
-      "The exact client headline, Book first, Explore second.",
+      "Flat sentence-case pills and a quiet circular film control; no cast shadows, blur, icons or entrance motion.",
+      "The exact client headline first, Book then Explore, then the client's values as a plain sentence.",
       "No red, no brown section grounds, no em dashes."
     ],
     "rules": [
@@ -210,7 +196,7 @@
       },
       {
         "name": "The Film-Not-Field Rule",
-        "body": "The hero ground is the client's footage. Do not replace it with a brown, cream or gradient panel; a still is allowed only as the reduced-motion poster.",
+        "body": "The hero ground is the client's footage. Do not replace it with a brown, cream or gradient panel; a still is allowed only as the reduced-motion poster. Grade the footage warm; never present raw fluorescent white walls ungraded.",
         "section": "colors"
       },
       {
@@ -224,8 +210,13 @@
         "section": "typography"
       },
       {
-        "name": "The Film-Credit Rule",
-        "body": "The practice name sits above the headline as a tracked credit with a gold rule. It is not a pill, not a badge and not a second headline.",
+        "name": "The No-Kicker Rule",
+        "body": "The headline is the first line of the hero copy. Do not put the practice name, a tracked-caps eyebrow, a short rule, a badge or a second label above it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain-Values Rule",
+        "body": "The client's values stay one normal-case sentence under the actions. Do not set them as uppercase micro-labels, chips, badges or dotted marks.",
         "section": "typography"
       },
       {
@@ -235,7 +226,7 @@
       },
       {
         "name": "The Book-Above-The-Fold Rule",
-        "body": "On any phone from 360x640 up, the primary Book action is fully visible in the first viewport. If content must give, spacing and padding tighten first, never the booking.",
+        "body": "On any phone from 360x640 up, the primary Book action is fully visible in the first viewport, the values stay on screen, and the film control never collides with the copy. If content must give, spacing and padding tighten first, never the booking.",
         "section": "layout"
       },
       {
@@ -250,20 +241,21 @@
       },
       {
         "name": "The Film-Once Rule",
-        "body": "The hero reveals once on load. Do not add parallax, scroll-linked zoom or a second entrance inside the first viewport.",
+        "body": "No entrance animation, parallax, scroll-linked zoom or decorative motion inside the hero. The film is the only moving element.",
         "section": "motion"
       }
     ],
     "dos": [
       "Do keep the logo's supplied artwork; never redraw or recolor it. Scale the block only, at 48px mobile / 64px desktop in the 80px nav.",
       "Do keep the client's studio video full frame in the hero, never a still, except the reduced-motion poster.",
+      "Do grade the footage warm so the white-walled studio sits inside the espresso palette.",
       "Do keep Book as the primary action, fully visible in the first viewport from 360x640 up.",
-      "Do set the exact client headline in one h1 at film-credit scale.",
+      "Do set the exact client headline in one h1 at poster scale as the first line of the hero copy.",
       "Do use cream type over the scrims and one mustard accent.",
-      "Do put the practice name in the tracked-caps credit above the headline.",
+      "Do name Patricia Dumeus and her licensed esthetician credential in the subtitle, and keep the client's values line as a plain sentence under the actions.",
       "Do keep a visible pause control on the film.",
       "Do state only real prices, durations and claims; omit what the client has not confirmed.",
-      "Do respect prefers-reduced-motion: pause the video, show the poster, remove the reveal."
+      "Do respect prefers-reduced-motion: pause the video, show the poster, hide the control."
     ],
     "donts": [
       "Don't use red anywhere, including error and sale accents.",
@@ -273,7 +265,11 @@
       "Don't use a serif or a second display family.",
       "Don't invent prices, durations, review portraits or credentials.",
       "Don't use em dashes in site copy; en dashes only in numeric ranges.",
-      "Don't loop decorative motion or animate the hero more than once."
+      "Don't put a tracked-caps kicker, rule, badge or practice-name eyebrow above the headline.",
+      "Don't set the values as uppercase micro-labels, chips or dotted badges.",
+      "Don't add icons or arrows inside the hero pills, backdrop blur, text shadows, cast pill shadows or hover lift.",
+      "Don't animate the hero copy on load or add parallax or decorative loops; the film is the only moving element.",
+      "Don't present raw cool-white fluorescent footage ungraded; it breaks the warm palette."
     ]
   }
 }

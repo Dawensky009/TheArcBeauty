@@ -32,14 +32,15 @@ function load(file) {
 test('homepage uses the headline and calls to action in the embedded source image', () => {
  const {Hero}=load(path.join(root,'components/sections/hero.tsx'));
  const expected = {
-  en: ['Where Advanced Skincare Meets Timeless Beauty', 'Explore Treatments', 'Book Your Experience'],
+  en: ['Where Advanced Skincare Meets Timeless Beauty', 'Explore treatments', 'Book your experience'],
   es: ['Donde el cuidado avanzado de la piel se une a la belleza atemporal', 'Explorar tratamientos', 'Reserva tu experiencia'],
  };
  for (const locale of ['en','es']) {
   const dict=JSON.parse(fs.readFileSync(path.join(root,`lib/dictionaries/${locale}.json`),'utf8'));
   const html=renderToStaticMarkup(React.createElement(Hero,{locale,dict}));
   for (const text of expected[locale]) assert.ok(html.includes(text), `missing source headline/CTA: ${text}`);
-  assert.ok(html.includes('THE ARC BEAUTY SERVICES'));
+  assert.ok(html.includes(dict.hero.values), `missing client values line in ${locale}`);
+  assert.ok(!html.includes('THE ARC BEAUTY SERVICES'), 'the hero must not repeat the practice name as a kicker');
   // Both calls to action from the client's panel must be present. The hero now
   // promotes booking first, so this checks the destinations, not their order.
   assert.ok(html.includes(`href="/${locale}/treatments"`), 'missing treatments CTA');
@@ -80,6 +81,15 @@ test('the mobile menu has no brown, maroon or near-black surface', () => {
  assert.match(menu, /fixed inset-0 z-\[60\][^"]*bg-cream\b/, 'the mobile panel must be warm ivory');
  assert.ok(!/bg-(obsidian|stone|cream-deep)/.test(menu), 'the mobile menu must not use a dark or beige panel');
  assert.ok(!/from-obsidian|to-obsidian/.test(menu), 'the mobile menu must not use a dark gradient');
+});
+test('the shop entry points are hidden from the menu, footer and homepage shelf', () => {
+ const nav=fs.readFileSync(path.join(root,'components/layout/nav.tsx'),'utf8');
+ const footer=fs.readFileSync(path.join(root,'components/layout/footer.tsx'),'utf8');
+ const home=fs.readFileSync(path.join(root,'app/[locale]/page.tsx'),'utf8');
+ assert.ok(!/\/shop/.test(nav), 'the menu must not link to the shop');
+ assert.ok(!/ShoppingBag|useCart|setCartOpen|dict\.nav\.cart/.test(nav), 'the menu must not expose the cart');
+ assert.ok(!/\/shop/.test(footer), 'the footer must not link to the shop');
+ assert.ok(!/Bestsellers/.test(home), 'the homepage must not render the bestsellers shelf');
 });
 test('the before and after pairs use real photos', () => {
  const {BEFORE_AFTER}=load(path.join(root,'lib/images.ts'));
